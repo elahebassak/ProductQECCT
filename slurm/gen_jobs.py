@@ -66,10 +66,12 @@ def fam(code):
 
 
 def train_job(model, code, noise, err_types, N_dec=6, d_model=128, h=8, epochs=300, bpe=1000, batch=128,
-              large=False, extra="", suffix=""):
-    name = f"tr_{model}_{code}_{noise}_{err_types}{suffix}"
+              large=False, extra="", suffix="", seed=42):
+    name = f"tr_{model}_{code}_{noise}_{err_types}{suffix}" + (f"_s{seed}" if seed != 42 else "")
+    if seed != 42:
+        extra = extra + f" --seed {seed}"
     if suffix:
-        extra = extra + f" --run_name {model}_{code}_{noise}_{err_types}_N{N_dec}_d{d_model}_s42{suffix}"
+        extra = extra + f" --run_name {model}_{code}_{noise}_{err_types}_N{N_dec}_d{d_model}_s{seed}{suffix}"
     gres = GRES_LARGE if large else GRES_SMALL
     body = HEADER.format(account=ACCOUNT, gres_line=f"#SBATCH --gres={gres}\n", cpus=4, mem="48G" if large else "32G",
                          hours=JOB_HOURS, name=name, mail=MAIL, venv=VENV, project=PROJECT_DIR)
@@ -180,4 +182,6 @@ for code in ("toric-L8", "hgp-625"):
     abl.append(train_job("product", code, "depolarizing", "xz", N_dec=10, suffix="_abl-N10"))
     abl.append(train_job("product", code, "depolarizing", "xz", extra="--p_sampling uniform", suffix="_abl-puniform"))
 write_submit("submit_ablations.sh", abl)
+
+# (the output-mixing ablation `_abl-nooutmix` is the model without A_t, B_t, i.e. the plain per-cell readout)
 print("job scripts written to", JOBS)

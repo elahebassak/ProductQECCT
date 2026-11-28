@@ -60,8 +60,8 @@ def get_args(argv=None):
     p.add_argument("--N_g", type=int, default=1, help="[product] layers of factorized noise estimator")
     p.add_argument("--no_share", action="store_true", help="[product] do not share parameters across processes A-D")
     p.add_argument("--no_out_mix", action="store_true", help="[product] remove the factorized output-mixing parameters")
-    p.add_argument("--out_mix_init", default="zero", choices=["zero", "identity"],
-                   help="[product] zero (paper): both factors at zero, the mixing stays inert; identity: trainable mixing")
+    p.add_argument("--out_mix_init", default="identity", choices=["identity", "zero"],
+                   help="[product] identity (default, model of record): A_t=0, B_t=I, trainable mixing; zero: both factors at zero, the mixing stays inert (the configuration of our first runs)")
     p.add_argument("--g_hidden_mult", type=int, default=5, help="[qecct/crossqecct] g_omega hidden width multiplier")
     p.add_argument("--no_g", type=int, default=0, help="ablation: no initial noise estimator")
     p.add_argument("--no_mask", type=int, default=0, help="[qecct] ablation: no attention mask")
@@ -222,6 +222,7 @@ def main():
         model.train()
         t_ep = time.time()
         acc = {}
+        mix_track = dict(gA=0.0, gB=0.0) if getattr(model, 'out_mix', False) else None
         cum = dict(loss=0.0, ber=0.0, ler=0.0, g=0.0)
         nb_ok = 0
         for it in range(args.batches_per_epoch):
@@ -271,6 +272,9 @@ def main():
                     opt.zero_grad(set_to_none=True)
                     continue
             logits = torch.cat(logits_all, 0); loss_val = loss_tot; parts = parts_tot
+            if mix_track is not None:   # gradient norms of the output-mixing factors (verifies that the mixing trains)
+                mix_track["gA"] += float(model.A.grad.norm()) if model.A.grad is not None else 0.0
+                mix_track["gB"] += float(model.Bm.grad.norm()) if model.Bm.grad is not None else 0.0
             opt.step()
             nb_ok += 1
             cum["loss"] += loss_val; cum["ber"] += parts["ber"]; cum["ler"] += parts["ler"]; cum["g"] += parts["g"]
@@ -285,8 +289,12 @@ def main():
                      f"(ber {cum['ber']/nb:.3e} ler {cum['ler']/nb:.3e} g {cum['g']/nb:.3e}) "
                      f"train LER={met['ler']:.3e} LER_strict={met['ler_strict']:.3e} BER={met['ber']:.3e} "
                      f"time={time.time()-t_ep:.1f}s"
-                     + (f" peak_mem={torch.cuda.max_memory_allocated() / 2**30:.1f}GiB" if device.type == "cuda" else ""))
-        history.append(dict(epoch=epoch, loss=ep_loss, ler=met["ler"], ler_strict=met["ler_strict"], ber=met["ber"]))
+                     + (f" peak_mem={torch.cuda.max_memory_allocated() / 2**30:.1f}GiB" if device.type == "cuda" else "")
+                     + (f" mix|A|={model.A.norm():.3e} |B-I|={(model.Bm - torch.eye(model.Bm.shape[-1], device=model.Bm.device)).norm():.3e}"
+                        f" gradA={mix_track['gA']/max(nb_ok,1):.2e} gradB={mix_track['gB']/max(nb_ok,1):.2e}" if mix_track is not None else ""))
+        history.append(dict(epoch=epoch, loss=ep_loss, ler=met["ler"], ler_strict=met["ler_strict"], ber=met["ber"],
+                            **({"mix_A_norm": float(model.A.norm()), "mix_B_minus_I_norm": float((model.Bm - torch.eye(model.Bm.shape[-1], device=model.Bm.device)).norm()),
+                                "mix_gradA": mix_track["gA"] / max(nb_ok, 1), "mix_gradB": mix_track["gB"] / max(nb_ok, 1)} if mix_track is not None else {})))
         state = dict(model=model.state_dict(), optimizer=opt.state_dict(), lr_scale=lr_scale,
                      epoch=epoch, best_loss=best_loss, args=vars(args), code=args.code, skipped=n_skipped)
         torch.save(state, ckpt_path)

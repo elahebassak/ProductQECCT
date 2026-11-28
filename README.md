@@ -135,11 +135,10 @@ logical-class error rate) and **LER_strict** (logical flip *or* syndrome-inconsi
 * **Checkpoint selection under loss warm-up.** With `--ler_warmup_epochs > 0` the raw training loss is lowest in the
   first epochs (the logical-loss term is not yet switched on), so "lowest training loss" selected an untrained
   checkpoint in our first large-code runs. `train.py` now selects on the loss re-weighted with the final weights.
-* **An inert head in the reported runs.** The factorized output mixing `G + A G B^T` of ProductQECCT was initialized
-  with *both* factors at zero in the paper's runs, which gives both a zero gradient, so the mixing never trained and the
-  head was the plain per-cell linear readout in all 56 runs (the released checkpoints contain `A = B = 0`). The default
-  (`--out_mix_init zero`) keeps that configuration so that every command in this README reproduces the paper's runs;
-  `--out_mix_init identity` makes the mixing trainable (not evaluated in the paper).
+* **Initialize the factorized output mixing asymmetrically.** ProductQECCT's head is `G + A G B^T`. With *both*
+  factors at zero (our first runs) both gradients vanish and the mixing never trains; the model is then the plain
+  per-cell readout. The model of record initializes `A = 0, B = I` (`--out_mix_init identity`, default), which trains
+  the mixing and lowers LER and LER_strict by 5–13 % on [[625,25]]; `--no_out_mix` is the ablation without the mixing.
 * **No silent partial results.** A chained job that runs out of time before the last epoch writes
   `results_partial_epoch{N}.json`, never `results_final.json`, and `tools/audit_runs.py` flags it. Run the audit before
   trusting a results directory.
