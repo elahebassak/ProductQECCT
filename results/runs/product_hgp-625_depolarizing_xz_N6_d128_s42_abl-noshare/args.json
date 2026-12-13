@@ -15,6 +15,7 @@
   "N_g": 1,
   "no_share": true,
   "no_out_mix": false,
+  "out_mix_init": "identity",
   "g_hidden_mult": 5,
   "no_g": 0,
   "no_mask": 0,
@@ -42,7 +43,7 @@
   "final_p_test": "0.01:0.10:18",
   "test_batch_size": 512,
   "resume": "auto",
-  "max_hours": 10.0,
+  "max_hours": 22.0,
   "final_on_timeout": 1,
   "workers": 0
 }

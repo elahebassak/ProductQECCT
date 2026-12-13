@@ -1,8 +1,13 @@
 """Publication figures for the ProductQECCT paper (IEEE single-column width = 3.5 in, double = 7.16 in).
-All numbers are those recorded from the Nibi runs (Oct 2026). Writes PDFs to docs/figs/paper/.
+Reads results/all_results.csv (env RESULTS) and the per-epoch evaluations in results/runs (env RUNS_META).
+Writes PDFs to docs/figs/paper/.
 """
+import glob
+import json
 import os
+import re
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -39,31 +44,50 @@ def save(fig, name):
     print("wrote", name)
 
 
+# ------------------------------------------------------------------ data
+# Final numbers come from the collected results (collect_results.py) and the per-epoch evaluations
+# that train.py writes into each run directory; nothing below is hard-coded.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS = os.environ.get("RESULTS", os.path.join(ROOT, "results", "all_results.csv"))
+RUNS_META = os.environ.get("RUNS_META", os.path.join(ROOT, "results", "runs"))
+DF = pd.read_csv(RESULTS)
+
+
+def ler(dec, code, noise, p, metric="ler"):
+    """Value at the grid point nearest to p; for bposd / bposd_corr the best BP setting at that point."""
+    d = DF[(DF.code == code) & (DF.noise == noise) & DF.decoder.str.match(rf"^{re.escape(dec)}(\[|$)")]
+    if dec in ("product", "qecct", "crossqecct"):
+        d = d[d.decoder == dec]
+    if d.empty:
+        return None
+    pp = d.p.unique()[np.argmin(np.abs(d.p.unique() - p))]
+    return float(d[d.p == pp][metric].min())
+
+
+def epoch_curve(dec, code, noise, p=0.04375):
+    tag = "xz" if noise == "depolarizing" else "x"
+    run = os.path.join(RUNS_META, f"{dec}_{code}_{noise}_{tag}_N6_d128_s42")
+    pts = []
+    for f in glob.glob(os.path.join(run, "test_epoch*.json")):
+        ep = int(re.search(r"test_epoch(\d+)\.json", f).group(1))
+        d = json.load(open(f))
+        key = min(d, key=lambda k: abs(float(k) - p))
+        pts.append((ep, d[key]["ler"]))
+    return sorted(pts)
+
+
 # ------------------------------------------------------------------ Fig: toric codes, LER vs L
 Ls = [4, 6, 8, 10]
-toric = {
-    "depolarizing noise, $p=0.10$": {
-        "mwpm": [2.552e-1, 1.811e-1, 1.342e-1, 9.794e-2],
-        "bposd": [2.495e-1, 1.754e-1, 1.278e-1, 9.258e-2],
-        "bposd_corr": [1.303e-1, 7.031e-2, 4.179e-2, 2.536e-2],
-        "qecct": [1.375e-1, 9.162e-2, 8.162e-2, None],
-        "crossqecct": [1.357e-1, 8.716e-2, 6.904e-2, 8.008e-2],
-        "product": [1.260e-1, 7.067e-2, 4.934e-2, 4.629e-2]},
-    "independent noise, $p=0.05$": {
-        "mwpm": [9.315e-2, 4.971e-2, 2.775e-2, 1.559e-2],
-        "bposd": [8.954e-2, 4.826e-2, 2.641e-2, 1.424e-2],
-        "qecct": [8.424e-2, 4.600e-2, 3.387e-2, 3.385e-2],
-        "crossqecct": [8.419e-2, 4.676e-2, 2.997e-2, 3.492e-2],
-        "product": [8.379e-2, 4.255e-2, 2.461e-2, 1.867e-2]},
-}
+panels = [("depolarizing", 0.10, "depolarizing noise, $p=0.10$", ["mwpm", "bposd", "bposd_corr", "qecct", "crossqecct", "product"]),
+          ("independent", 0.05, "independent noise, $p=0.05$", ["mwpm", "bposd", "qecct", "crossqecct", "product"])]
 fig, axes = plt.subplots(1, 2, figsize=(DCOL, 2.5))
-for ax, (title, d) in zip(axes, toric.items()):
-    for m in ["mwpm", "bposd", "bposd_corr", "qecct", "crossqecct", "product"]:
-        if m not in d:
-            continue
-        pts = [(l, y) for l, y in zip(Ls, d[m]) if y is not None]
-        xs, ys = zip(*pts)
-        ax.semilogy(xs, ys, **STY[m], zorder=3 if m == "product" else 2)
+for ax, (noise, p, title, ms) in zip(axes, panels):
+    for m in ms:
+        pts = [(L, ler(m, f"toric-L{L}", noise, p)) for L in Ls]
+        pts = [(x, y) for x, y in pts if y is not None]
+        if pts:
+            xs, ys = zip(*pts)
+            ax.semilogy(xs, ys, **STY[m], zorder=3 if m == "product" else 2)
     ax.set_title(f"toric codes, {title}")
     ax.set_xlabel("lattice size $L$"); ax.set_xticks(Ls); ax.grid(True, which="major")
 axes[0].set_ylabel("logical error rate")
@@ -74,17 +98,12 @@ save(fig, "toric_L")
 
 # ------------------------------------------------------------------ Fig: hgp-400 LER vs p
 ps = [0.02, 0.04, 0.06, 0.08]
-h400 = {
-    "depolarizing": {"bp": [3.766e-2, 1.902e-1, 3.787e-1, 6.608e-1], "bposd": [1.975e-3, 1.986e-2, 6.139e-2, 2.034e-1],
-                     "bposd_corr": [6.550e-4, 8.385e-3, 2.755e-2, 1.031e-1], "product": [4.460e-4, 6.894e-3, 2.933e-2, 1.510e-1]},
-    "independent": {"bp": [4.895e-2, 2.613e-1, 5.330e-1, 8.569e-1], "bposd": [3.745e-3, 4.226e-2, 1.670e-1, 5.562e-1],
-                    "product": [4.698e-3, 6.349e-2, 2.678e-1, 7.266e-1]},
-}
 fig, axes = plt.subplots(1, 2, figsize=(DCOL, 2.3))
-for ax, (noise, d) in zip(axes, h400.items()):
-    for m in ["bp", "bposd", "bposd_corr", "product"]:
-        if m in d:
-            ax.semilogy(ps, d[m], **STY[m], zorder=3 if m == "product" else 2)
+for ax, (noise, ms) in zip(axes, [("depolarizing", ["bp", "bposd", "bposd_corr", "product"]), ("independent", ["bp", "bposd", "product"])]):
+    for m in ms:
+        ys = [ler(m, "hgp-400", noise, p) for p in ps]
+        if all(y is not None for y in ys):
+            ax.semilogy(ps, ys, **STY[m], zorder=3 if m == "product" else 2)
     ax.set_title(f"$[[400,16]]$ HGP code, {noise} noise")
     ax.set_xlabel("physical error rate $p$"); ax.set_xticks(ps); ax.grid(True, which="major")
     ax.legend(loc="lower right")
@@ -92,38 +111,24 @@ axes[0].set_ylabel("logical error rate")
 fig.tight_layout(w_pad=1.5)
 save(fig, "hgp400_p")
 
-# ------------------------------------------------------------------ Fig: LER vs epoch on HGP codes (p = 0.04)
-curves = {
-    ("[[400,16]]", "depolarizing"): {
-        "product": [(1, 1.66e-1), (20, 3.49e-2), (40, 2.29e-2), (60, 1.94e-2), (80, 1.78e-2), (100, 1.44e-2), (120, 1.28e-2), (140, 1.14e-2), (160, 9.90e-3), (180, 9.20e-3), (200, 8.75e-3), (220, 8.90e-3), (240, 8.70e-3), (260, 7.55e-3), (280, 8.60e-3), (300, 6.75e-3)],
-        "qecct": [(1, 9.24e-1), (20, 1.12e-1), (40, 7.91e-2), (60, 6.66e-2)],
-        "crossqecct": [(1, 8.89e-1), (20, 7.79e-2), (40, 4.93e-2), (60, 4.13e-2), (80, 3.68e-2), (100, 3.64e-2)]},
-    ("[[400,16]]", "independent"): {
-        "product": [(1, 4.32e-1), (20, 1.69e-1), (40, 1.40e-1), (60, 1.25e-1), (80, 1.13e-1), (100, 1.13e-1), (120, 1.00e-1), (140, 9.50e-2), (160, 8.95e-2), (180, 8.42e-2), (200, 8.70e-2), (220, 8.60e-2), (240, 7.99e-2), (260, 7.96e-2), (280, 7.98e-2), (300, 7.69e-2)],
-        "qecct": [(1, 9.09e-1), (20, 3.52e-1), (40, 2.81e-1), (60, 2.53e-1), (80, 2.36e-1), (100, 2.20e-1), (120, 2.08e-1), (140, 1.99e-1), (160, 1.94e-1), (180, 1.86e-1), (200, 1.85e-1), (220, 1.78e-1)],
-        "crossqecct": [(1, 8.93e-1), (20, 2.75e-1), (40, 2.19e-1), (60, 1.88e-1), (80, 1.75e-1), (100, 1.59e-1), (120, 1.57e-1), (140, 1.51e-1), (160, 1.43e-1), (180, 1.40e-1), (200, 1.42e-1), (220, 1.40e-1), (240, 1.31e-1), (260, 1.29e-1), (280, 1.29e-1)]},
-    ("[[625,25]]", "depolarizing"): {
-        "product": [(1, 1.89e-1), (20, 4.13e-2), (40, 3.35e-2), (60, 2.68e-2), (80, 2.18e-2), (100, 2.07e-2), (120, 1.95e-2), (140, 1.98e-2), (160, 1.67e-2), (180, 1.77e-2), (200, 1.59e-2), (220, 1.55e-2), (240, 1.62e-2)],
-        "qecct": [(1, 9.88e-1), (20, 1.85e-1)],
-        "crossqecct": [(1, 9.81e-1), (20, 1.28e-1), (40, 9.43e-2)]},
-}
+# ------------------------------------------------------------------ Fig: LER vs epoch on HGP codes (training-grid point p = 0.04375)
+keys = [("hgp-400", "[[400,16]]", "depolarizing"), ("hgp-400", "[[400,16]]", "independent"), ("hgp-625", "[[625,25]]", "depolarizing")]
 fig, axes = plt.subplots(1, 3, figsize=(DCOL, 2.2), sharex=True)
-for ax, (key, d) in zip(axes, curves.items()):
+for ax, (code, name, noise) in zip(axes, keys):
     for m in ["qecct", "crossqecct", "product"]:
-        xs, ys = zip(*d[m])
-        ax.semilogy(xs, ys, **STY[m], markersize=2.5)
-    ax.set_title(f"{key[0]} HGP, {key[1]}"); ax.set_xlabel("training epoch"); ax.set_xlim(0, 305)
+        pts = epoch_curve(m, code, noise)
+        if pts:
+            xs, ys = zip(*pts)
+            ax.semilogy(xs, ys, **STY[m], markersize=2.5)
+    ax.set_title(f"{name} HGP, {noise}"); ax.set_xlabel("training epoch"); ax.set_xlim(0, 305)
     ax.grid(True, which="major")
-axes[0].set_ylabel("logical error rate at $p=0.04$"); axes[0].legend(loc="upper right")
+axes[0].set_ylabel("logical error rate at $p=0.044$"); axes[0].legend(loc="upper right")
 fig.tight_layout(w_pad=1.2)
 save(fig, "hgp_epochs")
 
-# ------------------------------------------------------------------ Fig: LER vs LER_strict (toric, depolarizing)
-# (LER, LER_strict) at p = 0.10
-strict = {
-    "L6": {"qecct": (9.162e-2, 0.987), "crossqecct": (8.716e-2, 0.981), "product": (7.067e-2, 0.358)},
-    "L8": {"qecct": (8.162e-2, 0.925), "crossqecct": (6.904e-2, 0.927), "product": (4.934e-2, 0.532)},
-}
+# ------------------------------------------------------------------ Fig: LER vs LER_strict (toric, depolarizing, p = 0.10)
+strict = {L: {m: (ler(m, f"toric-{L}", "depolarizing", 0.10), ler(m, f"toric-{L}", "depolarizing", 0.10, "ler_strict"))
+              for m in NEURAL} for L in ("L6", "L8")}
 fig, axes = plt.subplots(1, 2, figsize=(COL, 2.05), sharey=False)
 w = 0.26
 for ax, (metric, idx) in zip(axes, [("LER", 0), ("LER$_\\mathrm{strict}$", 1)]):

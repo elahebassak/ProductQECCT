@@ -1,0 +1,1370 @@
+{
+ "protocol": "Per-decoder, per-code complexity statistics that do not depend on timing:\n\nNeural decoders (from the trained checkpoints in runs/):\n  * allocated parameters; ACTIVE parameters = parameters whose gradient is non-zero at the trained weights for a\n    batch of syndromes of that noise model (excludes e.g. an output-mixing factor that never left zero, or weights\n    that the single-error-type protocol never reaches);\n  * FLOPs per decoded syndrome, counted exactly with torch.utils.flop_counter on the forward pass at batch 1 and\n    at batch 512 (per codeword); weight footprint in fp32;\n  * peak inference memory at batch 1 and at the largest batch measured, read from results/benchmark/<code>.json.\nClassical decoders (same noise model, mid-grid p, N syndromes):\n  * nnz(H) and the message updates per BP iteration (2 nnz), the measured mean and 95th-percentile number of BP\n    iterations, the fraction of syndromes on which OSD ran (BP did not converge) and the size of the GF(2)\n    elimination OSD performs (r x n, rank <= min(r, n)); MWPM: n/a (graph algorithm, see latency).\nWrites results/model_stats.json and results/model_stats.csv.\n\n",
+ "torch": "2.14.1",
+ "device": "cuda",
+ "stats": {
+  "toric-L4|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L4_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1205252,
+     "weight_mib_fp32": 4.5976715087890625,
+     "params_active": 1205252,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 305815552.0,
+     "flops_per_codeword_B512": 305815552.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L4_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1342337,
+     "weight_mib_fp32": 5.120609283447266,
+     "params_active": 1342337,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 255107072.0,
+     "flops_per_codeword_B512": 255107072.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L4_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1343873,
+     "weight_mib_fp32": 5.126468658447266,
+     "params_active": 1343873,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 239378432.0,
+     "flops_per_codeword_B512": 239378432.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 16,
+       "cols": 32,
+       "nnz": 64,
+       "msg_updates_per_iter": 128,
+       "bp_iters_mean": 41.344,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.361,
+       "msg_updates_mean": 5292.032,
+       "osd_elimination": "16 x 32 GF(2), rank<=16",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 16,
+       "cols": 32,
+       "nnz": 64,
+       "msg_updates_per_iter": 128,
+       "bp_iters_mean": 36.579,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.323,
+       "msg_updates_mean": 4682.112,
+       "osd_elimination": "16 x 32 GF(2), rank<=16",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 9974.144
+    },
+    "bposd_corr": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "joint",
+       "rows": 32,
+       "cols": 96,
+       "nnz": 256,
+       "msg_updates_per_iter": 512,
+       "bp_iters_mean": 37.024,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.338,
+       "msg_updates_mean": 18956.288,
+       "osd_elimination": "32 x 96 GF(2), rank<=32",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 18956.288
+    }
+   }
+  },
+  "toric-L4|independent": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L4_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1205252,
+     "weight_mib_fp32": 4.5976715087890625,
+     "params_active": 1205252,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 305815552.0,
+     "flops_per_codeword_B512": 305815552.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L4_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1231361,
+     "weight_mib_fp32": 4.697269439697266,
+     "params_active": 1231361,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 120406016.0,
+     "flops_per_codeword_B512": 120406016.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L4_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1232897,
+     "weight_mib_fp32": 4.703128814697266,
+     "params_active": 1232897,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 116473856.0,
+     "flops_per_codeword_B512": 116473856.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.054706,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 16,
+       "cols": 32,
+       "nnz": 64,
+       "msg_updates_per_iter": 128,
+       "bp_iters_mean": 31.538,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.25,
+       "msg_updates_mean": 4036.864,
+       "osd_elimination": "16 x 32 GF(2), rank<=16",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 4036.864
+    }
+   }
+  },
+  "toric-L6|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L6_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1206852,
+     "weight_mib_fp32": 4.6037750244140625,
+     "params_active": 1206852,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 689938560.0,
+     "flops_per_codeword_B512": 689938560.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L6_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1924417,
+     "weight_mib_fp32": 7.341068267822266,
+     "params_active": 1924417,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 654400512.0,
+     "flops_per_codeword_B512": 654400512.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L6_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1925953,
+     "weight_mib_fp32": 7.346927642822266,
+     "params_active": 1925953,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 574774272.0,
+     "flops_per_codeword_B512": 574774272.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 36,
+       "cols": 72,
+       "nnz": 144,
+       "msg_updates_per_iter": 288,
+       "bp_iters_mean": 59.309,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.579,
+       "msg_updates_mean": 17080.992,
+       "osd_elimination": "36 x 72 GF(2), rank<=36",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 36,
+       "cols": 72,
+       "nnz": 144,
+       "msg_updates_per_iter": 288,
+       "bp_iters_mean": 57.939,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.564,
+       "msg_updates_mean": 16686.432,
+       "osd_elimination": "36 x 72 GF(2), rank<=36",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 33767.424
+    },
+    "bposd_corr": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "joint",
+       "rows": 72,
+       "cols": 216,
+       "nnz": 576,
+       "msg_updates_per_iter": 1152,
+       "bp_iters_mean": 61.971,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.603,
+       "msg_updates_mean": 71390.59199999999,
+       "osd_elimination": "72 x 216 GF(2), rank<=72",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 71390.59199999999
+    }
+   }
+  },
+  "toric-L6|independent": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L6_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1206852,
+     "weight_mib_fp32": 4.6037750244140625,
+     "params_active": 1206852,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 689938560.0,
+     "flops_per_codeword_B512": 689938560.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L6_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1380961,
+     "weight_mib_fp32": 5.267948150634766,
+     "params_active": 1380961,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 291015936.0,
+     "flops_per_codeword_B512": 291015936.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L6_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1382497,
+     "weight_mib_fp32": 5.273807525634766,
+     "params_active": 1382497,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 271109376.0,
+     "flops_per_codeword_B512": 271109376.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.054706,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 36,
+       "cols": 72,
+       "nnz": 144,
+       "msg_updates_per_iter": 288,
+       "bp_iters_mean": 43.219,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.414,
+       "msg_updates_mean": 12447.072,
+       "osd_elimination": "36 x 72 GF(2), rank<=36",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 12447.072
+    }
+   }
+  },
+  "toric-L8|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1208580,
+     "weight_mib_fp32": 4.6103668212890625,
+     "params_active": 1208580,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1229856768.0,
+     "flops_per_codeword_B512": 1229856768.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 3470465,
+     "weight_mib_fp32": 13.238773345947266,
+     "params_active": 3470465,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1363509248.0,
+     "flops_per_codeword_B512": 1363509248.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 3472001,
+     "weight_mib_fp32": 13.244632720947266,
+     "params_active": 3472001,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1111851008.0,
+     "flops_per_codeword_B512": 1111851008.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 64,
+       "cols": 128,
+       "nnz": 256,
+       "msg_updates_per_iter": 512,
+       "bp_iters_mean": 79.687,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.791,
+       "msg_updates_mean": 40799.744,
+       "osd_elimination": "64 x 128 GF(2), rank<=64",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 64,
+       "cols": 128,
+       "nnz": 256,
+       "msg_updates_per_iter": 512,
+       "bp_iters_mean": 77.636,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.77,
+       "msg_updates_mean": 39749.632,
+       "osd_elimination": "64 x 128 GF(2), rank<=64",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 80549.37599999999
+    },
+    "bposd_corr": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "joint",
+       "rows": 128,
+       "cols": 384,
+       "nnz": 1024,
+       "msg_updates_per_iter": 2048,
+       "bp_iters_mean": 79.477,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.781,
+       "msg_updates_mean": 162768.896,
+       "osd_elimination": "128 x 384 GF(2), rank<=128",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 162768.896
+    }
+   }
+  },
+  "toric-L8|independent": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L8_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1208580,
+     "weight_mib_fp32": 4.6103668212890625,
+     "params_active": 1208580,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1229856768.0,
+     "flops_per_codeword_B512": 1229856768.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L8_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1773185,
+     "weight_mib_fp32": 6.764163970947266,
+     "params_active": 1773185,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 567394304.0,
+     "flops_per_codeword_B512": 567394304.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L8_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1774721,
+     "weight_mib_fp32": 6.770023345947266,
+     "params_active": 1774721,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 504479744.0,
+     "flops_per_codeword_B512": 504479744.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.054706,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 64,
+       "cols": 128,
+       "nnz": 256,
+       "msg_updates_per_iter": 512,
+       "bp_iters_mean": 63.795,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.629,
+       "msg_updates_mean": 32663.04,
+       "osd_elimination": "64 x 128 GF(2), rank<=64",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 32663.04
+    }
+   }
+  },
+  "toric-L10|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L10_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1210436,
+     "weight_mib_fp32": 4.6174468994140625,
+     "params_active": 1210436,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1926812800.0,
+     "flops_per_codeword_B512": 1926812800.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L10_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 6711617,
+     "weight_mib_fp32": 25.602787017822266,
+     "params_active": 6711617,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 2532531200.0,
+     "flops_per_codeword_B512": 2532531200.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L10_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 6713153,
+     "weight_mib_fp32": 25.608646392822266,
+     "params_active": 6713153,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1918131200.0,
+     "flops_per_codeword_B512": 1918131200.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 100,
+       "cols": 200,
+       "nnz": 400,
+       "msg_updates_per_iter": 800,
+       "bp_iters_mean": 90.647,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.903,
+       "msg_updates_mean": 72517.6,
+       "osd_elimination": "100 x 200 GF(2), rank<=100",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 100,
+       "cols": 200,
+       "nnz": 400,
+       "msg_updates_per_iter": 800,
+       "bp_iters_mean": 91.207,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.909,
+       "msg_updates_mean": 72965.59999999999,
+       "osd_elimination": "100 x 200 GF(2), rank<=100",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 145483.2
+    },
+    "bposd_corr": {
+     "p": 0.102941,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "joint",
+       "rows": 200,
+       "cols": 600,
+       "nnz": 1600,
+       "msg_updates_per_iter": 3200,
+       "bp_iters_mean": 91.84,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.911,
+       "msg_updates_mean": 293888.0,
+       "osd_elimination": "200 x 600 GF(2), rank<=200",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 293888.0
+    }
+   }
+  },
+  "toric-L10|independent": {
+   "neural": {
+    "product": {
+     "source": "runs/product_toric-L10_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1210436,
+     "weight_mib_fp32": 4.6174468994140625,
+     "params_active": 1210436,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1926812800.0,
+     "flops_per_codeword_B512": 1926812800.0
+    },
+    "qecct": {
+     "source": "runs/qecct_toric-L10_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 2590817,
+     "weight_mib_fp32": 9.883182525634766,
+     "params_active": 2590817,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 987065600.0,
+     "flops_per_codeword_B512": 987065600.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_toric-L10_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 2592353,
+     "weight_mib_fp32": 9.889041900634766,
+     "params_active": 2592353,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 833465600.0,
+     "flops_per_codeword_B512": 833465600.0
+    }
+   },
+   "classical": {
+    "mwpm": {
+     "note": "graph algorithm (blossom); operation count not defined comparably, see latency"
+    },
+    "bposd": {
+     "p": 0.054706,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 100,
+       "cols": 200,
+       "nnz": 400,
+       "msg_updates_per_iter": 800,
+       "bp_iters_mean": 76.806,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.761,
+       "msg_updates_mean": 61444.799999999996,
+       "osd_elimination": "100 x 200 GF(2), rank<=100",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 61444.799999999996
+    }
+   }
+  },
+  "hgp-400|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-400_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1214532,
+     "weight_mib_fp32": 4.6330718994140625,
+     "params_active": 1214532,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 3795398144.0,
+     "flops_per_codeword_B512": 3795398144.0
+    },
+    "qecct": {
+     "source": "runs/qecct_hgp-400_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 23034369,
+     "weight_mib_fp32": 87.86914443969727,
+     "params_active": 23034369,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 7143577600.0,
+     "flops_per_codeword_B512": 7143577600.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_hgp-400_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 23035905,
+     "weight_mib_fp32": 87.87500381469727,
+     "params_active": 23035905,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 4724512768.0,
+     "flops_per_codeword_B512": 4724512768.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 192,
+       "cols": 400,
+       "nnz": 1344,
+       "msg_updates_per_iter": 2688,
+       "bp_iters_mean": 18.682,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 50217.21599999999,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 192,
+       "cols": 400,
+       "nnz": 1344,
+       "msg_updates_per_iter": 2688,
+       "bp_iters_mean": 18.265,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 49096.32,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 99313.536
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 192,
+       "cols": 400,
+       "nnz": 1344,
+       "msg_updates_per_iter": 2688,
+       "bp_iters_mean": 18.682,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.145,
+       "msg_updates_mean": 50217.21599999999,
+       "osd_elimination": "192 x 400 GF(2), rank<=192",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 192,
+       "cols": 400,
+       "nnz": 1344,
+       "msg_updates_per_iter": 2688,
+       "bp_iters_mean": 18.265,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.138,
+       "msg_updates_mean": 49096.32,
+       "osd_elimination": "192 x 400 GF(2), rank<=192",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 99313.536
+    },
+    "bposd_corr": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "joint",
+       "rows": 384,
+       "cols": 1200,
+       "nnz": 5376,
+       "msg_updates_per_iter": 10752,
+       "bp_iters_mean": 15.863,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.122,
+       "msg_updates_mean": 170558.976,
+       "osd_elimination": "384 x 1200 GF(2), rank<=384",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 170558.976
+    }
+   }
+  },
+  "hgp-400|independent": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-400_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1214532,
+     "weight_mib_fp32": 4.6330718994140625,
+     "params_active": 1214532,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 3795398144.0,
+     "flops_per_codeword_B512": 3795398144.0
+    },
+    "qecct": {
+     "source": "runs/qecct_hgp-400_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 6691393,
+     "weight_mib_fp32": 25.525638580322266,
+     "params_active": 6691393,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 2484321792.0,
+     "flops_per_codeword_B512": 2484321792.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_hgp-400_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 6692929,
+     "weight_mib_fp32": 25.531497955322266,
+     "params_active": 6692929,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 1879555584.0,
+     "flops_per_codeword_B512": 1879555584.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 192,
+       "cols": 400,
+       "nnz": 1344,
+       "msg_updates_per_iter": 2688,
+       "bp_iters_mean": 43.085,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 115812.48,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 115812.48
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 192,
+       "cols": 400,
+       "nnz": 1344,
+       "msg_updates_per_iter": 2688,
+       "bp_iters_mean": 43.085,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.376,
+       "msg_updates_mean": 115812.48,
+       "osd_elimination": "192 x 400 GF(2), rank<=192",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 115812.48
+    }
+   }
+  },
+  "hgp-asym|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-asym_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1216534,
+     "weight_mib_fp32": 4.640708923339844,
+     "params_active": 1216534,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 4755123120.0,
+     "flops_per_codeword_B512": 4755123120.0
+    },
+    "qecct": {
+     "source": "runs/qecct_hgp-asym_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 35271457,
+     "weight_mib_fp32": 134.54993057250977,
+     "params_active": 35271457,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 10288805760.0,
+     "flops_per_codeword_B512": 10288805760.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_hgp-asym_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 35272993,
+     "weight_mib_fp32": 134.55578994750977,
+     "params_active": 35272993,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 6509016960.0,
+     "flops_per_codeword_B512": 6509016960.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 240,
+       "cols": 500,
+       "nnz": 1680,
+       "msg_updates_per_iter": 3360,
+       "bp_iters_mean": 18.267,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 61377.119999999995,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 240,
+       "cols": 500,
+       "nnz": 1680,
+       "msg_updates_per_iter": 3360,
+       "bp_iters_mean": 22.901,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 76947.36,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 138324.47999999998
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 240,
+       "cols": 500,
+       "nnz": 1680,
+       "msg_updates_per_iter": 3360,
+       "bp_iters_mean": 18.267,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.134,
+       "msg_updates_mean": 61377.119999999995,
+       "osd_elimination": "240 x 500 GF(2), rank<=240",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 240,
+       "cols": 500,
+       "nnz": 1680,
+       "msg_updates_per_iter": 3360,
+       "bp_iters_mean": 22.901,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.181,
+       "msg_updates_mean": 76947.36,
+       "osd_elimination": "240 x 500 GF(2), rank<=240",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 138324.47999999998
+    },
+    "bposd_corr": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "joint",
+       "rows": 480,
+       "cols": 1500,
+       "nnz": 6720,
+       "msg_updates_per_iter": 13440,
+       "bp_iters_mean": 18.988,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.152,
+       "msg_updates_mean": 255198.72,
+       "osd_elimination": "480 x 1500 GF(2), rank<=480",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 255198.72
+    }
+   }
+  },
+  "hgp-asym|independent": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-asym_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1216534,
+     "weight_mib_fp32": 4.640708923339844,
+     "params_active": 1216534,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 4755123120.0,
+     "flops_per_codeword_B512": 4755123120.0
+    },
+    "qecct": {
+     "source": "runs/qecct_hgp-asym_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 9760737,
+     "weight_mib_fp32": 37.234256744384766,
+     "params_active": 9760737,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 3445235680.0,
+     "flops_per_codeword_B512": 3445235680.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_hgp-asym_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 9762273,
+     "weight_mib_fp32": 37.240116119384766,
+     "params_active": 9762273,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 2500288480.0,
+     "flops_per_codeword_B512": 2500288480.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 240,
+       "cols": 500,
+       "nnz": 1680,
+       "msg_updates_per_iter": 3360,
+       "bp_iters_mean": 41.897,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 140773.91999999998,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 140773.91999999998
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 240,
+       "cols": 500,
+       "nnz": 1680,
+       "msg_updates_per_iter": 3360,
+       "bp_iters_mean": 41.897,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.359,
+       "msg_updates_mean": 140773.91999999998,
+       "osd_elimination": "240 x 500 GF(2), rank<=240",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 140773.91999999998
+    }
+   }
+  },
+  "hgp-625|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-625_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 1218536,
+     "weight_mib_fp32": 4.648345947265625,
+     "params_active": 1218536,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 5957528200.0,
+     "flops_per_codeword_B512": 5957528200.0
+    },
+    "qecct": {
+     "source": "runs/qecct_hgp-625_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 54379317,
+     "weight_mib_fp32": 207.44063186645508,
+     "params_active": 54379317,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 14984966200.0,
+     "flops_per_codeword_B512": 14984966200.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_hgp-625_depolarizing_xz_N6_d128_s42/best.pt",
+     "params_allocated": 54380853,
+     "weight_mib_fp32": 207.44649124145508,
+     "params_active": 54380853,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 9079046200.0,
+     "flops_per_codeword_B512": 9079046200.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 300,
+       "cols": 625,
+       "nnz": 2100,
+       "msg_updates_per_iter": 4200,
+       "bp_iters_mean": 20.351,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 85474.2,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 300,
+       "cols": 625,
+       "nnz": 2100,
+       "msg_updates_per_iter": 4200,
+       "bp_iters_mean": 20.919,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 87859.8,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 173334.0
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 300,
+       "cols": 625,
+       "nnz": 2100,
+       "msg_updates_per_iter": 4200,
+       "bp_iters_mean": 20.351,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.151,
+       "msg_updates_mean": 85474.2,
+       "osd_elimination": "300 x 625 GF(2), rank<=300",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 300,
+       "cols": 625,
+       "nnz": 2100,
+       "msg_updates_per_iter": 4200,
+       "bp_iters_mean": 20.919,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.156,
+       "msg_updates_mean": 87859.8,
+       "osd_elimination": "300 x 625 GF(2), rank<=300",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 173334.0
+    },
+    "bposd_corr": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "joint",
+       "rows": 600,
+       "cols": 1875,
+       "nnz": 8400,
+       "msg_updates_per_iter": 16800,
+       "bp_iters_mean": 18.574,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.147,
+       "msg_updates_mean": 312043.2,
+       "osd_elimination": "600 x 1875 GF(2), rank<=600",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 312043.2
+    }
+   }
+  },
+  "hgp-625|independent": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-625_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 1218536,
+     "weight_mib_fp32": 4.648345947265625,
+     "params_active": 1218536,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 5957528200.0,
+     "flops_per_codeword_B512": 5957528200.0
+    },
+    "qecct": {
+     "source": "runs/qecct_hgp-625_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 14550292,
+     "weight_mib_fp32": 55.50495910644531,
+     "params_active": 14550292,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 4837534350.0,
+     "flops_per_codeword_B512": 4837534350.0
+    },
+    "crossqecct": {
+     "source": "runs/crossqecct_hgp-625_independent_x_N6_d128_s42/best.pt",
+     "params_allocated": 14551828,
+     "weight_mib_fp32": 55.51081848144531,
+     "params_active": 14551828,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 3361054350.0,
+     "flops_per_codeword_B512": 3361054350.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 300,
+       "cols": 625,
+       "nnz": 2100,
+       "msg_updates_per_iter": 4200,
+       "bp_iters_mean": 45.969,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 193069.80000000002,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 193069.80000000002
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 300,
+       "cols": 625,
+       "nnz": 2100,
+       "msg_updates_per_iter": 4200,
+       "bp_iters_mean": 45.969,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.394,
+       "msg_updates_mean": 193069.80000000002,
+       "osd_elimination": "300 x 625 GF(2), rank<=300",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 193069.80000000002
+    }
+   }
+  },
+  "hgp-1600|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-1600_depolarizing_xz_N6_d128_s42/last.pt",
+     "params_allocated": 1232900,
+     "weight_mib_fp32": 4.7031402587890625,
+     "params_active": 1232900,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 15461232640.0,
+     "flops_per_codeword_B512": 15461232640.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 768,
+       "cols": 1600,
+       "nnz": 5376,
+       "msg_updates_per_iter": 10752,
+       "bp_iters_mean": 18.304,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 196804.60799999998,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 768,
+       "cols": 1600,
+       "nnz": 5376,
+       "msg_updates_per_iter": 10752,
+       "bp_iters_mean": 17.855,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 191976.96,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 388781.56799999997
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 768,
+       "cols": 1600,
+       "nnz": 5376,
+       "msg_updates_per_iter": 10752,
+       "bp_iters_mean": 18.304,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.12,
+       "msg_updates_mean": 196804.60799999998,
+       "osd_elimination": "768 x 1600 GF(2), rank<=768",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 768,
+       "cols": 1600,
+       "nnz": 5376,
+       "msg_updates_per_iter": 10752,
+       "bp_iters_mean": 17.855,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.113,
+       "msg_updates_mean": 191976.96,
+       "osd_elimination": "768 x 1600 GF(2), rank<=768",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 388781.56799999997
+    }
+   }
+  },
+  "hgp-3600|depolarizing": {
+   "neural": {
+    "product": {
+     "source": "runs/product_hgp-3600_depolarizing_xz_N6_d128_s42/last.pt",
+     "params_allocated": 1257540,
+     "weight_mib_fp32": 4.7971343994140625,
+     "params_active": 1257540,
+     "params_inert": 0,
+     "flops_per_codeword_B1": 35422493184.0,
+     "flops_per_codeword_B512": 35422493184.0
+    }
+   },
+   "classical": {
+    "bp": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 1728,
+       "cols": 3600,
+       "nnz": 12096,
+       "msg_updates_per_iter": 24192,
+       "bp_iters_mean": 14.316,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 346332.672,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 1728,
+       "cols": 3600,
+       "nnz": 12096,
+       "msg_updates_per_iter": 24192,
+       "bp_iters_mean": 14.281,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": null,
+       "msg_updates_mean": 345485.952,
+       "osd_elimination": null,
+       "osd_cs_candidates": null
+      }
+     ],
+     "msg_updates_mean_total": 691818.6240000001
+    },
+    "bposd": {
+     "p": 0.041765,
+     "n_syndromes": 1000,
+     "components": [
+      {
+       "matrix": "Hz(X errors)",
+       "rows": 1728,
+       "cols": 3600,
+       "nnz": 12096,
+       "msg_updates_per_iter": 24192,
+       "bp_iters_mean": 14.316,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.062,
+       "msg_updates_mean": 346332.672,
+       "osd_elimination": "1728 x 3600 GF(2), rank<=1728",
+       "osd_cs_candidates": 55
+      },
+      {
+       "matrix": "Hx(Z errors)",
+       "rows": 1728,
+       "cols": 3600,
+       "nnz": 12096,
+       "msg_updates_per_iter": 24192,
+       "bp_iters_mean": 14.281,
+       "bp_iters_p95": 100.0,
+       "bp_iters_max": 100,
+       "osd_fraction": 0.057,
+       "msg_updates_mean": 345485.952,
+       "osd_elimination": "1728 x 3600 GF(2), rank<=1728",
+       "osd_cs_candidates": 55
+      }
+     ],
+     "msg_updates_mean_total": 691818.6240000001
+    }
+   }
+  }
+ }
+}

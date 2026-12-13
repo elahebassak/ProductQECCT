@@ -216,6 +216,13 @@ def main():
 
     t_start = time.time()
     history = []
+    hist_path = os.path.join(out_dir, "history.json")
+    if resume and os.path.exists(hist_path):
+        # a chained job continues the run: keep the epochs already logged (multi-chunk runs used to lose them)
+        try:
+            history = [h for h in json.load(open(hist_path)) if h.get("epoch", 0) < start_epoch]
+        except (OSError, ValueError):
+            logging.warning("history.json unreadable; rebuild it with tools/history_from_log.py")
     global_step = (start_epoch - 1) * args.batches_per_epoch
     n_skipped = 0
     for epoch in range(start_epoch, args.epochs + 1):
@@ -307,7 +314,7 @@ def main():
             res = evaluate(model, sampler, p_test, args.test_samples, args.test_batch_size, args, device, f"Test[ep{epoch}]")
             with open(os.path.join(out_dir, f"test_epoch{epoch}.json"), "w") as f:
                 json.dump(res, f, indent=2)
-        with open(os.path.join(out_dir, "history.json"), "w") as f:
+        with open(hist_path, "w") as f:
             json.dump(history, f)
         if args.max_hours > 0 and (time.time() - t_start) / 3600.0 > args.max_hours:
             logging.info(f"max_hours reached after epoch {epoch}; stopping training")

@@ -3,7 +3,7 @@ results/all_results.json and results/all_results.csv, one record per (decoder, c
 
     python tools/aggregate_results.py [--runs runs] [--results results]
 """
-import argparse, csv, glob, json, os
+import argparse, csv, glob, json, os, re
 from collections import Counter
 
 ap = argparse.ArgumentParser(); ap.add_argument("--runs", default="runs"); ap.add_argument("--results", default="results")
@@ -17,7 +17,11 @@ for f in files:
         continue
     run = f.split("/")[-2] if f.startswith(a.runs) else os.path.basename(f)
     tag = run.split("_abl-")[1] if "_abl-" in run else ""
-    entries.append(dict(source=f, run=run, decoder=d["model"] + (f"[abl-{tag}]" if tag else ""),
+    m = re.search(r"_s(\d+)(?:_|$)", run)
+    seed = int(m.group(1)) if m else d.get("seed", 42)
+    # every reported run uses seed 42; a run with another seed is kept as a separate decoder entry
+    dec = d["model"] + (f"[abl-{tag}]" if tag else "") + (f"[s{seed}]" if seed != 42 else "")
+    entries.append(dict(source=f, run=run, decoder=dec, seed=seed,
                         code=d["code"], noise=d["noise"], err_types=d.get("err_types"), params=d.get("params"),
                         evaluated_epoch=d.get("evaluated_epoch", d.get("epoch")),
                         results={p: {k: v for k, v in r.items() if k in ("ler", "ler_strict", "ber", "ler_x", "ler_z", "samples")}

@@ -14,7 +14,8 @@ import textwrap
 # ----------------------------------------------------------------------------- CONFIG
 ACCOUNT = "<your-allocation>"
 MAIL = "<your-email>"
-PROJECT_DIR = "~/ProductQECCT"
+# the repository that holds this script (override with the PROJECT_DIR environment variable)
+PROJECT_DIR = os.environ.get("PROJECT_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VENV = "~/pqecct_env"
 GRES_SMALL = "gpu:h100_3g.40gb:1"     # MIG slice: toric codes, hgp-400/625/asym for the product model
 GRES_LARGE = "gpu:h100:1"             # full H100: hgp-1600/3600, and all QECCT/CrossQECCT HGP jobs

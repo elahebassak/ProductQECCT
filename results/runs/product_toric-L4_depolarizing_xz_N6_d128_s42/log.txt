@@ -1,525 +1,525 @@
-2026-10-09 16:16:49,475 args: {"model": "product", "code": "toric-L4", "noise": "depolarizing", "err_types": "xz", "out_root": "runs", "run_name": null, "seed": 42, "gpus": "0", "d_model": 128, "h": 8, "N_dec": 6, "dropout": 0.0, "d_g": 32, "N_g": 1, "no_share": false, "no_out_mix": false, "g_hidden_mult": 5, "no_g": 0, "no_mask": 0, "epochs": 300, "batches_per_epoch": 1000, "batch_size": 128, "lr": 0.0005, "lr_min": 1e-06, "grad_clip": 1.0, "weight_decay": 0.0, "warmup_steps": 1000, "max_skipped": 50, "amp": false, "lam_ber": 0.5, "lam_ler": 1.0, "lam_g": 0.5, "ler_warmup_epochs": 0, "p_test": "0.05:0.2:9", "p_train": null, "p_sampling": "discrete", "test_every": 20, "test_samples": 20000, "final_samples": 500000, "final_p_test": "0.05:0.2:18", "test_batch_size": 512, "resume": "auto", "max_hours": 22.0, "workers": 0}
-2026-10-09 16:16:49,658 CSSCode(toric-L4: [[32,2]], rx=16, rz=16, grid rows=4+4 cols=4+4), d <= min(4,4) (randomized upper bound)
-2026-10-09 16:16:49,869 model=product params=1,205,252 device=cuda
-2026-10-09 16:16:54,912 p_test=['0.0500', '0.0688', '0.0875', '0.1063', '0.1250', '0.1438', '0.1625', '0.1813', '0.2000']  p_train=['0.0500', '0.0688', '0.0875', '0.1063', '0.1250', '0.1438', '0.1625', '0.1813', '0.2000'] (discrete)
-2026-10-09 16:17:31,272 Epoch 1/300 lr=5.00e-04 loss=4.9909e-01 (ber 1.569e-01 ler 3.047e-01 g 2.318e-01) train LER=3.811e-01 LER_strict=5.956e-01 BER=5.675e-02 time=36.4s
-2026-10-09 16:17:31,799 best model saved
-2026-10-09 16:17:32,934 Test[ep1] p=0.0500: LER=3.840e-02 LER_strict=8.745e-02 BER=4.574e-03 (n=20000)
-2026-10-09 16:17:34,067 Test[ep1] p=0.0688: LER=7.825e-02 LER_strict=1.681e-01 BER=1.005e-02 (n=20000)
-2026-10-09 16:17:35,200 Test[ep1] p=0.0875: LER=1.351e-01 LER_strict=2.635e-01 BER=1.786e-02 (n=20000)
-2026-10-09 16:17:36,333 Test[ep1] p=0.1063: LER=2.075e-01 LER_strict=3.747e-01 BER=2.824e-02 (n=20000)
-2026-10-09 16:17:37,467 Test[ep1] p=0.1250: LER=2.920e-01 LER_strict=4.950e-01 BER=4.255e-02 (n=20000)
-2026-10-09 16:17:38,600 Test[ep1] p=0.1438: LER=3.707e-01 LER_strict=5.877e-01 BER=5.674e-02 (n=20000)
-2026-10-09 16:17:39,734 Test[ep1] p=0.1625: LER=4.589e-01 LER_strict=6.891e-01 BER=7.557e-02 (n=20000)
-2026-10-09 16:17:40,867 Test[ep1] p=0.1813: LER=5.343e-01 LER_strict=7.633e-01 BER=9.251e-02 (n=20000)
-2026-10-09 16:17:42,001 Test[ep1] p=0.2000: LER=6.075e-01 LER_strict=8.265e-01 BER=1.111e-01 (n=20000)
-2026-10-09 16:17:42,001 Test[ep1] time 10.2s
-2026-10-09 16:18:18,088 Epoch 2/300 lr=5.00e-04 loss=3.7256e-01 (ber 1.289e-01 ler 2.286e-01 g 1.590e-01) train LER=2.919e-01 LER_strict=4.541e-01 BER=4.805e-02 time=36.0s
-2026-10-09 16:18:19,060 best model saved
-2026-10-09 16:18:55,195 Epoch 3/300 lr=5.00e-04 loss=3.5557e-01 (ber 1.258e-01 ler 2.167e-01 g 1.520e-01) train LER=2.745e-01 LER_strict=4.224e-01 BER=4.686e-02 time=36.0s
-2026-10-09 16:18:55,477 best model saved
-2026-10-09 16:19:31,485 Epoch 4/300 lr=5.00e-04 loss=3.4759e-01 (ber 1.242e-01 ler 2.112e-01 g 1.487e-01) train LER=2.677e-01 LER_strict=4.108e-01 BER=4.628e-02 time=36.0s
-2026-10-09 16:19:32,088 best model saved
-2026-10-09 16:20:08,340 Epoch 5/300 lr=5.00e-04 loss=3.4678e-01 (ber 1.250e-01 ler 2.101e-01 g 1.484e-01) train LER=2.649e-01 LER_strict=4.107e-01 BER=4.654e-02 time=36.0s
-2026-10-09 16:20:09,159 best model saved
-2026-10-09 16:20:45,666 Epoch 6/300 lr=5.00e-04 loss=3.3880e-01 (ber 1.231e-01 ler 2.043e-01 g 1.459e-01) train LER=2.586e-01 LER_strict=4.032e-01 BER=4.574e-02 time=36.0s
-2026-10-09 16:20:46,206 best model saved
-2026-10-09 16:21:22,540 Epoch 7/300 lr=5.00e-04 loss=3.3906e-01 (ber 1.232e-01 ler 2.047e-01 g 1.456e-01) train LER=2.567e-01 LER_strict=4.041e-01 BER=4.571e-02 time=36.1s
-2026-10-09 16:21:59,242 Epoch 8/300 lr=4.99e-04 loss=3.3945e-01 (ber 1.237e-01 ler 2.046e-01 g 1.461e-01) train LER=2.578e-01 LER_strict=4.085e-01 BER=4.591e-02 time=36.1s
-2026-10-09 16:22:36,043 Epoch 9/300 lr=4.99e-04 loss=3.3431e-01 (ber 1.223e-01 ler 2.009e-01 g 1.445e-01) train LER=2.532e-01 LER_strict=4.039e-01 BER=4.552e-02 time=36.1s
-2026-10-09 16:22:36,601 best model saved
-2026-10-09 16:23:13,197 Epoch 10/300 lr=4.99e-04 loss=3.3300e-01 (ber 1.223e-01 ler 1.996e-01 g 1.444e-01) train LER=2.514e-01 LER_strict=4.018e-01 BER=4.541e-02 time=36.1s
-2026-10-09 16:23:13,940 best model saved
-2026-10-09 16:23:49,953 Epoch 11/300 lr=4.99e-04 loss=3.3072e-01 (ber 1.211e-01 ler 1.985e-01 g 1.433e-01) train LER=2.501e-01 LER_strict=4.023e-01 BER=4.497e-02 time=36.0s
-2026-10-09 16:23:50,398 best model saved
-2026-10-09 16:24:26,544 Epoch 12/300 lr=4.98e-04 loss=3.3253e-01 (ber 1.220e-01 ler 1.996e-01 g 1.438e-01) train LER=2.512e-01 LER_strict=4.010e-01 BER=4.542e-02 time=35.9s
-2026-10-09 16:25:02,802 Epoch 13/300 lr=4.98e-04 loss=3.2998e-01 (ber 1.209e-01 ler 1.979e-01 g 1.432e-01) train LER=2.496e-01 LER_strict=4.021e-01 BER=4.505e-02 time=35.9s
-2026-10-09 16:25:03,287 best model saved
-2026-10-09 16:25:39,348 Epoch 14/300 lr=4.98e-04 loss=3.3045e-01 (ber 1.210e-01 ler 1.982e-01 g 1.434e-01) train LER=2.491e-01 LER_strict=4.028e-01 BER=4.503e-02 time=36.0s
-2026-10-09 16:26:15,559 Epoch 15/300 lr=4.97e-04 loss=3.2885e-01 (ber 1.211e-01 ler 1.967e-01 g 1.433e-01) train LER=2.476e-01 LER_strict=4.031e-01 BER=4.512e-02 time=36.1s
-2026-10-09 16:26:16,090 best model saved
-2026-10-09 16:26:52,312 Epoch 16/300 lr=4.97e-04 loss=3.2965e-01 (ber 1.217e-01 ler 1.969e-01 g 1.439e-01) train LER=2.486e-01 LER_strict=4.004e-01 BER=4.532e-02 time=36.1s
-2026-10-09 16:27:28,632 Epoch 17/300 lr=4.97e-04 loss=3.2971e-01 (ber 1.215e-01 ler 1.973e-01 g 1.434e-01) train LER=2.481e-01 LER_strict=4.012e-01 BER=4.526e-02 time=36.1s
-2026-10-09 16:28:04,873 Epoch 18/300 lr=4.96e-04 loss=3.2676e-01 (ber 1.209e-01 ler 1.949e-01 g 1.428e-01) train LER=2.467e-01 LER_strict=4.011e-01 BER=4.493e-02 time=36.1s
-2026-10-09 16:28:05,258 best model saved
-2026-10-09 16:28:41,251 Epoch 19/300 lr=4.96e-04 loss=3.2838e-01 (ber 1.208e-01 ler 1.965e-01 g 1.429e-01) train LER=2.485e-01 LER_strict=4.049e-01 BER=4.510e-02 time=36.0s
-2026-10-09 16:29:17,504 Epoch 20/300 lr=4.95e-04 loss=3.2779e-01 (ber 1.209e-01 ler 1.959e-01 g 1.429e-01) train LER=2.458e-01 LER_strict=3.970e-01 BER=4.496e-02 time=36.0s
-2026-10-09 16:29:18,865 Test[ep20] p=0.0500: LER=2.545e-02 LER_strict=6.430e-02 BER=3.866e-03 (n=20000)
-2026-10-09 16:29:19,998 Test[ep20] p=0.0688: LER=5.065e-02 LER_strict=1.196e-01 BER=8.274e-03 (n=20000)
-2026-10-09 16:29:21,131 Test[ep20] p=0.0875: LER=9.270e-02 LER_strict=1.996e-01 BER=1.565e-02 (n=20000)
-2026-10-09 16:29:22,264 Test[ep20] p=0.1063: LER=1.545e-01 LER_strict=2.905e-01 BER=2.539e-02 (n=20000)
-2026-10-09 16:29:23,397 Test[ep20] p=0.1250: LER=2.230e-01 LER_strict=3.922e-01 BER=3.835e-02 (n=20000)
-2026-10-09 16:29:24,530 Test[ep20] p=0.1438: LER=3.003e-01 LER_strict=4.859e-01 BER=5.289e-02 (n=20000)
-2026-10-09 16:29:25,663 Test[ep20] p=0.1625: LER=3.769e-01 LER_strict=5.753e-01 BER=6.910e-02 (n=20000)
-2026-10-09 16:29:26,796 Test[ep20] p=0.1813: LER=4.590e-01 LER_strict=6.664e-01 BER=8.779e-02 (n=20000)
-2026-10-09 16:29:27,929 Test[ep20] p=0.2000: LER=5.379e-01 LER_strict=7.469e-01 BER=1.069e-01 (n=20000)
-2026-10-09 16:29:27,930 Test[ep20] time 10.2s
-2026-10-09 16:30:04,019 Epoch 21/300 lr=4.95e-04 loss=3.2519e-01 (ber 1.202e-01 ler 1.939e-01 g 1.423e-01) train LER=2.439e-01 LER_strict=3.974e-01 BER=4.474e-02 time=36.0s
-2026-10-09 16:30:04,215 best model saved
-2026-10-09 16:30:40,383 Epoch 22/300 lr=4.94e-04 loss=3.2390e-01 (ber 1.200e-01 ler 1.931e-01 g 1.416e-01) train LER=2.440e-01 LER_strict=3.972e-01 BER=4.469e-02 time=36.1s
-2026-10-09 16:30:40,954 best model saved
-2026-10-09 16:31:17,112 Epoch 23/300 lr=4.93e-04 loss=3.2620e-01 (ber 1.207e-01 ler 1.946e-01 g 1.425e-01) train LER=2.464e-01 LER_strict=3.984e-01 BER=4.499e-02 time=36.1s
-2026-10-09 16:31:53,351 Epoch 24/300 lr=4.93e-04 loss=3.2749e-01 (ber 1.210e-01 ler 1.955e-01 g 1.430e-01) train LER=2.468e-01 LER_strict=3.970e-01 BER=4.505e-02 time=36.1s
-2026-10-09 16:32:29,566 Epoch 25/300 lr=4.92e-04 loss=3.2407e-01 (ber 1.201e-01 ler 1.931e-01 g 1.418e-01) train LER=2.437e-01 LER_strict=3.974e-01 BER=4.474e-02 time=36.1s
-2026-10-09 16:33:06,041 Epoch 26/300 lr=4.91e-04 loss=3.2649e-01 (ber 1.211e-01 ler 1.946e-01 g 1.427e-01) train LER=2.454e-01 LER_strict=3.978e-01 BER=4.507e-02 time=36.0s
-2026-10-09 16:33:42,192 Epoch 27/300 lr=4.91e-04 loss=3.2186e-01 (ber 1.194e-01 ler 1.917e-01 g 1.410e-01) train LER=2.425e-01 LER_strict=3.932e-01 BER=4.447e-02 time=36.0s
-2026-10-09 16:33:42,527 best model saved
-2026-10-09 16:34:18,669 Epoch 28/300 lr=4.90e-04 loss=3.2557e-01 (ber 1.210e-01 ler 1.936e-01 g 1.429e-01) train LER=2.457e-01 LER_strict=3.972e-01 BER=4.518e-02 time=36.1s
-2026-10-09 16:34:55,245 Epoch 29/300 lr=4.89e-04 loss=3.2399e-01 (ber 1.204e-01 ler 1.928e-01 g 1.419e-01) train LER=2.439e-01 LER_strict=3.959e-01 BER=4.485e-02 time=36.1s
-2026-10-09 16:35:31,945 Epoch 30/300 lr=4.89e-04 loss=3.2219e-01 (ber 1.193e-01 ler 1.919e-01 g 1.413e-01) train LER=2.427e-01 LER_strict=3.934e-01 BER=4.438e-02 time=36.1s
-2026-10-09 16:36:08,460 Epoch 31/300 lr=4.88e-04 loss=3.2428e-01 (ber 1.206e-01 ler 1.928e-01 g 1.423e-01) train LER=2.430e-01 LER_strict=3.947e-01 BER=4.498e-02 time=36.1s
-2026-10-09 16:36:44,986 Epoch 32/300 lr=4.87e-04 loss=3.2169e-01 (ber 1.194e-01 ler 1.914e-01 g 1.412e-01) train LER=2.421e-01 LER_strict=3.931e-01 BER=4.451e-02 time=36.0s
-2026-10-09 16:36:45,482 best model saved
-2026-10-09 16:37:21,596 Epoch 33/300 lr=4.86e-04 loss=3.2587e-01 (ber 1.207e-01 ler 1.940e-01 g 1.431e-01) train LER=2.443e-01 LER_strict=3.980e-01 BER=4.503e-02 time=36.1s
-2026-10-09 16:37:58,062 Epoch 34/300 lr=4.85e-04 loss=3.2233e-01 (ber 1.197e-01 ler 1.921e-01 g 1.409e-01) train LER=2.422e-01 LER_strict=3.972e-01 BER=4.457e-02 time=36.1s
-2026-10-09 16:38:34,604 Epoch 35/300 lr=4.84e-04 loss=3.2456e-01 (ber 1.207e-01 ler 1.930e-01 g 1.425e-01) train LER=2.443e-01 LER_strict=3.995e-01 BER=4.495e-02 time=36.1s
-2026-10-09 16:39:11,143 Epoch 36/300 lr=4.83e-04 loss=3.2200e-01 (ber 1.198e-01 ler 1.913e-01 g 1.416e-01) train LER=2.419e-01 LER_strict=3.937e-01 BER=4.466e-02 time=36.1s
-2026-10-09 16:39:47,472 Epoch 37/300 lr=4.82e-04 loss=3.2531e-01 (ber 1.211e-01 ler 1.934e-01 g 1.427e-01) train LER=2.443e-01 LER_strict=3.942e-01 BER=4.509e-02 time=36.1s
-2026-10-09 16:40:24,099 Epoch 38/300 lr=4.82e-04 loss=3.2341e-01 (ber 1.203e-01 ler 1.924e-01 g 1.417e-01) train LER=2.429e-01 LER_strict=3.978e-01 BER=4.491e-02 time=36.1s
-2026-10-09 16:41:00,649 Epoch 39/300 lr=4.81e-04 loss=3.2051e-01 (ber 1.193e-01 ler 1.902e-01 g 1.412e-01) train LER=2.410e-01 LER_strict=3.937e-01 BER=4.446e-02 time=36.1s
-2026-10-09 16:41:01,268 best model saved
-2026-10-09 16:41:37,323 Epoch 40/300 lr=4.79e-04 loss=3.2322e-01 (ber 1.206e-01 ler 1.918e-01 g 1.422e-01) train LER=2.423e-01 LER_strict=3.943e-01 BER=4.493e-02 time=36.0s
-2026-10-09 16:41:38,922 Test[ep40] p=0.0500: LER=2.125e-02 LER_strict=5.735e-02 BER=3.723e-03 (n=20000)
-2026-10-09 16:41:40,055 Test[ep40] p=0.0688: LER=4.965e-02 LER_strict=1.160e-01 BER=8.189e-03 (n=20000)
-2026-10-09 16:41:41,188 Test[ep40] p=0.0875: LER=9.255e-02 LER_strict=1.980e-01 BER=1.559e-02 (n=20000)
-2026-10-09 16:41:42,320 Test[ep40] p=0.1063: LER=1.507e-01 LER_strict=2.913e-01 BER=2.557e-02 (n=20000)
-2026-10-09 16:41:43,453 Test[ep40] p=0.1250: LER=2.158e-01 LER_strict=3.826e-01 BER=3.817e-02 (n=20000)
-2026-10-09 16:41:44,585 Test[ep40] p=0.1438: LER=2.919e-01 LER_strict=4.805e-01 BER=5.218e-02 (n=20000)
-2026-10-09 16:41:45,718 Test[ep40] p=0.1625: LER=3.737e-01 LER_strict=5.760e-01 BER=6.869e-02 (n=20000)
-2026-10-09 16:41:46,851 Test[ep40] p=0.1813: LER=4.552e-01 LER_strict=6.688e-01 BER=8.608e-02 (n=20000)
-2026-10-09 16:41:47,983 Test[ep40] p=0.2000: LER=5.393e-01 LER_strict=7.407e-01 BER=1.067e-01 (n=20000)
-2026-10-09 16:41:47,984 Test[ep40] time 10.2s
-2026-10-09 16:42:24,114 Epoch 41/300 lr=4.78e-04 loss=3.2204e-01 (ber 1.200e-01 ler 1.913e-01 g 1.416e-01) train LER=2.410e-01 LER_strict=3.926e-01 BER=4.465e-02 time=36.0s
-2026-10-09 16:43:00,672 Epoch 42/300 lr=4.77e-04 loss=3.2244e-01 (ber 1.201e-01 ler 1.916e-01 g 1.415e-01) train LER=2.425e-01 LER_strict=3.976e-01 BER=4.478e-02 time=36.0s
-2026-10-09 16:43:36,913 Epoch 43/300 lr=4.76e-04 loss=3.2352e-01 (ber 1.203e-01 ler 1.925e-01 g 1.418e-01) train LER=2.436e-01 LER_strict=3.985e-01 BER=4.487e-02 time=36.0s
-2026-10-09 16:44:13,418 Epoch 44/300 lr=4.75e-04 loss=3.1967e-01 (ber 1.193e-01 ler 1.898e-01 g 1.405e-01) train LER=2.400e-01 LER_strict=3.966e-01 BER=4.452e-02 time=36.0s
-2026-10-09 16:44:13,998 best model saved
-2026-10-09 16:44:50,006 Epoch 45/300 lr=4.74e-04 loss=3.1959e-01 (ber 1.194e-01 ler 1.896e-01 g 1.407e-01) train LER=2.380e-01 LER_strict=3.950e-01 BER=4.443e-02 time=36.0s
-2026-10-09 16:44:50,382 best model saved
-2026-10-09 16:45:26,364 Epoch 46/300 lr=4.73e-04 loss=3.2207e-01 (ber 1.202e-01 ler 1.911e-01 g 1.418e-01) train LER=2.401e-01 LER_strict=3.952e-01 BER=4.469e-02 time=36.0s
-2026-10-09 16:46:02,725 Epoch 47/300 lr=4.72e-04 loss=3.1962e-01 (ber 1.194e-01 ler 1.893e-01 g 1.412e-01) train LER=2.394e-01 LER_strict=3.945e-01 BER=4.454e-02 time=36.0s
-2026-10-09 16:46:39,119 Epoch 48/300 lr=4.70e-04 loss=3.2053e-01 (ber 1.197e-01 ler 1.902e-01 g 1.410e-01) train LER=2.398e-01 LER_strict=3.965e-01 BER=4.465e-02 time=36.0s
-2026-10-09 16:47:15,499 Epoch 49/300 lr=4.69e-04 loss=3.2017e-01 (ber 1.194e-01 ler 1.900e-01 g 1.409e-01) train LER=2.402e-01 LER_strict=3.942e-01 BER=4.453e-02 time=36.0s
-2026-10-09 16:47:51,916 Epoch 50/300 lr=4.68e-04 loss=3.2030e-01 (ber 1.194e-01 ler 1.901e-01 g 1.410e-01) train LER=2.392e-01 LER_strict=3.899e-01 BER=4.441e-02 time=36.0s
-2026-10-09 16:48:28,310 Epoch 51/300 lr=4.67e-04 loss=3.2022e-01 (ber 1.196e-01 ler 1.900e-01 g 1.409e-01) train LER=2.408e-01 LER_strict=3.963e-01 BER=4.470e-02 time=36.0s
-2026-10-09 16:49:04,871 Epoch 52/300 lr=4.65e-04 loss=3.2105e-01 (ber 1.203e-01 ler 1.899e-01 g 1.419e-01) train LER=2.402e-01 LER_strict=3.959e-01 BER=4.491e-02 time=36.0s
-2026-10-09 16:49:41,464 Epoch 53/300 lr=4.64e-04 loss=3.1929e-01 (ber 1.192e-01 ler 1.893e-01 g 1.408e-01) train LER=2.398e-01 LER_strict=3.939e-01 BER=4.452e-02 time=36.0s
-2026-10-09 16:49:42,294 best model saved
-2026-10-09 16:50:18,495 Epoch 54/300 lr=4.63e-04 loss=3.1931e-01 (ber 1.197e-01 ler 1.890e-01 g 1.409e-01) train LER=2.381e-01 LER_strict=3.943e-01 BER=4.467e-02 time=36.0s
-2026-10-09 16:50:54,667 Epoch 55/300 lr=4.61e-04 loss=3.1929e-01 (ber 1.192e-01 ler 1.893e-01 g 1.408e-01) train LER=2.390e-01 LER_strict=3.966e-01 BER=4.443e-02 time=36.0s
-2026-10-09 16:50:55,382 best model saved
-2026-10-09 16:51:31,638 Epoch 56/300 lr=4.60e-04 loss=3.1957e-01 (ber 1.194e-01 ler 1.896e-01 g 1.406e-01) train LER=2.407e-01 LER_strict=3.924e-01 BER=4.448e-02 time=36.0s
-2026-10-09 16:52:08,186 Epoch 57/300 lr=4.58e-04 loss=3.1816e-01 (ber 1.190e-01 ler 1.885e-01 g 1.402e-01) train LER=2.397e-01 LER_strict=3.913e-01 BER=4.442e-02 time=36.0s
-2026-10-09 16:52:08,617 best model saved
-2026-10-09 16:52:44,575 Epoch 58/300 lr=4.57e-04 loss=3.1888e-01 (ber 1.190e-01 ler 1.891e-01 g 1.405e-01) train LER=2.383e-01 LER_strict=3.896e-01 BER=4.433e-02 time=35.9s
-2026-10-09 16:53:20,803 Epoch 59/300 lr=4.55e-04 loss=3.2024e-01 (ber 1.198e-01 ler 1.899e-01 g 1.408e-01) train LER=2.406e-01 LER_strict=3.975e-01 BER=4.459e-02 time=36.0s
-2026-10-09 16:53:57,364 Epoch 60/300 lr=4.54e-04 loss=3.1899e-01 (ber 1.193e-01 ler 1.891e-01 g 1.405e-01) train LER=2.391e-01 LER_strict=3.926e-01 BER=4.452e-02 time=36.1s
-2026-10-09 16:53:58,628 Test[ep60] p=0.0500: LER=2.240e-02 LER_strict=6.185e-02 BER=3.792e-03 (n=20000)
-2026-10-09 16:53:59,760 Test[ep60] p=0.0688: LER=4.725e-02 LER_strict=1.168e-01 BER=7.895e-03 (n=20000)
-2026-10-09 16:54:00,893 Test[ep60] p=0.0875: LER=8.830e-02 LER_strict=2.012e-01 BER=1.543e-02 (n=20000)
-2026-10-09 16:54:02,026 Test[ep60] p=0.1063: LER=1.469e-01 LER_strict=2.893e-01 BER=2.499e-02 (n=20000)
-2026-10-09 16:54:03,159 Test[ep60] p=0.1250: LER=2.122e-01 LER_strict=3.892e-01 BER=3.682e-02 (n=20000)
-2026-10-09 16:54:04,291 Test[ep60] p=0.1438: LER=2.901e-01 LER_strict=4.954e-01 BER=5.259e-02 (n=20000)
-2026-10-09 16:54:05,424 Test[ep60] p=0.1625: LER=3.707e-01 LER_strict=5.856e-01 BER=6.796e-02 (n=20000)
-2026-10-09 16:54:06,557 Test[ep60] p=0.1813: LER=4.457e-01 LER_strict=6.673e-01 BER=8.537e-02 (n=20000)
-2026-10-09 16:54:07,689 Test[ep60] p=0.2000: LER=5.280e-01 LER_strict=7.422e-01 BER=1.046e-01 (n=20000)
-2026-10-09 16:54:07,690 Test[ep60] time 10.2s
-2026-10-09 16:54:44,007 Epoch 61/300 lr=4.52e-04 loss=3.1986e-01 (ber 1.194e-01 ler 1.899e-01 g 1.406e-01) train LER=2.396e-01 LER_strict=3.943e-01 BER=4.445e-02 time=36.0s
-2026-10-09 16:55:20,415 Epoch 62/300 lr=4.51e-04 loss=3.2031e-01 (ber 1.193e-01 ler 1.901e-01 g 1.411e-01) train LER=2.405e-01 LER_strict=3.913e-01 BER=4.449e-02 time=36.1s
-2026-10-09 16:55:56,732 Epoch 63/300 lr=4.49e-04 loss=3.1809e-01 (ber 1.195e-01 ler 1.879e-01 g 1.408e-01) train LER=2.381e-01 LER_strict=3.919e-01 BER=4.451e-02 time=36.1s
-2026-10-09 16:55:56,954 best model saved
-2026-10-09 16:56:33,057 Epoch 64/300 lr=4.48e-04 loss=3.1968e-01 (ber 1.197e-01 ler 1.894e-01 g 1.409e-01) train LER=2.390e-01 LER_strict=3.943e-01 BER=4.469e-02 time=36.0s
-2026-10-09 16:57:09,156 Epoch 65/300 lr=4.46e-04 loss=3.1892e-01 (ber 1.195e-01 ler 1.887e-01 g 1.409e-01) train LER=2.387e-01 LER_strict=3.891e-01 BER=4.455e-02 time=36.0s
-2026-10-09 16:57:45,603 Epoch 66/300 lr=4.44e-04 loss=3.1644e-01 (ber 1.184e-01 ler 1.874e-01 g 1.396e-01) train LER=2.387e-01 LER_strict=3.951e-01 BER=4.423e-02 time=36.0s
-2026-10-09 16:57:45,894 best model saved
-2026-10-09 16:58:21,992 Epoch 67/300 lr=4.43e-04 loss=3.1965e-01 (ber 1.197e-01 ler 1.894e-01 g 1.409e-01) train LER=2.392e-01 LER_strict=3.957e-01 BER=4.472e-02 time=36.1s
-2026-10-09 16:58:58,426 Epoch 68/300 lr=4.41e-04 loss=3.1831e-01 (ber 1.191e-01 ler 1.885e-01 g 1.405e-01) train LER=2.375e-01 LER_strict=3.879e-01 BER=4.433e-02 time=36.0s
-2026-10-09 16:59:34,537 Epoch 69/300 lr=4.39e-04 loss=3.1936e-01 (ber 1.198e-01 ler 1.890e-01 g 1.409e-01) train LER=2.384e-01 LER_strict=3.934e-01 BER=4.465e-02 time=36.0s
-2026-10-09 17:00:10,887 Epoch 70/300 lr=4.38e-04 loss=3.1581e-01 (ber 1.182e-01 ler 1.870e-01 g 1.393e-01) train LER=2.365e-01 LER_strict=3.877e-01 BER=4.408e-02 time=35.9s
-2026-10-09 17:00:11,352 best model saved
-2026-10-09 17:00:47,413 Epoch 71/300 lr=4.36e-04 loss=3.1991e-01 (ber 1.200e-01 ler 1.894e-01 g 1.410e-01) train LER=2.392e-01 LER_strict=3.930e-01 BER=4.484e-02 time=36.0s
-2026-10-09 17:01:23,729 Epoch 72/300 lr=4.34e-04 loss=3.1841e-01 (ber 1.191e-01 ler 1.887e-01 g 1.403e-01) train LER=2.378e-01 LER_strict=3.910e-01 BER=4.435e-02 time=36.0s
-2026-10-09 17:02:00,065 Epoch 73/300 lr=4.32e-04 loss=3.1948e-01 (ber 1.195e-01 ler 1.895e-01 g 1.405e-01) train LER=2.405e-01 LER_strict=3.950e-01 BER=4.469e-02 time=36.1s
-2026-10-09 17:02:36,739 Epoch 74/300 lr=4.31e-04 loss=3.1937e-01 (ber 1.193e-01 ler 1.893e-01 g 1.408e-01) train LER=2.406e-01 LER_strict=3.957e-01 BER=4.457e-02 time=36.2s
-2026-10-09 17:03:12,830 Epoch 75/300 lr=4.29e-04 loss=3.1814e-01 (ber 1.191e-01 ler 1.884e-01 g 1.403e-01) train LER=2.370e-01 LER_strict=3.956e-01 BER=4.439e-02 time=35.9s
-2026-10-09 17:03:48,883 Epoch 76/300 lr=4.27e-04 loss=3.1875e-01 (ber 1.192e-01 ler 1.890e-01 g 1.402e-01) train LER=2.389e-01 LER_strict=3.924e-01 BER=4.455e-02 time=35.9s
-2026-10-09 17:04:25,201 Epoch 77/300 lr=4.25e-04 loss=3.1983e-01 (ber 1.201e-01 ler 1.892e-01 g 1.413e-01) train LER=2.398e-01 LER_strict=3.939e-01 BER=4.484e-02 time=35.9s
-2026-10-09 17:05:01,732 Epoch 78/300 lr=4.23e-04 loss=3.1842e-01 (ber 1.194e-01 ler 1.884e-01 g 1.406e-01) train LER=2.377e-01 LER_strict=3.917e-01 BER=4.461e-02 time=35.9s
-2026-10-09 17:05:38,493 Epoch 79/300 lr=4.21e-04 loss=3.1714e-01 (ber 1.185e-01 ler 1.879e-01 g 1.401e-01) train LER=2.360e-01 LER_strict=3.855e-01 BER=4.412e-02 time=35.9s
-2026-10-09 17:06:15,043 Epoch 80/300 lr=4.19e-04 loss=3.2049e-01 (ber 1.201e-01 ler 1.900e-01 g 1.409e-01) train LER=2.410e-01 LER_strict=3.918e-01 BER=4.476e-02 time=35.9s
-2026-10-09 17:06:16,305 Test[ep80] p=0.0500: LER=2.155e-02 LER_strict=6.775e-02 BER=3.897e-03 (n=20000)
-2026-10-09 17:06:17,428 Test[ep80] p=0.0688: LER=4.830e-02 LER_strict=1.263e-01 BER=8.291e-03 (n=20000)
-2026-10-09 17:06:18,550 Test[ep80] p=0.0875: LER=8.915e-02 LER_strict=2.039e-01 BER=1.476e-02 (n=20000)
-2026-10-09 17:06:19,672 Test[ep80] p=0.1063: LER=1.452e-01 LER_strict=3.019e-01 BER=2.527e-02 (n=20000)
-2026-10-09 17:06:20,794 Test[ep80] p=0.1250: LER=2.057e-01 LER_strict=3.964e-01 BER=3.663e-02 (n=20000)
-2026-10-09 17:06:21,916 Test[ep80] p=0.1438: LER=2.869e-01 LER_strict=5.020e-01 BER=5.198e-02 (n=20000)
-2026-10-09 17:06:23,038 Test[ep80] p=0.1625: LER=3.678e-01 LER_strict=5.958e-01 BER=6.823e-02 (n=20000)
-2026-10-09 17:06:24,158 Test[ep80] p=0.1813: LER=4.437e-01 LER_strict=6.721e-01 BER=8.557e-02 (n=20000)
-2026-10-09 17:06:25,275 Test[ep80] p=0.2000: LER=5.262e-01 LER_strict=7.527e-01 BER=1.055e-01 (n=20000)
-2026-10-09 17:06:25,275 Test[ep80] time 10.1s
-2026-10-09 17:07:01,216 Epoch 81/300 lr=4.17e-04 loss=3.1761e-01 (ber 1.190e-01 ler 1.880e-01 g 1.402e-01) train LER=2.378e-01 LER_strict=3.910e-01 BER=4.431e-02 time=35.9s
-2026-10-09 17:07:37,523 Epoch 82/300 lr=4.15e-04 loss=3.1959e-01 (ber 1.195e-01 ler 1.894e-01 g 1.408e-01) train LER=2.392e-01 LER_strict=3.927e-01 BER=4.457e-02 time=35.9s
-2026-10-09 17:08:13,949 Epoch 83/300 lr=4.14e-04 loss=3.1916e-01 (ber 1.198e-01 ler 1.888e-01 g 1.409e-01) train LER=2.394e-01 LER_strict=3.931e-01 BER=4.475e-02 time=35.9s
-2026-10-09 17:08:50,414 Epoch 84/300 lr=4.12e-04 loss=3.1675e-01 (ber 1.188e-01 ler 1.874e-01 g 1.399e-01) train LER=2.364e-01 LER_strict=3.924e-01 BER=4.429e-02 time=35.9s
-2026-10-09 17:09:26,396 Epoch 85/300 lr=4.10e-04 loss=3.1879e-01 (ber 1.194e-01 ler 1.890e-01 g 1.402e-01) train LER=2.373e-01 LER_strict=3.912e-01 BER=4.455e-02 time=35.9s
-2026-10-09 17:10:02,935 Epoch 86/300 lr=4.08e-04 loss=3.1785e-01 (ber 1.192e-01 ler 1.882e-01 g 1.402e-01) train LER=2.377e-01 LER_strict=3.935e-01 BER=4.448e-02 time=35.9s
-2026-10-09 17:10:39,426 Epoch 87/300 lr=4.05e-04 loss=3.1785e-01 (ber 1.193e-01 ler 1.880e-01 g 1.404e-01) train LER=2.374e-01 LER_strict=3.941e-01 BER=4.449e-02 time=35.9s
-2026-10-09 17:11:15,926 Epoch 88/300 lr=4.03e-04 loss=3.1577e-01 (ber 1.184e-01 ler 1.867e-01 g 1.397e-01) train LER=2.364e-01 LER_strict=3.909e-01 BER=4.418e-02 time=36.0s
-2026-10-09 17:11:16,147 best model saved
-2026-10-09 17:11:52,162 Epoch 89/300 lr=4.01e-04 loss=3.1745e-01 (ber 1.194e-01 ler 1.875e-01 g 1.404e-01) train LER=2.368e-01 LER_strict=3.900e-01 BER=4.455e-02 time=35.9s
-2026-10-09 17:12:28,784 Epoch 90/300 lr=3.99e-04 loss=3.1703e-01 (ber 1.190e-01 ler 1.874e-01 g 1.403e-01) train LER=2.371e-01 LER_strict=3.887e-01 BER=4.446e-02 time=35.9s
-2026-10-09 17:13:05,305 Epoch 91/300 lr=3.97e-04 loss=3.1749e-01 (ber 1.190e-01 ler 1.879e-01 g 1.401e-01) train LER=2.368e-01 LER_strict=3.889e-01 BER=4.439e-02 time=35.9s
-2026-10-09 17:13:41,749 Epoch 92/300 lr=3.95e-04 loss=3.1743e-01 (ber 1.193e-01 ler 1.877e-01 g 1.401e-01) train LER=2.361e-01 LER_strict=3.900e-01 BER=4.439e-02 time=35.9s
-2026-10-09 17:14:18,265 Epoch 93/300 lr=3.93e-04 loss=3.1533e-01 (ber 1.184e-01 ler 1.867e-01 g 1.389e-01) train LER=2.370e-01 LER_strict=3.888e-01 BER=4.424e-02 time=35.9s
-2026-10-09 17:14:18,981 best model saved
-2026-10-09 17:14:54,969 Epoch 94/300 lr=3.91e-04 loss=3.1485e-01 (ber 1.186e-01 ler 1.857e-01 g 1.397e-01) train LER=2.341e-01 LER_strict=3.878e-01 BER=4.421e-02 time=35.8s
-2026-10-09 17:14:55,632 best model saved
-2026-10-09 17:15:31,557 Epoch 95/300 lr=3.89e-04 loss=3.1756e-01 (ber 1.196e-01 ler 1.875e-01 g 1.406e-01) train LER=2.368e-01 LER_strict=3.917e-01 BER=4.457e-02 time=35.9s
-2026-10-09 17:16:07,759 Epoch 96/300 lr=3.86e-04 loss=3.1708e-01 (ber 1.193e-01 ler 1.874e-01 g 1.400e-01) train LER=2.367e-01 LER_strict=3.916e-01 BER=4.461e-02 time=35.8s
-2026-10-09 17:16:43,953 Epoch 97/300 lr=3.84e-04 loss=3.1739e-01 (ber 1.188e-01 ler 1.879e-01 g 1.403e-01) train LER=2.387e-01 LER_strict=3.934e-01 BER=4.441e-02 time=35.8s
-2026-10-09 17:17:20,312 Epoch 98/300 lr=3.82e-04 loss=3.1560e-01 (ber 1.185e-01 ler 1.866e-01 g 1.396e-01) train LER=2.357e-01 LER_strict=3.915e-01 BER=4.418e-02 time=35.8s
-2026-10-09 17:17:56,863 Epoch 99/300 lr=3.80e-04 loss=3.1638e-01 (ber 1.185e-01 ler 1.872e-01 g 1.398e-01) train LER=2.361e-01 LER_strict=3.876e-01 BER=4.419e-02 time=35.9s
-2026-10-09 17:18:33,463 Epoch 100/300 lr=3.78e-04 loss=3.1708e-01 (ber 1.189e-01 ler 1.873e-01 g 1.406e-01) train LER=2.378e-01 LER_strict=3.861e-01 BER=4.438e-02 time=35.9s
-2026-10-09 17:18:34,902 Test[ep100] p=0.0500: LER=2.215e-02 LER_strict=5.935e-02 BER=3.666e-03 (n=20000)
-2026-10-09 17:18:36,016 Test[ep100] p=0.0688: LER=4.555e-02 LER_strict=1.114e-01 BER=7.930e-03 (n=20000)
-2026-10-09 17:18:37,134 Test[ep100] p=0.0875: LER=8.780e-02 LER_strict=1.907e-01 BER=1.521e-02 (n=20000)
-2026-10-09 17:18:38,251 Test[ep100] p=0.1063: LER=1.452e-01 LER_strict=2.814e-01 BER=2.504e-02 (n=20000)
-2026-10-09 17:18:39,368 Test[ep100] p=0.1250: LER=2.059e-01 LER_strict=3.749e-01 BER=3.668e-02 (n=20000)
-2026-10-09 17:18:40,488 Test[ep100] p=0.1438: LER=2.850e-01 LER_strict=4.759e-01 BER=5.136e-02 (n=20000)
-2026-10-09 17:18:41,608 Test[ep100] p=0.1625: LER=3.608e-01 LER_strict=5.645e-01 BER=6.719e-02 (n=20000)
-2026-10-09 17:18:42,725 Test[ep100] p=0.1813: LER=4.452e-01 LER_strict=6.588e-01 BER=8.641e-02 (n=20000)
-2026-10-09 17:18:43,843 Test[ep100] p=0.2000: LER=5.261e-01 LER_strict=7.323e-01 BER=1.047e-01 (n=20000)
-2026-10-09 17:18:43,844 Test[ep100] time 10.1s
-2026-10-09 17:19:19,946 Epoch 101/300 lr=3.75e-04 loss=3.1524e-01 (ber 1.187e-01 ler 1.861e-01 g 1.396e-01) train LER=2.365e-01 LER_strict=3.862e-01 BER=4.433e-02 time=35.9s
-2026-10-09 17:19:56,157 Epoch 102/300 lr=3.73e-04 loss=3.1672e-01 (ber 1.189e-01 ler 1.872e-01 g 1.401e-01) train LER=2.366e-01 LER_strict=3.894e-01 BER=4.442e-02 time=35.9s
-2026-10-09 17:20:32,756 Epoch 103/300 lr=3.71e-04 loss=3.1574e-01 (ber 1.187e-01 ler 1.866e-01 g 1.397e-01) train LER=2.358e-01 LER_strict=3.892e-01 BER=4.424e-02 time=35.9s
-2026-10-09 17:21:09,224 Epoch 104/300 lr=3.68e-04 loss=3.1545e-01 (ber 1.182e-01 ler 1.865e-01 g 1.396e-01) train LER=2.355e-01 LER_strict=3.869e-01 BER=4.407e-02 time=35.9s
-2026-10-09 17:21:45,649 Epoch 105/300 lr=3.66e-04 loss=3.1691e-01 (ber 1.191e-01 ler 1.874e-01 g 1.400e-01) train LER=2.370e-01 LER_strict=3.886e-01 BER=4.449e-02 time=35.9s
-2026-10-09 17:22:22,077 Epoch 106/300 lr=3.64e-04 loss=3.1375e-01 (ber 1.178e-01 ler 1.853e-01 g 1.391e-01) train LER=2.348e-01 LER_strict=3.906e-01 BER=4.396e-02 time=35.8s
-2026-10-09 17:22:22,669 best model saved
-2026-10-09 17:22:58,497 Epoch 107/300 lr=3.61e-04 loss=3.1757e-01 (ber 1.194e-01 ler 1.877e-01 g 1.403e-01) train LER=2.376e-01 LER_strict=3.910e-01 BER=4.463e-02 time=35.8s
-2026-10-09 17:23:34,933 Epoch 108/300 lr=3.59e-04 loss=3.1668e-01 (ber 1.192e-01 ler 1.870e-01 g 1.403e-01) train LER=2.373e-01 LER_strict=3.961e-01 BER=4.449e-02 time=35.8s
-2026-10-09 17:24:11,406 Epoch 109/300 lr=3.57e-04 loss=3.1618e-01 (ber 1.186e-01 ler 1.871e-01 g 1.394e-01) train LER=2.366e-01 LER_strict=3.946e-01 BER=4.435e-02 time=35.9s
-2026-10-09 17:24:47,353 Epoch 110/300 lr=3.54e-04 loss=3.1736e-01 (ber 1.192e-01 ler 1.878e-01 g 1.400e-01) train LER=2.369e-01 LER_strict=3.869e-01 BER=4.441e-02 time=35.8s
-2026-10-09 17:25:23,807 Epoch 111/300 lr=3.52e-04 loss=3.1681e-01 (ber 1.191e-01 ler 1.871e-01 g 1.403e-01) train LER=2.377e-01 LER_strict=3.894e-01 BER=4.450e-02 time=35.8s
-2026-10-09 17:26:00,505 Epoch 112/300 lr=3.50e-04 loss=3.1720e-01 (ber 1.191e-01 ler 1.876e-01 g 1.401e-01) train LER=2.377e-01 LER_strict=3.947e-01 BER=4.456e-02 time=35.9s
-2026-10-09 17:26:37,011 Epoch 113/300 lr=3.47e-04 loss=3.1453e-01 (ber 1.181e-01 ler 1.859e-01 g 1.392e-01) train LER=2.352e-01 LER_strict=3.883e-01 BER=4.407e-02 time=36.0s
-2026-10-09 17:27:13,545 Epoch 114/300 lr=3.45e-04 loss=3.1506e-01 (ber 1.183e-01 ler 1.861e-01 g 1.396e-01) train LER=2.363e-01 LER_strict=3.897e-01 BER=4.421e-02 time=36.0s
-2026-10-09 17:27:50,208 Epoch 115/300 lr=3.42e-04 loss=3.1648e-01 (ber 1.186e-01 ler 1.873e-01 g 1.398e-01) train LER=2.366e-01 LER_strict=3.911e-01 BER=4.433e-02 time=36.0s
-2026-10-09 17:28:26,790 Epoch 116/300 lr=3.40e-04 loss=3.1617e-01 (ber 1.186e-01 ler 1.870e-01 g 1.398e-01) train LER=2.352e-01 LER_strict=3.914e-01 BER=4.412e-02 time=36.0s
-2026-10-09 17:29:03,278 Epoch 117/300 lr=3.37e-04 loss=3.1491e-01 (ber 1.185e-01 ler 1.860e-01 g 1.393e-01) train LER=2.348e-01 LER_strict=3.875e-01 BER=4.428e-02 time=36.0s
-2026-10-09 17:29:40,081 Epoch 118/300 lr=3.35e-04 loss=3.1627e-01 (ber 1.186e-01 ler 1.871e-01 g 1.397e-01) train LER=2.382e-01 LER_strict=3.935e-01 BER=4.427e-02 time=36.0s
-2026-10-09 17:30:16,763 Epoch 119/300 lr=3.33e-04 loss=3.1432e-01 (ber 1.181e-01 ler 1.856e-01 g 1.393e-01) train LER=2.341e-01 LER_strict=3.892e-01 BER=4.408e-02 time=36.0s
-2026-10-09 17:30:53,745 Epoch 120/300 lr=3.30e-04 loss=3.1559e-01 (ber 1.189e-01 ler 1.864e-01 g 1.396e-01) train LER=2.352e-01 LER_strict=3.886e-01 BER=4.431e-02 time=36.0s
-2026-10-09 17:30:55,325 Test[ep120] p=0.0500: LER=2.250e-02 LER_strict=6.500e-02 BER=3.872e-03 (n=20000)
-2026-10-09 17:30:56,457 Test[ep120] p=0.0688: LER=4.995e-02 LER_strict=1.239e-01 BER=8.218e-03 (n=20000)
-2026-10-09 17:30:57,590 Test[ep120] p=0.0875: LER=8.645e-02 LER_strict=1.978e-01 BER=1.477e-02 (n=20000)
-2026-10-09 17:30:58,722 Test[ep120] p=0.1063: LER=1.380e-01 LER_strict=2.824e-01 BER=2.358e-02 (n=20000)
-2026-10-09 17:30:59,854 Test[ep120] p=0.1250: LER=2.047e-01 LER_strict=3.758e-01 BER=3.629e-02 (n=20000)
-2026-10-09 17:31:00,987 Test[ep120] p=0.1438: LER=2.788e-01 LER_strict=4.773e-01 BER=5.116e-02 (n=20000)
-2026-10-09 17:31:02,119 Test[ep120] p=0.1625: LER=3.676e-01 LER_strict=5.775e-01 BER=6.847e-02 (n=20000)
-2026-10-09 17:31:03,251 Test[ep120] p=0.1813: LER=4.485e-01 LER_strict=6.654e-01 BER=8.606e-02 (n=20000)
-2026-10-09 17:31:04,384 Test[ep120] p=0.2000: LER=5.296e-01 LER_strict=7.392e-01 BER=1.055e-01 (n=20000)
-2026-10-09 17:31:04,384 Test[ep120] time 10.2s
-2026-10-09 17:31:40,512 Epoch 121/300 lr=3.28e-04 loss=3.1590e-01 (ber 1.185e-01 ler 1.867e-01 g 1.399e-01) train LER=2.350e-01 LER_strict=3.895e-01 BER=4.419e-02 time=35.9s
-2026-10-09 17:32:17,113 Epoch 122/300 lr=3.25e-04 loss=3.1344e-01 (ber 1.180e-01 ler 1.848e-01 g 1.393e-01) train LER=2.340e-01 LER_strict=3.915e-01 BER=4.403e-02 time=35.9s
-2026-10-09 17:32:17,389 best model saved
-2026-10-09 17:32:53,304 Epoch 123/300 lr=3.23e-04 loss=3.1525e-01 (ber 1.188e-01 ler 1.859e-01 g 1.400e-01) train LER=2.346e-01 LER_strict=3.938e-01 BER=4.434e-02 time=35.9s
-2026-10-09 17:33:29,304 Epoch 124/300 lr=3.20e-04 loss=3.1509e-01 (ber 1.182e-01 ler 1.863e-01 g 1.395e-01) train LER=2.358e-01 LER_strict=3.868e-01 BER=4.416e-02 time=35.9s
-2026-10-09 17:34:06,003 Epoch 125/300 lr=3.18e-04 loss=3.1611e-01 (ber 1.188e-01 ler 1.868e-01 g 1.399e-01) train LER=2.371e-01 LER_strict=3.896e-01 BER=4.433e-02 time=36.5s
-2026-10-09 17:34:42,821 Epoch 126/300 lr=3.15e-04 loss=3.1554e-01 (ber 1.187e-01 ler 1.862e-01 g 1.400e-01) train LER=2.337e-01 LER_strict=3.915e-01 BER=4.426e-02 time=36.7s
-2026-10-09 17:35:19,758 Epoch 127/300 lr=3.13e-04 loss=3.1682e-01 (ber 1.192e-01 ler 1.874e-01 g 1.397e-01) train LER=2.348e-01 LER_strict=3.917e-01 BER=4.447e-02 time=36.1s
-2026-10-09 17:35:56,116 Epoch 128/300 lr=3.10e-04 loss=3.1635e-01 (ber 1.193e-01 ler 1.867e-01 g 1.401e-01) train LER=2.365e-01 LER_strict=3.923e-01 BER=4.463e-02 time=35.8s
-2026-10-09 17:36:32,226 Epoch 129/300 lr=3.07e-04 loss=3.1349e-01 (ber 1.182e-01 ler 1.849e-01 g 1.391e-01) train LER=2.345e-01 LER_strict=3.914e-01 BER=4.406e-02 time=35.7s
-2026-10-09 17:37:08,547 Epoch 130/300 lr=3.05e-04 loss=3.1391e-01 (ber 1.179e-01 ler 1.854e-01 g 1.390e-01) train LER=2.347e-01 LER_strict=3.905e-01 BER=4.406e-02 time=35.7s
-2026-10-09 17:37:44,665 Epoch 131/300 lr=3.02e-04 loss=3.1560e-01 (ber 1.186e-01 ler 1.864e-01 g 1.398e-01) train LER=2.371e-01 LER_strict=3.936e-01 BER=4.437e-02 time=35.7s
-2026-10-09 17:38:20,678 Epoch 132/300 lr=3.00e-04 loss=3.1380e-01 (ber 1.183e-01 ler 1.852e-01 g 1.388e-01) train LER=2.337e-01 LER_strict=3.881e-01 BER=4.425e-02 time=35.7s
-2026-10-09 17:38:56,571 Epoch 133/300 lr=2.97e-04 loss=3.1731e-01 (ber 1.193e-01 ler 1.875e-01 g 1.404e-01) train LER=2.375e-01 LER_strict=3.903e-01 BER=4.461e-02 time=35.7s
-2026-10-09 17:39:32,354 Epoch 134/300 lr=2.95e-04 loss=3.1220e-01 (ber 1.174e-01 ler 1.842e-01 g 1.387e-01) train LER=2.325e-01 LER_strict=3.850e-01 BER=4.365e-02 time=35.5s
-2026-10-09 17:39:32,979 best model saved
-2026-10-09 17:40:08,473 Epoch 135/300 lr=2.92e-04 loss=3.1496e-01 (ber 1.183e-01 ler 1.859e-01 g 1.398e-01) train LER=2.342e-01 LER_strict=3.854e-01 BER=4.408e-02 time=35.5s
-2026-10-09 17:40:44,360 Epoch 136/300 lr=2.90e-04 loss=3.1516e-01 (ber 1.187e-01 ler 1.860e-01 g 1.396e-01) train LER=2.341e-01 LER_strict=3.860e-01 BER=4.431e-02 time=35.5s
-2026-10-09 17:41:20,273 Epoch 137/300 lr=2.87e-04 loss=3.1325e-01 (ber 1.181e-01 ler 1.847e-01 g 1.390e-01) train LER=2.340e-01 LER_strict=3.871e-01 BER=4.411e-02 time=35.4s
-2026-10-09 17:41:55,999 Epoch 138/300 lr=2.84e-04 loss=3.1497e-01 (ber 1.182e-01 ler 1.862e-01 g 1.394e-01) train LER=2.357e-01 LER_strict=3.882e-01 BER=4.421e-02 time=35.3s
-2026-10-09 17:42:32,554 Epoch 139/300 lr=2.82e-04 loss=3.1436e-01 (ber 1.179e-01 ler 1.858e-01 g 1.391e-01) train LER=2.349e-01 LER_strict=3.857e-01 BER=4.411e-02 time=35.4s
-2026-10-09 17:43:08,603 Epoch 140/300 lr=2.79e-04 loss=3.1459e-01 (ber 1.182e-01 ler 1.858e-01 g 1.393e-01) train LER=2.335e-01 LER_strict=3.879e-01 BER=4.417e-02 time=35.4s
-2026-10-09 17:43:10,132 Test[ep140] p=0.0500: LER=2.290e-02 LER_strict=6.280e-02 BER=3.734e-03 (n=20000)
-2026-10-09 17:43:11,263 Test[ep140] p=0.0688: LER=4.410e-02 LER_strict=1.192e-01 BER=8.020e-03 (n=20000)
-2026-10-09 17:43:12,395 Test[ep140] p=0.0875: LER=8.605e-02 LER_strict=1.971e-01 BER=1.486e-02 (n=20000)
-2026-10-09 17:43:13,526 Test[ep140] p=0.1063: LER=1.331e-01 LER_strict=2.772e-01 BER=2.382e-02 (n=20000)
-2026-10-09 17:43:14,657 Test[ep140] p=0.1250: LER=2.053e-01 LER_strict=3.809e-01 BER=3.687e-02 (n=20000)
-2026-10-09 17:43:15,788 Test[ep140] p=0.1438: LER=2.887e-01 LER_strict=4.838e-01 BER=5.182e-02 (n=20000)
-2026-10-09 17:43:16,920 Test[ep140] p=0.1625: LER=3.640e-01 LER_strict=5.797e-01 BER=6.830e-02 (n=20000)
-2026-10-09 17:43:18,051 Test[ep140] p=0.1813: LER=4.424e-01 LER_strict=6.616e-01 BER=8.556e-02 (n=20000)
-2026-10-09 17:43:19,182 Test[ep140] p=0.2000: LER=5.250e-01 LER_strict=7.332e-01 BER=1.049e-01 (n=20000)
-2026-10-09 17:43:19,183 Test[ep140] time 10.2s
-2026-10-09 17:43:54,562 Epoch 141/300 lr=2.77e-04 loss=3.1150e-01 (ber 1.173e-01 ler 1.836e-01 g 1.385e-01) train LER=2.311e-01 LER_strict=3.888e-01 BER=4.377e-02 time=35.3s
-2026-10-09 17:43:55,005 best model saved
-2026-10-09 17:44:30,478 Epoch 142/300 lr=2.74e-04 loss=3.1634e-01 (ber 1.190e-01 ler 1.869e-01 g 1.398e-01) train LER=2.366e-01 LER_strict=3.890e-01 BER=4.445e-02 time=35.3s
-2026-10-09 17:45:06,483 Epoch 143/300 lr=2.71e-04 loss=3.1605e-01 (ber 1.189e-01 ler 1.865e-01 g 1.402e-01) train LER=2.347e-01 LER_strict=3.827e-01 BER=4.425e-02 time=35.4s
-2026-10-09 17:45:42,663 Epoch 144/300 lr=2.69e-04 loss=3.1478e-01 (ber 1.186e-01 ler 1.857e-01 g 1.396e-01) train LER=2.340e-01 LER_strict=3.864e-01 BER=4.430e-02 time=35.3s
-2026-10-09 17:46:18,594 Epoch 145/300 lr=2.66e-04 loss=3.1469e-01 (ber 1.185e-01 ler 1.858e-01 g 1.394e-01) train LER=2.332e-01 LER_strict=3.875e-01 BER=4.422e-02 time=35.3s
-2026-10-09 17:46:54,289 Epoch 146/300 lr=2.64e-04 loss=3.1555e-01 (ber 1.190e-01 ler 1.860e-01 g 1.401e-01) train LER=2.347e-01 LER_strict=3.853e-01 BER=4.447e-02 time=35.3s
-2026-10-09 17:47:30,175 Epoch 147/300 lr=2.61e-04 loss=3.1506e-01 (ber 1.191e-01 ler 1.855e-01 g 1.400e-01) train LER=2.353e-01 LER_strict=3.887e-01 BER=4.433e-02 time=35.3s
-2026-10-09 17:48:05,778 Epoch 148/300 lr=2.58e-04 loss=3.1481e-01 (ber 1.185e-01 ler 1.858e-01 g 1.395e-01) train LER=2.350e-01 LER_strict=3.917e-01 BER=4.429e-02 time=35.3s
-2026-10-09 17:48:41,456 Epoch 149/300 lr=2.56e-04 loss=3.1154e-01 (ber 1.175e-01 ler 1.836e-01 g 1.383e-01) train LER=2.321e-01 LER_strict=3.861e-01 BER=4.384e-02 time=35.3s
-2026-10-09 17:49:17,493 Epoch 150/300 lr=2.53e-04 loss=3.1383e-01 (ber 1.181e-01 ler 1.851e-01 g 1.393e-01) train LER=2.351e-01 LER_strict=3.863e-01 BER=4.420e-02 time=35.4s
-2026-10-09 17:49:53,861 Epoch 151/300 lr=2.51e-04 loss=3.1241e-01 (ber 1.179e-01 ler 1.841e-01 g 1.387e-01) train LER=2.327e-01 LER_strict=3.867e-01 BER=4.395e-02 time=35.3s
-2026-10-09 17:50:29,692 Epoch 152/300 lr=2.48e-04 loss=3.1488e-01 (ber 1.184e-01 ler 1.859e-01 g 1.396e-01) train LER=2.363e-01 LER_strict=3.886e-01 BER=4.425e-02 time=35.3s
-2026-10-09 17:51:05,947 Epoch 153/300 lr=2.45e-04 loss=3.1438e-01 (ber 1.187e-01 ler 1.854e-01 g 1.394e-01) train LER=2.345e-01 LER_strict=3.890e-01 BER=4.434e-02 time=35.4s
-2026-10-09 17:51:42,091 Epoch 154/300 lr=2.43e-04 loss=3.1392e-01 (ber 1.184e-01 ler 1.852e-01 g 1.391e-01) train LER=2.342e-01 LER_strict=3.883e-01 BER=4.429e-02 time=35.4s
-2026-10-09 17:52:18,839 Epoch 155/300 lr=2.40e-04 loss=3.1596e-01 (ber 1.191e-01 ler 1.865e-01 g 1.399e-01) train LER=2.362e-01 LER_strict=3.903e-01 BER=4.430e-02 time=35.4s
-2026-10-09 17:52:54,905 Epoch 156/300 lr=2.37e-04 loss=3.1429e-01 (ber 1.185e-01 ler 1.854e-01 g 1.393e-01) train LER=2.334e-01 LER_strict=3.916e-01 BER=4.421e-02 time=35.4s
-2026-10-09 17:53:30,416 Epoch 157/300 lr=2.35e-04 loss=3.1480e-01 (ber 1.186e-01 ler 1.857e-01 g 1.396e-01) train LER=2.353e-01 LER_strict=3.925e-01 BER=4.438e-02 time=35.3s
-2026-10-09 17:54:06,325 Epoch 158/300 lr=2.32e-04 loss=3.1153e-01 (ber 1.177e-01 ler 1.833e-01 g 1.387e-01) train LER=2.317e-01 LER_strict=3.846e-01 BER=4.391e-02 time=35.3s
-2026-10-09 17:54:42,151 Epoch 159/300 lr=2.30e-04 loss=3.1466e-01 (ber 1.186e-01 ler 1.856e-01 g 1.395e-01) train LER=2.340e-01 LER_strict=3.917e-01 BER=4.434e-02 time=35.3s
-2026-10-09 17:55:18,098 Epoch 160/300 lr=2.27e-04 loss=3.1398e-01 (ber 1.187e-01 ler 1.849e-01 g 1.396e-01) train LER=2.329e-01 LER_strict=3.874e-01 BER=4.430e-02 time=35.3s
-2026-10-09 17:55:19,384 Test[ep160] p=0.0500: LER=2.070e-02 LER_strict=6.505e-02 BER=3.696e-03 (n=20000)
-2026-10-09 17:55:20,515 Test[ep160] p=0.0688: LER=4.740e-02 LER_strict=1.218e-01 BER=8.184e-03 (n=20000)
-2026-10-09 17:55:21,646 Test[ep160] p=0.0875: LER=8.225e-02 LER_strict=1.900e-01 BER=1.446e-02 (n=20000)
-2026-10-09 17:55:22,777 Test[ep160] p=0.1063: LER=1.399e-01 LER_strict=2.871e-01 BER=2.464e-02 (n=20000)
-2026-10-09 17:55:23,908 Test[ep160] p=0.1250: LER=2.034e-01 LER_strict=3.739e-01 BER=3.633e-02 (n=20000)
-2026-10-09 17:55:25,039 Test[ep160] p=0.1438: LER=2.781e-01 LER_strict=4.768e-01 BER=5.127e-02 (n=20000)
-2026-10-09 17:55:26,170 Test[ep160] p=0.1625: LER=3.589e-01 LER_strict=5.645e-01 BER=6.777e-02 (n=20000)
-2026-10-09 17:55:27,301 Test[ep160] p=0.1813: LER=4.395e-01 LER_strict=6.515e-01 BER=8.565e-02 (n=20000)
-2026-10-09 17:55:28,432 Test[ep160] p=0.2000: LER=5.241e-01 LER_strict=7.329e-01 BER=1.055e-01 (n=20000)
-2026-10-09 17:55:28,432 Test[ep160] time 10.2s
-2026-10-09 17:56:04,127 Epoch 161/300 lr=2.24e-04 loss=3.1385e-01 (ber 1.184e-01 ler 1.851e-01 g 1.391e-01) train LER=2.339e-01 LER_strict=3.905e-01 BER=4.414e-02 time=35.4s
-2026-10-09 17:56:41,220 Epoch 162/300 lr=2.22e-04 loss=3.1470e-01 (ber 1.183e-01 ler 1.859e-01 g 1.394e-01) train LER=2.352e-01 LER_strict=3.926e-01 BER=4.423e-02 time=36.6s
-2026-10-09 17:57:22,232 Epoch 163/300 lr=2.19e-04 loss=3.1209e-01 (ber 1.175e-01 ler 1.841e-01 g 1.386e-01) train LER=2.332e-01 LER_strict=3.863e-01 BER=4.385e-02 time=40.4s
-2026-10-09 17:57:59,012 Epoch 164/300 lr=2.17e-04 loss=3.1500e-01 (ber 1.187e-01 ler 1.859e-01 g 1.395e-01) train LER=2.341e-01 LER_strict=3.891e-01 BER=4.442e-02 time=36.5s
-2026-10-09 17:58:34,740 Epoch 165/300 lr=2.14e-04 loss=3.1203e-01 (ber 1.176e-01 ler 1.838e-01 g 1.390e-01) train LER=2.322e-01 LER_strict=3.828e-01 BER=4.392e-02 time=35.5s
-2026-10-09 17:59:10,394 Epoch 166/300 lr=2.11e-04 loss=3.1011e-01 (ber 1.169e-01 ler 1.827e-01 g 1.379e-01) train LER=2.309e-01 LER_strict=3.868e-01 BER=4.366e-02 time=35.4s
-2026-10-09 17:59:10,636 best model saved
-2026-10-09 17:59:46,508 Epoch 167/300 lr=2.09e-04 loss=3.1540e-01 (ber 1.185e-01 ler 1.864e-01 g 1.395e-01) train LER=2.352e-01 LER_strict=3.867e-01 BER=4.430e-02 time=35.9s
-2026-10-09 18:00:23,535 Epoch 168/300 lr=2.06e-04 loss=3.1475e-01 (ber 1.184e-01 ler 1.859e-01 g 1.393e-01) train LER=2.355e-01 LER_strict=3.854e-01 BER=4.438e-02 time=36.9s
-2026-10-09 18:01:00,639 Epoch 169/300 lr=2.04e-04 loss=3.0919e-01 (ber 1.167e-01 ler 1.820e-01 g 1.377e-01) train LER=2.305e-01 LER_strict=3.871e-01 BER=4.365e-02 time=36.7s
-2026-10-09 18:01:01,077 best model saved
-2026-10-09 18:01:36,797 Epoch 170/300 lr=2.01e-04 loss=3.1299e-01 (ber 1.175e-01 ler 1.849e-01 g 1.386e-01) train LER=2.336e-01 LER_strict=3.875e-01 BER=4.388e-02 time=35.6s
-2026-10-09 18:02:12,430 Epoch 171/300 lr=1.99e-04 loss=3.1193e-01 (ber 1.181e-01 ler 1.834e-01 g 1.390e-01) train LER=2.308e-01 LER_strict=3.795e-01 BER=4.412e-02 time=35.5s
-2026-10-09 18:02:49,167 Epoch 172/300 lr=1.96e-04 loss=3.1312e-01 (ber 1.182e-01 ler 1.845e-01 g 1.390e-01) train LER=2.338e-01 LER_strict=3.856e-01 BER=4.424e-02 time=36.2s
-2026-10-09 18:03:28,275 Epoch 173/300 lr=1.94e-04 loss=3.1180e-01 (ber 1.176e-01 ler 1.837e-01 g 1.386e-01) train LER=2.319e-01 LER_strict=3.838e-01 BER=4.383e-02 time=38.4s
-2026-10-09 18:04:04,849 Epoch 174/300 lr=1.91e-04 loss=3.1215e-01 (ber 1.176e-01 ler 1.841e-01 g 1.385e-01) train LER=2.318e-01 LER_strict=3.817e-01 BER=4.393e-02 time=35.9s
-2026-10-09 18:04:40,918 Epoch 175/300 lr=1.88e-04 loss=3.1305e-01 (ber 1.181e-01 ler 1.845e-01 g 1.390e-01) train LER=2.336e-01 LER_strict=3.861e-01 BER=4.410e-02 time=35.5s
-2026-10-09 18:05:16,844 Epoch 176/300 lr=1.86e-04 loss=3.1259e-01 (ber 1.178e-01 ler 1.844e-01 g 1.386e-01) train LER=2.312e-01 LER_strict=3.850e-01 BER=4.391e-02 time=35.5s
-2026-10-09 18:05:52,422 Epoch 177/300 lr=1.83e-04 loss=3.1312e-01 (ber 1.179e-01 ler 1.848e-01 g 1.388e-01) train LER=2.331e-01 LER_strict=3.852e-01 BER=4.415e-02 time=35.4s
-2026-10-09 18:06:27,900 Epoch 178/300 lr=1.81e-04 loss=3.1268e-01 (ber 1.179e-01 ler 1.843e-01 g 1.389e-01) train LER=2.333e-01 LER_strict=3.843e-01 BER=4.402e-02 time=35.3s
-2026-10-09 18:07:03,728 Epoch 179/300 lr=1.78e-04 loss=3.1279e-01 (ber 1.181e-01 ler 1.843e-01 g 1.388e-01) train LER=2.321e-01 LER_strict=3.837e-01 BER=4.408e-02 time=35.4s
-2026-10-09 18:07:39,830 Epoch 180/300 lr=1.76e-04 loss=3.1062e-01 (ber 1.172e-01 ler 1.830e-01 g 1.381e-01) train LER=2.313e-01 LER_strict=3.860e-01 BER=4.377e-02 time=35.4s
-2026-10-09 18:07:41,757 Test[ep180] p=0.0500: LER=2.110e-02 LER_strict=6.235e-02 BER=3.707e-03 (n=20000)
-2026-10-09 18:07:42,888 Test[ep180] p=0.0688: LER=4.740e-02 LER_strict=1.204e-01 BER=8.043e-03 (n=20000)
-2026-10-09 18:07:44,019 Test[ep180] p=0.0875: LER=8.575e-02 LER_strict=1.913e-01 BER=1.486e-02 (n=20000)
-2026-10-09 18:07:45,150 Test[ep180] p=0.1063: LER=1.424e-01 LER_strict=2.833e-01 BER=2.457e-02 (n=20000)
-2026-10-09 18:07:46,281 Test[ep180] p=0.1250: LER=2.089e-01 LER_strict=3.769e-01 BER=3.661e-02 (n=20000)
-2026-10-09 18:07:47,412 Test[ep180] p=0.1438: LER=2.791e-01 LER_strict=4.708e-01 BER=5.095e-02 (n=20000)
-2026-10-09 18:07:48,543 Test[ep180] p=0.1625: LER=3.563e-01 LER_strict=5.629e-01 BER=6.765e-02 (n=20000)
-2026-10-09 18:07:49,674 Test[ep180] p=0.1813: LER=4.401e-01 LER_strict=6.488e-01 BER=8.610e-02 (n=20000)
-2026-10-09 18:07:50,805 Test[ep180] p=0.2000: LER=5.212e-01 LER_strict=7.248e-01 BER=1.047e-01 (n=20000)
-2026-10-09 18:07:50,806 Test[ep180] time 10.2s
-2026-10-09 18:08:26,249 Epoch 181/300 lr=1.73e-04 loss=3.1396e-01 (ber 1.183e-01 ler 1.852e-01 g 1.392e-01) train LER=2.347e-01 LER_strict=3.881e-01 BER=4.420e-02 time=35.4s
-2026-10-09 18:09:01,797 Epoch 182/300 lr=1.71e-04 loss=3.1191e-01 (ber 1.178e-01 ler 1.837e-01 g 1.387e-01) train LER=2.315e-01 LER_strict=3.847e-01 BER=4.396e-02 time=35.4s
-2026-10-09 18:09:37,751 Epoch 183/300 lr=1.68e-04 loss=3.1364e-01 (ber 1.184e-01 ler 1.848e-01 g 1.393e-01) train LER=2.323e-01 LER_strict=3.834e-01 BER=4.428e-02 time=35.4s
-2026-10-09 18:10:14,667 Epoch 184/300 lr=1.66e-04 loss=3.1243e-01 (ber 1.180e-01 ler 1.839e-01 g 1.391e-01) train LER=2.319e-01 LER_strict=3.875e-01 BER=4.415e-02 time=36.1s
-2026-10-09 18:10:50,885 Epoch 185/300 lr=1.64e-04 loss=3.1201e-01 (ber 1.179e-01 ler 1.837e-01 g 1.387e-01) train LER=2.327e-01 LER_strict=3.863e-01 BER=4.407e-02 time=35.4s
-2026-10-09 18:11:26,759 Epoch 186/300 lr=1.61e-04 loss=3.1089e-01 (ber 1.173e-01 ler 1.831e-01 g 1.382e-01) train LER=2.315e-01 LER_strict=3.855e-01 BER=4.390e-02 time=35.4s
-2026-10-09 18:12:02,635 Epoch 187/300 lr=1.59e-04 loss=3.1195e-01 (ber 1.178e-01 ler 1.837e-01 g 1.387e-01) train LER=2.317e-01 LER_strict=3.850e-01 BER=4.404e-02 time=35.4s
-2026-10-09 18:12:38,620 Epoch 188/300 lr=1.56e-04 loss=3.1128e-01 (ber 1.175e-01 ler 1.834e-01 g 1.383e-01) train LER=2.321e-01 LER_strict=3.850e-01 BER=4.387e-02 time=35.4s
-2026-10-09 18:13:14,479 Epoch 189/300 lr=1.54e-04 loss=3.1171e-01 (ber 1.177e-01 ler 1.834e-01 g 1.389e-01) train LER=2.316e-01 LER_strict=3.862e-01 BER=4.396e-02 time=35.4s
-2026-10-09 18:13:50,232 Epoch 190/300 lr=1.51e-04 loss=3.1269e-01 (ber 1.179e-01 ler 1.844e-01 g 1.387e-01) train LER=2.339e-01 LER_strict=3.884e-01 BER=4.402e-02 time=35.4s
-2026-10-09 18:14:26,853 Epoch 191/300 lr=1.49e-04 loss=3.1425e-01 (ber 1.184e-01 ler 1.854e-01 g 1.393e-01) train LER=2.339e-01 LER_strict=3.870e-01 BER=4.421e-02 time=35.4s
-2026-10-09 18:15:02,915 Epoch 192/300 lr=1.47e-04 loss=3.1138e-01 (ber 1.176e-01 ler 1.833e-01 g 1.386e-01) train LER=2.318e-01 LER_strict=3.865e-01 BER=4.385e-02 time=35.3s
-2026-10-09 18:15:38,611 Epoch 193/300 lr=1.44e-04 loss=3.1373e-01 (ber 1.181e-01 ler 1.852e-01 g 1.389e-01) train LER=2.335e-01 LER_strict=3.867e-01 BER=4.413e-02 time=35.4s
-2026-10-09 18:16:14,445 Epoch 194/300 lr=1.42e-04 loss=3.1305e-01 (ber 1.181e-01 ler 1.847e-01 g 1.386e-01) train LER=2.334e-01 LER_strict=3.891e-01 BER=4.413e-02 time=35.3s
-2026-10-09 18:16:50,242 Epoch 195/300 lr=1.40e-04 loss=3.1252e-01 (ber 1.181e-01 ler 1.841e-01 g 1.388e-01) train LER=2.334e-01 LER_strict=3.872e-01 BER=4.410e-02 time=35.3s
-2026-10-09 18:17:26,260 Epoch 196/300 lr=1.37e-04 loss=3.1065e-01 (ber 1.174e-01 ler 1.830e-01 g 1.380e-01) train LER=2.306e-01 LER_strict=3.825e-01 BER=4.373e-02 time=35.3s
-2026-10-09 18:18:02,263 Epoch 197/300 lr=1.35e-04 loss=3.1091e-01 (ber 1.177e-01 ler 1.829e-01 g 1.384e-01) train LER=2.300e-01 LER_strict=3.862e-01 BER=4.390e-02 time=35.3s
-2026-10-09 18:18:38,184 Epoch 198/300 lr=1.33e-04 loss=3.1234e-01 (ber 1.180e-01 ler 1.839e-01 g 1.389e-01) train LER=2.319e-01 LER_strict=3.863e-01 BER=4.412e-02 time=35.4s
-2026-10-09 18:19:14,457 Epoch 199/300 lr=1.30e-04 loss=3.1162e-01 (ber 1.177e-01 ler 1.836e-01 g 1.383e-01) train LER=2.326e-01 LER_strict=3.847e-01 BER=4.396e-02 time=35.3s
-2026-10-09 18:19:50,690 Epoch 200/300 lr=1.28e-04 loss=3.1318e-01 (ber 1.182e-01 ler 1.845e-01 g 1.392e-01) train LER=2.339e-01 LER_strict=3.878e-01 BER=4.425e-02 time=35.3s
-2026-10-09 18:19:52,354 Test[ep200] p=0.0500: LER=2.080e-02 LER_strict=6.605e-02 BER=3.755e-03 (n=20000)
-2026-10-09 18:19:53,486 Test[ep200] p=0.0688: LER=4.775e-02 LER_strict=1.262e-01 BER=8.013e-03 (n=20000)
-2026-10-09 18:19:54,617 Test[ep200] p=0.0875: LER=8.570e-02 LER_strict=1.965e-01 BER=1.468e-02 (n=20000)
-2026-10-09 18:19:55,748 Test[ep200] p=0.1063: LER=1.411e-01 LER_strict=2.853e-01 BER=2.441e-02 (n=20000)
-2026-10-09 18:19:56,880 Test[ep200] p=0.1250: LER=2.059e-01 LER_strict=3.808e-01 BER=3.656e-02 (n=20000)
-2026-10-09 18:19:58,011 Test[ep200] p=0.1438: LER=2.756e-01 LER_strict=4.804e-01 BER=5.036e-02 (n=20000)
-2026-10-09 18:19:59,142 Test[ep200] p=0.1625: LER=3.611e-01 LER_strict=5.767e-01 BER=6.802e-02 (n=20000)
-2026-10-09 18:20:00,273 Test[ep200] p=0.1813: LER=4.417e-01 LER_strict=6.594e-01 BER=8.506e-02 (n=20000)
-2026-10-09 18:20:01,405 Test[ep200] p=0.2000: LER=5.225e-01 LER_strict=7.346e-01 BER=1.045e-01 (n=20000)
-2026-10-09 18:20:01,405 Test[ep200] time 10.2s
-2026-10-09 18:20:36,896 Epoch 201/300 lr=1.26e-04 loss=3.1127e-01 (ber 1.175e-01 ler 1.833e-01 g 1.384e-01) train LER=2.309e-01 LER_strict=3.838e-01 BER=4.387e-02 time=35.4s
-2026-10-09 18:21:12,875 Epoch 202/300 lr=1.23e-04 loss=3.1114e-01 (ber 1.178e-01 ler 1.830e-01 g 1.385e-01) train LER=2.312e-01 LER_strict=3.873e-01 BER=4.401e-02 time=35.3s
-2026-10-09 18:21:48,741 Epoch 203/300 lr=1.21e-04 loss=3.1166e-01 (ber 1.175e-01 ler 1.838e-01 g 1.381e-01) train LER=2.329e-01 LER_strict=3.889e-01 BER=4.404e-02 time=35.3s
-2026-10-09 18:22:24,591 Epoch 204/300 lr=1.19e-04 loss=3.0892e-01 (ber 1.172e-01 ler 1.814e-01 g 1.379e-01) train LER=2.302e-01 LER_strict=3.855e-01 BER=4.378e-02 time=35.3s
-2026-10-09 18:22:24,944 best model saved
-2026-10-09 18:23:00,465 Epoch 205/300 lr=1.17e-04 loss=3.1250e-01 (ber 1.178e-01 ler 1.843e-01 g 1.387e-01) train LER=2.331e-01 LER_strict=3.855e-01 BER=4.396e-02 time=35.3s
-2026-10-09 18:23:35,975 Epoch 206/300 lr=1.15e-04 loss=3.1213e-01 (ber 1.177e-01 ler 1.841e-01 g 1.384e-01) train LER=2.332e-01 LER_strict=3.876e-01 BER=4.410e-02 time=35.4s
-2026-10-09 18:24:11,827 Epoch 207/300 lr=1.12e-04 loss=3.1007e-01 (ber 1.169e-01 ler 1.827e-01 g 1.378e-01) train LER=2.314e-01 LER_strict=3.832e-01 BER=4.363e-02 time=35.4s
-2026-10-09 18:24:47,443 Epoch 208/300 lr=1.10e-04 loss=3.1127e-01 (ber 1.173e-01 ler 1.835e-01 g 1.383e-01) train LER=2.319e-01 LER_strict=3.873e-01 BER=4.382e-02 time=35.4s
-2026-10-09 18:25:23,132 Epoch 209/300 lr=1.08e-04 loss=3.1090e-01 (ber 1.178e-01 ler 1.827e-01 g 1.387e-01) train LER=2.311e-01 LER_strict=3.867e-01 BER=4.401e-02 time=35.4s
-2026-10-09 18:25:58,798 Epoch 210/300 lr=1.06e-04 loss=3.1174e-01 (ber 1.176e-01 ler 1.838e-01 g 1.382e-01) train LER=2.314e-01 LER_strict=3.834e-01 BER=4.399e-02 time=35.4s
-2026-10-09 18:26:34,769 Epoch 211/300 lr=1.04e-04 loss=3.1101e-01 (ber 1.175e-01 ler 1.830e-01 g 1.386e-01) train LER=2.323e-01 LER_strict=3.857e-01 BER=4.401e-02 time=35.4s
-2026-10-09 18:27:10,411 Epoch 212/300 lr=1.02e-04 loss=3.0872e-01 (ber 1.168e-01 ler 1.814e-01 g 1.377e-01) train LER=2.289e-01 LER_strict=3.875e-01 BER=4.362e-02 time=35.4s
-2026-10-09 18:27:10,591 best model saved
-2026-10-09 18:27:46,079 Epoch 213/300 lr=9.97e-05 loss=3.0938e-01 (ber 1.166e-01 ler 1.824e-01 g 1.373e-01) train LER=2.305e-01 LER_strict=3.860e-01 BER=4.359e-02 time=35.4s
-2026-10-09 18:28:21,952 Epoch 214/300 lr=9.76e-05 loss=3.1246e-01 (ber 1.179e-01 ler 1.842e-01 g 1.386e-01) train LER=2.321e-01 LER_strict=3.874e-01 BER=4.416e-02 time=35.3s
-2026-10-09 18:28:57,753 Epoch 215/300 lr=9.55e-05 loss=3.0894e-01 (ber 1.167e-01 ler 1.817e-01 g 1.377e-01) train LER=2.295e-01 LER_strict=3.848e-01 BER=4.351e-02 time=35.3s
-2026-10-09 18:29:33,411 Epoch 216/300 lr=9.35e-05 loss=3.1295e-01 (ber 1.181e-01 ler 1.845e-01 g 1.390e-01) train LER=2.338e-01 LER_strict=3.891e-01 BER=4.413e-02 time=35.3s
-2026-10-09 18:30:09,200 Epoch 217/300 lr=9.15e-05 loss=3.1055e-01 (ber 1.169e-01 ler 1.832e-01 g 1.379e-01) train LER=2.319e-01 LER_strict=3.909e-01 BER=4.383e-02 time=35.3s
-2026-10-09 18:30:44,609 Epoch 218/300 lr=8.95e-05 loss=3.1334e-01 (ber 1.182e-01 ler 1.847e-01 g 1.391e-01) train LER=2.338e-01 LER_strict=3.907e-01 BER=4.425e-02 time=35.3s
-2026-10-09 18:31:20,148 Epoch 219/300 lr=8.75e-05 loss=3.1232e-01 (ber 1.179e-01 ler 1.839e-01 g 1.389e-01) train LER=2.332e-01 LER_strict=3.893e-01 BER=4.412e-02 time=35.3s
-2026-10-09 18:31:55,863 Epoch 220/300 lr=8.55e-05 loss=3.0714e-01 (ber 1.160e-01 ler 1.807e-01 g 1.370e-01) train LER=2.290e-01 LER_strict=3.836e-01 BER=4.334e-02 time=35.3s
-2026-10-09 18:31:56,103 best model saved
-2026-10-09 18:31:57,234 Test[ep220] p=0.0500: LER=2.125e-02 LER_strict=6.695e-02 BER=3.689e-03 (n=20000)
-2026-10-09 18:31:58,365 Test[ep220] p=0.0688: LER=4.615e-02 LER_strict=1.225e-01 BER=8.029e-03 (n=20000)
-2026-10-09 18:31:59,496 Test[ep220] p=0.0875: LER=8.765e-02 LER_strict=1.978e-01 BER=1.510e-02 (n=20000)
-2026-10-09 18:32:00,627 Test[ep220] p=0.1063: LER=1.349e-01 LER_strict=2.810e-01 BER=2.386e-02 (n=20000)
-2026-10-09 18:32:01,758 Test[ep220] p=0.1250: LER=2.062e-01 LER_strict=3.851e-01 BER=3.678e-02 (n=20000)
-2026-10-09 18:32:02,889 Test[ep220] p=0.1438: LER=2.765e-01 LER_strict=4.780e-01 BER=5.125e-02 (n=20000)
-2026-10-09 18:32:04,020 Test[ep220] p=0.1625: LER=3.518e-01 LER_strict=5.666e-01 BER=6.650e-02 (n=20000)
-2026-10-09 18:32:05,151 Test[ep220] p=0.1813: LER=4.476e-01 LER_strict=6.623e-01 BER=8.648e-02 (n=20000)
-2026-10-09 18:32:06,282 Test[ep220] p=0.2000: LER=5.191e-01 LER_strict=7.291e-01 BER=1.051e-01 (n=20000)
-2026-10-09 18:32:06,282 Test[ep220] time 10.2s
-2026-10-09 18:32:41,659 Epoch 221/300 lr=8.36e-05 loss=3.1195e-01 (ber 1.180e-01 ler 1.836e-01 g 1.387e-01) train LER=2.324e-01 LER_strict=3.877e-01 BER=4.405e-02 time=35.3s
-2026-10-09 18:33:17,658 Epoch 222/300 lr=8.16e-05 loss=3.1250e-01 (ber 1.183e-01 ler 1.839e-01 g 1.390e-01) train LER=2.334e-01 LER_strict=3.853e-01 BER=4.423e-02 time=35.3s
-2026-10-09 18:33:53,470 Epoch 223/300 lr=7.97e-05 loss=3.0748e-01 (ber 1.160e-01 ler 1.810e-01 g 1.369e-01) train LER=2.296e-01 LER_strict=3.828e-01 BER=4.333e-02 time=35.3s
-2026-10-09 18:34:28,943 Epoch 224/300 lr=7.78e-05 loss=3.0810e-01 (ber 1.162e-01 ler 1.813e-01 g 1.374e-01) train LER=2.286e-01 LER_strict=3.800e-01 BER=4.342e-02 time=35.3s
-2026-10-09 18:35:04,433 Epoch 225/300 lr=7.59e-05 loss=3.1090e-01 (ber 1.174e-01 ler 1.830e-01 g 1.384e-01) train LER=2.313e-01 LER_strict=3.828e-01 BER=4.392e-02 time=35.3s
-2026-10-09 18:35:40,276 Epoch 226/300 lr=7.41e-05 loss=3.1320e-01 (ber 1.182e-01 ler 1.846e-01 g 1.391e-01) train LER=2.328e-01 LER_strict=3.897e-01 BER=4.420e-02 time=35.3s
-2026-10-09 18:36:15,752 Epoch 227/300 lr=7.22e-05 loss=3.1040e-01 (ber 1.172e-01 ler 1.828e-01 g 1.380e-01) train LER=2.316e-01 LER_strict=3.879e-01 BER=4.382e-02 time=35.3s
-2026-10-09 18:36:51,166 Epoch 228/300 lr=7.04e-05 loss=3.1144e-01 (ber 1.177e-01 ler 1.834e-01 g 1.385e-01) train LER=2.323e-01 LER_strict=3.872e-01 BER=4.401e-02 time=35.3s
-2026-10-09 18:37:26,599 Epoch 229/300 lr=6.86e-05 loss=3.1197e-01 (ber 1.179e-01 ler 1.836e-01 g 1.388e-01) train LER=2.326e-01 LER_strict=3.870e-01 BER=4.405e-02 time=35.3s
-2026-10-09 18:38:02,078 Epoch 230/300 lr=6.68e-05 loss=3.1162e-01 (ber 1.177e-01 ler 1.835e-01 g 1.386e-01) train LER=2.315e-01 LER_strict=3.859e-01 BER=4.392e-02 time=35.3s
-2026-10-09 18:38:37,476 Epoch 231/300 lr=6.51e-05 loss=3.0886e-01 (ber 1.170e-01 ler 1.813e-01 g 1.381e-01) train LER=2.304e-01 LER_strict=3.848e-01 BER=4.382e-02 time=35.3s
-2026-10-09 18:39:13,147 Epoch 232/300 lr=6.33e-05 loss=3.1189e-01 (ber 1.178e-01 ler 1.837e-01 g 1.385e-01) train LER=2.325e-01 LER_strict=3.866e-01 BER=4.407e-02 time=35.3s
-2026-10-09 18:39:48,790 Epoch 233/300 lr=6.16e-05 loss=3.1203e-01 (ber 1.176e-01 ler 1.840e-01 g 1.384e-01) train LER=2.333e-01 LER_strict=3.895e-01 BER=4.406e-02 time=35.3s
-2026-10-09 18:40:24,404 Epoch 234/300 lr=5.99e-05 loss=3.1089e-01 (ber 1.174e-01 ler 1.831e-01 g 1.382e-01) train LER=2.309e-01 LER_strict=3.861e-01 BER=4.388e-02 time=35.3s
-2026-10-09 18:40:59,951 Epoch 235/300 lr=5.83e-05 loss=3.1209e-01 (ber 1.180e-01 ler 1.837e-01 g 1.388e-01) train LER=2.326e-01 LER_strict=3.905e-01 BER=4.423e-02 time=35.3s
-2026-10-09 18:41:35,313 Epoch 236/300 lr=5.66e-05 loss=3.1250e-01 (ber 1.180e-01 ler 1.843e-01 g 1.384e-01) train LER=2.325e-01 LER_strict=3.899e-01 BER=4.413e-02 time=35.3s
-2026-10-09 18:42:10,885 Epoch 237/300 lr=5.50e-05 loss=3.1203e-01 (ber 1.178e-01 ler 1.839e-01 g 1.385e-01) train LER=2.313e-01 LER_strict=3.907e-01 BER=4.399e-02 time=35.3s
-2026-10-09 18:42:46,498 Epoch 238/300 lr=5.34e-05 loss=3.0883e-01 (ber 1.169e-01 ler 1.815e-01 g 1.378e-01) train LER=2.293e-01 LER_strict=3.853e-01 BER=4.358e-02 time=35.3s
-2026-10-09 18:43:21,982 Epoch 239/300 lr=5.18e-05 loss=3.0972e-01 (ber 1.174e-01 ler 1.820e-01 g 1.381e-01) train LER=2.290e-01 LER_strict=3.877e-01 BER=4.390e-02 time=35.3s
-2026-10-09 18:43:57,688 Epoch 240/300 lr=5.02e-05 loss=3.1142e-01 (ber 1.174e-01 ler 1.836e-01 g 1.383e-01) train LER=2.311e-01 LER_strict=3.883e-01 BER=4.384e-02 time=35.3s
-2026-10-09 18:43:58,996 Test[ep240] p=0.0500: LER=2.180e-02 LER_strict=6.875e-02 BER=3.792e-03 (n=20000)
-2026-10-09 18:44:00,128 Test[ep240] p=0.0688: LER=4.770e-02 LER_strict=1.293e-01 BER=8.332e-03 (n=20000)
-2026-10-09 18:44:01,259 Test[ep240] p=0.0875: LER=8.550e-02 LER_strict=2.011e-01 BER=1.478e-02 (n=20000)
-2026-10-09 18:44:02,391 Test[ep240] p=0.1063: LER=1.384e-01 LER_strict=2.863e-01 BER=2.426e-02 (n=20000)
-2026-10-09 18:44:03,522 Test[ep240] p=0.1250: LER=2.047e-01 LER_strict=3.817e-01 BER=3.669e-02 (n=20000)
-2026-10-09 18:44:04,654 Test[ep240] p=0.1438: LER=2.785e-01 LER_strict=4.694e-01 BER=5.081e-02 (n=20000)
-2026-10-09 18:44:05,785 Test[ep240] p=0.1625: LER=3.515e-01 LER_strict=5.681e-01 BER=6.672e-02 (n=20000)
-2026-10-09 18:44:06,917 Test[ep240] p=0.1813: LER=4.327e-01 LER_strict=6.527e-01 BER=8.500e-02 (n=20000)
-2026-10-09 18:44:08,048 Test[ep240] p=0.2000: LER=5.144e-01 LER_strict=7.274e-01 BER=1.038e-01 (n=20000)
-2026-10-09 18:44:08,048 Test[ep240] time 10.2s
-2026-10-09 18:44:43,396 Epoch 241/300 lr=4.87e-05 loss=3.0688e-01 (ber 1.159e-01 ler 1.805e-01 g 1.369e-01) train LER=2.289e-01 LER_strict=3.860e-01 BER=4.331e-02 time=35.3s
-2026-10-09 18:44:43,861 best model saved
-2026-10-09 18:45:19,304 Epoch 242/300 lr=4.71e-05 loss=3.0749e-01 (ber 1.161e-01 ler 1.810e-01 g 1.370e-01) train LER=2.282e-01 LER_strict=3.839e-01 BER=4.333e-02 time=35.3s
-2026-10-09 18:45:54,878 Epoch 243/300 lr=4.56e-05 loss=3.0871e-01 (ber 1.167e-01 ler 1.817e-01 g 1.373e-01) train LER=2.295e-01 LER_strict=3.834e-01 BER=4.340e-02 time=35.3s
-2026-10-09 18:46:30,296 Epoch 244/300 lr=4.41e-05 loss=3.1002e-01 (ber 1.170e-01 ler 1.825e-01 g 1.379e-01) train LER=2.310e-01 LER_strict=3.836e-01 BER=4.367e-02 time=35.3s
-2026-10-09 18:47:05,717 Epoch 245/300 lr=4.27e-05 loss=3.0882e-01 (ber 1.167e-01 ler 1.818e-01 g 1.374e-01) train LER=2.299e-01 LER_strict=3.853e-01 BER=4.359e-02 time=35.3s
-2026-10-09 18:47:41,173 Epoch 246/300 lr=4.13e-05 loss=3.0910e-01 (ber 1.168e-01 ler 1.818e-01 g 1.378e-01) train LER=2.304e-01 LER_strict=3.885e-01 BER=4.359e-02 time=35.3s
-2026-10-09 18:48:17,083 Epoch 247/300 lr=3.98e-05 loss=3.0890e-01 (ber 1.168e-01 ler 1.817e-01 g 1.377e-01) train LER=2.287e-01 LER_strict=3.870e-01 BER=4.358e-02 time=35.3s
-2026-10-09 18:48:52,927 Epoch 248/300 lr=3.85e-05 loss=3.1147e-01 (ber 1.175e-01 ler 1.836e-01 g 1.383e-01) train LER=2.329e-01 LER_strict=3.887e-01 BER=4.403e-02 time=35.3s
-2026-10-09 18:49:28,355 Epoch 249/300 lr=3.71e-05 loss=3.0811e-01 (ber 1.168e-01 ler 1.808e-01 g 1.378e-01) train LER=2.278e-01 LER_strict=3.868e-01 BER=4.352e-02 time=35.3s
-2026-10-09 18:50:04,006 Epoch 250/300 lr=3.57e-05 loss=3.1011e-01 (ber 1.174e-01 ler 1.823e-01 g 1.382e-01) train LER=2.296e-01 LER_strict=3.893e-01 BER=4.387e-02 time=35.3s
-2026-10-09 18:50:39,850 Epoch 251/300 lr=3.44e-05 loss=3.1201e-01 (ber 1.180e-01 ler 1.836e-01 g 1.388e-01) train LER=2.313e-01 LER_strict=3.900e-01 BER=4.399e-02 time=35.3s
-2026-10-09 18:51:15,466 Epoch 252/300 lr=3.31e-05 loss=3.1230e-01 (ber 1.181e-01 ler 1.837e-01 g 1.390e-01) train LER=2.331e-01 LER_strict=3.879e-01 BER=4.425e-02 time=35.3s
-2026-10-09 18:51:50,976 Epoch 253/300 lr=3.19e-05 loss=3.1007e-01 (ber 1.173e-01 ler 1.824e-01 g 1.380e-01) train LER=2.303e-01 LER_strict=3.862e-01 BER=4.376e-02 time=35.4s
-2026-10-09 18:52:26,664 Epoch 254/300 lr=3.06e-05 loss=3.0873e-01 (ber 1.166e-01 ler 1.816e-01 g 1.376e-01) train LER=2.305e-01 LER_strict=3.872e-01 BER=4.369e-02 time=35.3s
-2026-10-09 18:53:02,157 Epoch 255/300 lr=2.94e-05 loss=3.1046e-01 (ber 1.175e-01 ler 1.825e-01 g 1.383e-01) train LER=2.310e-01 LER_strict=3.878e-01 BER=4.396e-02 time=35.3s
-2026-10-09 18:53:37,796 Epoch 256/300 lr=2.82e-05 loss=3.1011e-01 (ber 1.170e-01 ler 1.826e-01 g 1.380e-01) train LER=2.307e-01 LER_strict=3.870e-01 BER=4.374e-02 time=35.3s
-2026-10-09 18:54:13,206 Epoch 257/300 lr=2.70e-05 loss=3.0967e-01 (ber 1.171e-01 ler 1.822e-01 g 1.379e-01) train LER=2.298e-01 LER_strict=3.863e-01 BER=4.369e-02 time=35.3s
-2026-10-09 18:54:48,755 Epoch 258/300 lr=2.59e-05 loss=3.1198e-01 (ber 1.177e-01 ler 1.837e-01 g 1.387e-01) train LER=2.316e-01 LER_strict=3.896e-01 BER=4.400e-02 time=35.3s
-2026-10-09 18:55:24,524 Epoch 259/300 lr=2.47e-05 loss=3.0893e-01 (ber 1.169e-01 ler 1.817e-01 g 1.376e-01) train LER=2.298e-01 LER_strict=3.886e-01 BER=4.374e-02 time=35.3s
-2026-10-09 18:55:59,984 Epoch 260/300 lr=2.36e-05 loss=3.0886e-01 (ber 1.167e-01 ler 1.817e-01 g 1.376e-01) train LER=2.286e-01 LER_strict=3.860e-01 BER=4.351e-02 time=35.3s
-2026-10-09 18:56:01,315 Test[ep260] p=0.0500: LER=1.975e-02 LER_strict=6.420e-02 BER=3.596e-03 (n=20000)
-2026-10-09 18:56:02,446 Test[ep260] p=0.0688: LER=4.670e-02 LER_strict=1.239e-01 BER=8.157e-03 (n=20000)
-2026-10-09 18:56:03,578 Test[ep260] p=0.0875: LER=8.375e-02 LER_strict=1.947e-01 BER=1.446e-02 (n=20000)
-2026-10-09 18:56:04,710 Test[ep260] p=0.1063: LER=1.394e-01 LER_strict=2.848e-01 BER=2.422e-02 (n=20000)
-2026-10-09 18:56:05,842 Test[ep260] p=0.1250: LER=2.025e-01 LER_strict=3.788e-01 BER=3.635e-02 (n=20000)
-2026-10-09 18:56:06,973 Test[ep260] p=0.1438: LER=2.732e-01 LER_strict=4.724e-01 BER=5.010e-02 (n=20000)
-2026-10-09 18:56:08,105 Test[ep260] p=0.1625: LER=3.570e-01 LER_strict=5.671e-01 BER=6.767e-02 (n=20000)
-2026-10-09 18:56:09,237 Test[ep260] p=0.1813: LER=4.402e-01 LER_strict=6.576e-01 BER=8.558e-02 (n=20000)
-2026-10-09 18:56:10,368 Test[ep260] p=0.2000: LER=5.116e-01 LER_strict=7.265e-01 BER=1.042e-01 (n=20000)
-2026-10-09 18:56:10,369 Test[ep260] time 10.2s
-2026-10-09 18:56:45,738 Epoch 261/300 lr=2.26e-05 loss=3.0770e-01 (ber 1.168e-01 ler 1.804e-01 g 1.378e-01) train LER=2.272e-01 LER_strict=3.831e-01 BER=4.345e-02 time=35.3s
-2026-10-09 18:57:21,264 Epoch 262/300 lr=2.15e-05 loss=3.0987e-01 (ber 1.174e-01 ler 1.820e-01 g 1.382e-01) train LER=2.307e-01 LER_strict=3.847e-01 BER=4.390e-02 time=35.3s
-2026-10-09 18:57:56,778 Epoch 263/300 lr=2.05e-05 loss=3.1097e-01 (ber 1.177e-01 ler 1.829e-01 g 1.384e-01) train LER=2.309e-01 LER_strict=3.902e-01 BER=4.392e-02 time=35.3s
-2026-10-09 18:58:32,275 Epoch 264/300 lr=1.95e-05 loss=3.0922e-01 (ber 1.169e-01 ler 1.817e-01 g 1.380e-01) train LER=2.298e-01 LER_strict=3.885e-01 BER=4.370e-02 time=35.3s
-2026-10-09 18:59:07,812 Epoch 265/300 lr=1.85e-05 loss=3.0903e-01 (ber 1.168e-01 ler 1.818e-01 g 1.377e-01) train LER=2.301e-01 LER_strict=3.849e-01 BER=4.363e-02 time=35.3s
-2026-10-09 18:59:43,220 Epoch 266/300 lr=1.76e-05 loss=3.0667e-01 (ber 1.162e-01 ler 1.800e-01 g 1.372e-01) train LER=2.287e-01 LER_strict=3.843e-01 BER=4.348e-02 time=35.3s
-2026-10-09 18:59:43,553 best model saved
-2026-10-09 19:00:18,938 Epoch 267/300 lr=1.66e-05 loss=3.0958e-01 (ber 1.169e-01 ler 1.822e-01 g 1.379e-01) train LER=2.307e-01 LER_strict=3.845e-01 BER=4.370e-02 time=35.3s
-2026-10-09 19:00:54,447 Epoch 268/300 lr=1.58e-05 loss=3.0840e-01 (ber 1.167e-01 ler 1.813e-01 g 1.376e-01) train LER=2.286e-01 LER_strict=3.837e-01 BER=4.367e-02 time=35.3s
-2026-10-09 19:01:30,002 Epoch 269/300 lr=1.49e-05 loss=3.0975e-01 (ber 1.171e-01 ler 1.822e-01 g 1.379e-01) train LER=2.301e-01 LER_strict=3.862e-01 BER=4.373e-02 time=35.4s
-2026-10-09 19:02:05,796 Epoch 270/300 lr=1.40e-05 loss=3.1118e-01 (ber 1.177e-01 ler 1.831e-01 g 1.385e-01) train LER=2.307e-01 LER_strict=3.864e-01 BER=4.393e-02 time=35.4s
-2026-10-09 19:02:41,362 Epoch 271/300 lr=1.32e-05 loss=3.0836e-01 (ber 1.167e-01 ler 1.812e-01 g 1.376e-01) train LER=2.288e-01 LER_strict=3.850e-01 BER=4.357e-02 time=35.4s
-2026-10-09 19:03:16,783 Epoch 272/300 lr=1.24e-05 loss=3.0991e-01 (ber 1.170e-01 ler 1.825e-01 g 1.379e-01) train LER=2.300e-01 LER_strict=3.837e-01 BER=4.371e-02 time=35.3s
-2026-10-09 19:03:52,269 Epoch 273/300 lr=1.16e-05 loss=3.0939e-01 (ber 1.171e-01 ler 1.818e-01 g 1.381e-01) train LER=2.290e-01 LER_strict=3.854e-01 BER=4.383e-02 time=35.3s
-2026-10-09 19:04:27,720 Epoch 274/300 lr=1.09e-05 loss=3.0971e-01 (ber 1.172e-01 ler 1.821e-01 g 1.381e-01) train LER=2.301e-01 LER_strict=3.855e-01 BER=4.383e-02 time=35.3s
-2026-10-09 19:05:03,251 Epoch 275/300 lr=1.02e-05 loss=3.0919e-01 (ber 1.171e-01 ler 1.818e-01 g 1.378e-01) train LER=2.309e-01 LER_strict=3.847e-01 BER=4.389e-02 time=35.4s
-2026-10-09 19:05:38,784 Epoch 276/300 lr=9.50e-06 loss=3.0954e-01 (ber 1.171e-01 ler 1.819e-01 g 1.381e-01) train LER=2.296e-01 LER_strict=3.854e-01 BER=4.372e-02 time=35.4s
-2026-10-09 19:06:14,282 Epoch 277/300 lr=8.84e-06 loss=3.1041e-01 (ber 1.174e-01 ler 1.826e-01 g 1.382e-01) train LER=2.303e-01 LER_strict=3.849e-01 BER=4.400e-02 time=35.4s
-2026-10-09 19:06:49,789 Epoch 278/300 lr=8.20e-06 loss=3.0914e-01 (ber 1.166e-01 ler 1.820e-01 g 1.376e-01) train LER=2.302e-01 LER_strict=3.829e-01 BER=4.352e-02 time=35.4s
-2026-10-09 19:07:25,436 Epoch 279/300 lr=7.59e-06 loss=3.0724e-01 (ber 1.164e-01 ler 1.804e-01 g 1.373e-01) train LER=2.287e-01 LER_strict=3.855e-01 BER=4.351e-02 time=35.4s
-2026-10-09 19:08:02,153 Epoch 280/300 lr=7.01e-06 loss=3.0969e-01 (ber 1.172e-01 ler 1.821e-01 g 1.380e-01) train LER=2.306e-01 LER_strict=3.832e-01 BER=4.386e-02 time=36.2s
-2026-10-09 19:08:03,496 Test[ep280] p=0.0500: LER=1.925e-02 LER_strict=6.270e-02 BER=3.423e-03 (n=20000)
-2026-10-09 19:08:04,631 Test[ep280] p=0.0688: LER=4.575e-02 LER_strict=1.226e-01 BER=8.112e-03 (n=20000)
-2026-10-09 19:08:05,765 Test[ep280] p=0.0875: LER=8.320e-02 LER_strict=2.003e-01 BER=1.484e-02 (n=20000)
-2026-10-09 19:08:06,901 Test[ep280] p=0.1063: LER=1.371e-01 LER_strict=2.887e-01 BER=2.421e-02 (n=20000)
-2026-10-09 19:08:08,040 Test[ep280] p=0.1250: LER=2.009e-01 LER_strict=3.795e-01 BER=3.640e-02 (n=20000)
-2026-10-09 19:08:09,178 Test[ep280] p=0.1438: LER=2.703e-01 LER_strict=4.747e-01 BER=5.019e-02 (n=20000)
-2026-10-09 19:08:10,314 Test[ep280] p=0.1625: LER=3.445e-01 LER_strict=5.626e-01 BER=6.681e-02 (n=20000)
-2026-10-09 19:08:11,449 Test[ep280] p=0.1813: LER=4.293e-01 LER_strict=6.530e-01 BER=8.497e-02 (n=20000)
-2026-10-09 19:08:12,583 Test[ep280] p=0.2000: LER=5.162e-01 LER_strict=7.294e-01 BER=1.039e-01 (n=20000)
-2026-10-09 19:08:12,583 Test[ep280] time 10.2s
-2026-10-09 19:08:49,331 Epoch 281/300 lr=6.45e-06 loss=3.0598e-01 (ber 1.159e-01 ler 1.797e-01 g 1.367e-01) train LER=2.279e-01 LER_strict=3.827e-01 BER=4.318e-02 time=36.7s
-2026-10-09 19:08:49,647 best model saved
-2026-10-09 19:09:27,211 Epoch 282/300 lr=5.92e-06 loss=3.0943e-01 (ber 1.174e-01 ler 1.817e-01 g 1.381e-01) train LER=2.296e-01 LER_strict=3.845e-01 BER=4.387e-02 time=37.5s
-2026-10-09 19:10:04,756 Epoch 283/300 lr=5.42e-06 loss=3.0939e-01 (ber 1.172e-01 ler 1.818e-01 g 1.380e-01) train LER=2.319e-01 LER_strict=3.863e-01 BER=4.373e-02 time=37.3s
-2026-10-09 19:10:42,388 Epoch 284/300 lr=4.94e-06 loss=3.1165e-01 (ber 1.178e-01 ler 1.834e-01 g 1.387e-01) train LER=2.309e-01 LER_strict=3.872e-01 BER=4.401e-02 time=37.5s
-2026-10-09 19:11:19,494 Epoch 285/300 lr=4.49e-06 loss=3.0907e-01 (ber 1.170e-01 ler 1.816e-01 g 1.379e-01) train LER=2.291e-01 LER_strict=3.846e-01 BER=4.365e-02 time=36.8s
-2026-10-09 19:11:56,663 Epoch 286/300 lr=4.07e-06 loss=3.1069e-01 (ber 1.174e-01 ler 1.829e-01 g 1.382e-01) train LER=2.306e-01 LER_strict=3.830e-01 BER=4.390e-02 time=36.9s
-2026-10-09 19:12:33,610 Epoch 287/300 lr=3.68e-06 loss=3.1078e-01 (ber 1.175e-01 ler 1.828e-01 g 1.385e-01) train LER=2.317e-01 LER_strict=3.868e-01 BER=4.385e-02 time=36.6s
-2026-10-09 19:13:10,438 Epoch 288/300 lr=3.31e-06 loss=3.1062e-01 (ber 1.177e-01 ler 1.825e-01 g 1.385e-01) train LER=2.320e-01 LER_strict=3.858e-01 BER=4.398e-02 time=36.5s
-2026-10-09 19:13:47,172 Epoch 289/300 lr=2.97e-06 loss=3.0898e-01 (ber 1.166e-01 ler 1.819e-01 g 1.375e-01) train LER=2.292e-01 LER_strict=3.833e-01 BER=4.351e-02 time=36.5s
-2026-10-09 19:14:23,625 Epoch 290/300 lr=2.65e-06 loss=3.0928e-01 (ber 1.173e-01 ler 1.815e-01 g 1.381e-01) train LER=2.299e-01 LER_strict=3.839e-01 BER=4.384e-02 time=36.3s
-2026-10-09 19:15:01,161 Epoch 291/300 lr=2.37e-06 loss=3.0880e-01 (ber 1.171e-01 ler 1.814e-01 g 1.377e-01) train LER=2.303e-01 LER_strict=3.840e-01 BER=4.377e-02 time=37.4s
-2026-10-09 19:15:38,572 Epoch 292/300 lr=2.11e-06 loss=3.0876e-01 (ber 1.168e-01 ler 1.816e-01 g 1.375e-01) train LER=2.294e-01 LER_strict=3.846e-01 BER=4.374e-02 time=37.2s
-2026-10-09 19:16:16,429 Epoch 293/300 lr=1.88e-06 loss=3.0920e-01 (ber 1.168e-01 ler 1.820e-01 g 1.375e-01) train LER=2.312e-01 LER_strict=3.837e-01 BER=4.377e-02 time=37.4s
-2026-10-09 19:16:54,000 Epoch 294/300 lr=1.67e-06 loss=3.0969e-01 (ber 1.171e-01 ler 1.822e-01 g 1.379e-01) train LER=2.293e-01 LER_strict=3.854e-01 BER=4.383e-02 time=37.3s
-2026-10-09 19:17:31,287 Epoch 295/300 lr=1.49e-06 loss=3.0888e-01 (ber 1.169e-01 ler 1.815e-01 g 1.379e-01) train LER=2.298e-01 LER_strict=3.849e-01 BER=4.369e-02 time=37.1s
-2026-10-09 19:18:08,267 Epoch 296/300 lr=1.34e-06 loss=3.0978e-01 (ber 1.175e-01 ler 1.820e-01 g 1.380e-01) train LER=2.304e-01 LER_strict=3.856e-01 BER=4.396e-02 time=36.8s
-2026-10-09 19:18:44,896 Epoch 297/300 lr=1.22e-06 loss=3.0948e-01 (ber 1.170e-01 ler 1.820e-01 g 1.380e-01) train LER=2.298e-01 LER_strict=3.848e-01 BER=4.369e-02 time=36.5s
-2026-10-09 19:19:21,191 Epoch 298/300 lr=1.12e-06 loss=3.0902e-01 (ber 1.171e-01 ler 1.815e-01 g 1.380e-01) train LER=2.303e-01 LER_strict=3.839e-01 BER=4.385e-02 time=36.2s
-2026-10-09 19:19:57,552 Epoch 299/300 lr=1.05e-06 loss=3.0909e-01 (ber 1.168e-01 ler 1.819e-01 g 1.375e-01) train LER=2.295e-01 LER_strict=3.839e-01 BER=4.361e-02 time=36.2s
-2026-10-09 19:20:34,294 Epoch 300/300 lr=1.01e-06 loss=3.0966e-01 (ber 1.172e-01 ler 1.820e-01 g 1.381e-01) train LER=2.304e-01 LER_strict=3.862e-01 BER=4.388e-02 time=35.9s
-2026-10-09 19:20:35,787 Test[ep300] p=0.0500: LER=1.970e-02 LER_strict=6.380e-02 BER=3.493e-03 (n=20000)
-2026-10-09 19:20:36,920 Test[ep300] p=0.0688: LER=4.465e-02 LER_strict=1.201e-01 BER=7.756e-03 (n=20000)
-2026-10-09 19:20:38,054 Test[ep300] p=0.0875: LER=8.340e-02 LER_strict=1.978e-01 BER=1.485e-02 (n=20000)
-2026-10-09 19:20:39,188 Test[ep300] p=0.1063: LER=1.351e-01 LER_strict=2.808e-01 BER=2.384e-02 (n=20000)
-2026-10-09 19:20:40,322 Test[ep300] p=0.1250: LER=1.959e-01 LER_strict=3.725e-01 BER=3.537e-02 (n=20000)
-2026-10-09 19:20:41,455 Test[ep300] p=0.1438: LER=2.758e-01 LER_strict=4.755e-01 BER=5.058e-02 (n=20000)
-2026-10-09 19:20:42,589 Test[ep300] p=0.1625: LER=3.491e-01 LER_strict=5.616e-01 BER=6.634e-02 (n=20000)
-2026-10-09 19:20:43,723 Test[ep300] p=0.1813: LER=4.310e-01 LER_strict=6.489e-01 BER=8.456e-02 (n=20000)
-2026-10-09 19:20:44,857 Test[ep300] p=0.2000: LER=5.195e-01 LER_strict=7.264e-01 BER=1.037e-01 (n=20000)
-2026-10-09 19:20:44,858 Test[ep300] time 10.2s
-2026-10-09 19:20:45,082 loaded best checkpoint (epoch 281, loss 3.0598e-01)
-2026-10-09 19:21:13,215 Final p=0.0500: LER=2.086e-02 LER_strict=6.573e-02 BER=3.676e-03 (n=500000)
-2026-10-09 19:21:41,342 Final p=0.0588: LER=3.076e-02 LER_strict=8.946e-02 BER=5.370e-03 (n=500000)
-2026-10-09 19:22:09,487 Final p=0.0676: LER=4.398e-02 LER_strict=1.184e-01 BER=7.704e-03 (n=500000)
-2026-10-09 19:22:37,646 Final p=0.0765: LER=5.974e-02 LER_strict=1.520e-01 BER=1.050e-02 (n=500000)
-2026-10-09 19:23:05,814 Final p=0.0853: LER=7.910e-02 LER_strict=1.868e-01 BER=1.380e-02 (n=500000)
-2026-10-09 19:23:33,993 Final p=0.0941: LER=1.011e-01 LER_strict=2.265e-01 BER=1.772e-02 (n=500000)
-2026-10-09 19:24:02,170 Final p=0.1029: LER=1.260e-01 LER_strict=2.660e-01 BER=2.215e-02 (n=500000)
-2026-10-09 19:24:30,367 Final p=0.1118: LER=1.540e-01 LER_strict=3.103e-01 BER=2.732e-02 (n=500000)
-2026-10-09 19:24:58,562 Final p=0.1206: LER=1.841e-01 LER_strict=3.543e-01 BER=3.296e-02 (n=500000)
-2026-10-09 19:25:26,752 Final p=0.1294: LER=2.177e-01 LER_strict=3.996e-01 BER=3.922e-02 (n=500000)
-2026-10-09 19:25:54,941 Final p=0.1382: LER=2.514e-01 LER_strict=4.457e-01 BER=4.607e-02 (n=500000)
-2026-10-09 19:26:23,133 Final p=0.1471: LER=2.888e-01 LER_strict=4.903e-01 BER=5.327e-02 (n=500000)
-2026-10-09 19:26:51,326 Final p=0.1559: LER=3.261e-01 LER_strict=5.347e-01 BER=6.115e-02 (n=500000)
-2026-10-09 19:27:19,527 Final p=0.1647: LER=3.644e-01 LER_strict=5.777e-01 BER=6.919e-02 (n=500000)
-2026-10-09 19:27:47,741 Final p=0.1735: LER=4.025e-01 LER_strict=6.172e-01 BER=7.748e-02 (n=500000)
-2026-10-09 19:28:15,852 Final p=0.1824: LER=4.401e-01 LER_strict=6.562e-01 BER=8.611e-02 (n=500000)
-2026-10-09 19:28:43,979 Final p=0.1912: LER=4.770e-01 LER_strict=6.929e-01 BER=9.513e-02 (n=500000)
-2026-10-09 19:29:12,096 Final p=0.2000: LER=5.148e-01 LER_strict=7.270e-01 BER=1.041e-01 (n=500000)
-2026-10-09 19:29:12,097 Final time 507.0s
-2026-10-09 19:29:12,147 done
+2026-11-28 17:10:48,220 args: {"model": "product", "code": "toric-L4", "noise": "depolarizing", "err_types": "xz", "out_root": "runs", "run_name": null, "seed": 42, "gpus": "0", "d_model": 128, "h": 8, "N_dec": 6, "dropout": 0.0, "d_g": 32, "N_g": 1, "no_share": false, "no_out_mix": false, "out_mix_init": "identity", "g_hidden_mult": 5, "no_g": 0, "no_mask": 0, "epochs": 300, "batches_per_epoch": 1000, "batch_size": 128, "lr": 0.0005, "lr_min": 1e-06, "grad_clip": 1.0, "weight_decay": 0.0, "accum_steps": 1, "warmup_steps": 1000, "max_skipped": 50, "amp": false, "lam_ber": 0.5, "lam_ler": 1.0, "lam_g": 0.5, "ler_warmup_epochs": 0, "p_test": "0.05:0.2:9", "p_train": null, "p_sampling": "discrete", "test_every": 20, "test_samples": 20000, "final_samples": 500000, "final_p_test": "0.05:0.2:18", "test_batch_size": 512, "resume": "auto", "max_hours": 22.0, "final_on_timeout": 1, "workers": 0}
+2026-11-28 17:10:48,231 CSSCode(toric-L4: [[32,2]], rx=16, rz=16, grid rows=4+4 cols=4+4), d <= min(4,4) (randomized upper bound)
+2026-11-28 17:10:50,008 model=product params=1,205,252 device=cuda
+2026-11-28 17:11:19,674 p_test=['0.0500', '0.0688', '0.0875', '0.1063', '0.1250', '0.1438', '0.1625', '0.1813', '0.2000']  p_train=['0.0500', '0.0688', '0.0875', '0.1063', '0.1250', '0.1438', '0.1625', '0.1813', '0.2000'] (discrete)
+2026-11-28 17:12:09,922 Epoch 1/300 lr=5.00e-04 loss=4.9911e-01 (ber 1.568e-01 ler 3.048e-01 g 2.318e-01) train LER=3.816e-01 LER_strict=5.972e-01 BER=5.682e-02 time=50.2s peak_mem=1.0GiB mix|A|=2.932e-01 |B-I|=4.310e-01 gradA=8.15e-02 gradB=4.99e-03
+2026-11-28 17:12:10,287 best model saved (selection loss 4.9911e-01)
+2026-11-28 17:12:10,939 Test[ep1] p=0.0500: LER=3.885e-02 LER_strict=8.805e-02 BER=4.610e-03 (n=20000)
+2026-11-28 17:12:11,590 Test[ep1] p=0.0688: LER=8.075e-02 LER_strict=1.697e-01 BER=1.010e-02 (n=20000)
+2026-11-28 17:12:12,241 Test[ep1] p=0.0875: LER=1.366e-01 LER_strict=2.675e-01 BER=1.786e-02 (n=20000)
+2026-11-28 17:12:12,892 Test[ep1] p=0.1063: LER=2.109e-01 LER_strict=3.787e-01 BER=2.823e-02 (n=20000)
+2026-11-28 17:12:13,542 Test[ep1] p=0.1250: LER=2.968e-01 LER_strict=5.008e-01 BER=4.254e-02 (n=20000)
+2026-11-28 17:12:14,193 Test[ep1] p=0.1438: LER=3.742e-01 LER_strict=5.937e-01 BER=5.665e-02 (n=20000)
+2026-11-28 17:12:14,845 Test[ep1] p=0.1625: LER=4.629e-01 LER_strict=6.944e-01 BER=7.535e-02 (n=20000)
+2026-11-28 17:12:15,496 Test[ep1] p=0.1813: LER=5.364e-01 LER_strict=7.663e-01 BER=9.202e-02 (n=20000)
+2026-11-28 17:12:16,146 Test[ep1] p=0.2000: LER=6.129e-01 LER_strict=8.295e-01 BER=1.104e-01 (n=20000)
+2026-11-28 17:12:16,147 Test[ep1] time 5.9s
+2026-11-28 17:13:00,089 Epoch 2/300 lr=5.00e-04 loss=3.7218e-01 (ber 1.283e-01 ler 2.285e-01 g 1.590e-01) train LER=2.921e-01 LER_strict=4.577e-01 BER=4.794e-02 time=43.9s peak_mem=1.0GiB mix|A|=4.525e-01 |B-I|=1.253e+00 gradA=8.45e-02 gradB=7.90e-03
+2026-11-28 17:13:00,189 best model saved (selection loss 3.7218e-01)
+2026-11-28 17:13:44,122 Epoch 3/300 lr=5.00e-04 loss=3.5580e-01 (ber 1.254e-01 ler 2.169e-01 g 1.525e-01) train LER=2.754e-01 LER_strict=4.283e-01 BER=4.673e-02 time=43.9s peak_mem=1.0GiB mix|A|=5.185e-01 |B-I|=1.989e+00 gradA=8.66e-02 gradB=9.29e-03
+2026-11-28 17:13:44,221 best model saved (selection loss 3.5580e-01)
+2026-11-28 17:14:28,152 Epoch 4/300 lr=5.00e-04 loss=3.4775e-01 (ber 1.238e-01 ler 2.114e-01 g 1.489e-01) train LER=2.691e-01 LER_strict=4.140e-01 BER=4.616e-02 time=43.9s peak_mem=1.0GiB mix|A|=5.689e-01 |B-I|=2.489e+00 gradA=8.77e-02 gradB=1.05e-02
+2026-11-28 17:14:28,255 best model saved (selection loss 3.4775e-01)
+2026-11-28 17:15:12,130 Epoch 5/300 lr=5.00e-04 loss=3.4696e-01 (ber 1.249e-01 ler 2.103e-01 g 1.485e-01) train LER=2.644e-01 LER_strict=4.106e-01 BER=4.644e-02 time=43.9s peak_mem=1.0GiB mix|A|=6.169e-01 |B-I|=2.819e+00 gradA=8.75e-02 gradB=1.16e-02
+2026-11-28 17:15:12,230 best model saved (selection loss 3.4696e-01)
+2026-11-28 17:15:56,151 Epoch 6/300 lr=5.00e-04 loss=3.3938e-01 (ber 1.232e-01 ler 2.047e-01 g 1.463e-01) train LER=2.588e-01 LER_strict=3.991e-01 BER=4.571e-02 time=43.9s peak_mem=1.0GiB mix|A|=6.598e-01 |B-I|=3.030e+00 gradA=8.33e-02 gradB=1.19e-02
+2026-11-28 17:15:56,251 best model saved (selection loss 3.3938e-01)
+2026-11-28 17:16:40,196 Epoch 7/300 lr=5.00e-04 loss=3.3979e-01 (ber 1.232e-01 ler 2.052e-01 g 1.459e-01) train LER=2.584e-01 LER_strict=3.992e-01 BER=4.574e-02 time=43.9s peak_mem=1.0GiB mix|A|=6.973e-01 |B-I|=3.178e+00 gradA=8.18e-02 gradB=1.27e-02
+2026-11-28 17:17:24,201 Epoch 8/300 lr=4.99e-04 loss=3.3972e-01 (ber 1.239e-01 ler 2.050e-01 g 1.456e-01) train LER=2.580e-01 LER_strict=4.021e-01 BER=4.593e-02 time=44.0s peak_mem=1.0GiB mix|A|=7.224e-01 |B-I|=3.240e+00 gradA=8.12e-02 gradB=1.31e-02
+2026-11-28 17:18:08,151 Epoch 9/300 lr=4.99e-04 loss=3.3454e-01 (ber 1.224e-01 ler 2.011e-01 g 1.446e-01) train LER=2.531e-01 LER_strict=3.955e-01 BER=4.555e-02 time=43.9s peak_mem=1.0GiB mix|A|=7.519e-01 |B-I|=3.329e+00 gradA=7.96e-02 gradB=1.30e-02
+2026-11-28 17:18:10,582 best model saved (selection loss 3.3454e-01)
+2026-11-28 17:18:54,436 Epoch 10/300 lr=4.99e-04 loss=3.3320e-01 (ber 1.223e-01 ler 1.998e-01 g 1.445e-01) train LER=2.512e-01 LER_strict=3.938e-01 BER=4.541e-02 time=43.9s peak_mem=1.0GiB mix|A|=7.664e-01 |B-I|=3.366e+00 gradA=7.74e-02 gradB=1.28e-02
+2026-11-28 17:18:54,537 best model saved (selection loss 3.3320e-01)
+2026-11-28 17:19:38,431 Epoch 11/300 lr=4.99e-04 loss=3.3118e-01 (ber 1.213e-01 ler 1.988e-01 g 1.435e-01) train LER=2.497e-01 LER_strict=3.935e-01 BER=4.498e-02 time=43.9s peak_mem=1.0GiB mix|A|=7.703e-01 |B-I|=3.395e+00 gradA=7.60e-02 gradB=1.32e-02
+2026-11-28 17:19:40,013 best model saved (selection loss 3.3118e-01)
+2026-11-28 17:20:23,889 Epoch 12/300 lr=4.98e-04 loss=3.3304e-01 (ber 1.223e-01 ler 1.998e-01 g 1.443e-01) train LER=2.505e-01 LER_strict=3.939e-01 BER=4.548e-02 time=43.9s peak_mem=1.0GiB mix|A|=7.773e-01 |B-I|=3.421e+00 gradA=7.56e-02 gradB=1.33e-02
+2026-11-28 17:21:10,744 Epoch 13/300 lr=4.98e-04 loss=3.3018e-01 (ber 1.211e-01 ler 1.980e-01 g 1.434e-01) train LER=2.496e-01 LER_strict=3.949e-01 BER=4.503e-02 time=43.9s peak_mem=1.0GiB mix|A|=7.948e-01 |B-I|=3.458e+00 gradA=7.58e-02 gradB=1.38e-02
+2026-11-28 17:21:11,605 best model saved (selection loss 3.3018e-01)
+2026-11-28 17:21:55,744 Epoch 14/300 lr=4.98e-04 loss=3.3067e-01 (ber 1.213e-01 ler 1.983e-01 g 1.434e-01) train LER=2.503e-01 LER_strict=3.963e-01 BER=4.503e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.057e-01 |B-I|=3.494e+00 gradA=7.43e-02 gradB=1.42e-02
+2026-11-28 17:22:39,898 Epoch 15/300 lr=4.97e-04 loss=3.2857e-01 (ber 1.213e-01 ler 1.964e-01 g 1.430e-01) train LER=2.467e-01 LER_strict=3.962e-01 BER=4.513e-02 time=44.0s peak_mem=1.0GiB mix|A|=8.205e-01 |B-I|=3.514e+00 gradA=7.32e-02 gradB=1.42e-02
+2026-11-28 17:22:39,998 best model saved (selection loss 3.2857e-01)
+2026-11-28 17:23:24,102 Epoch 16/300 lr=4.97e-04 loss=3.2951e-01 (ber 1.220e-01 ler 1.966e-01 g 1.439e-01) train LER=2.486e-01 LER_strict=4.005e-01 BER=4.534e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.157e-01 |B-I|=3.520e+00 gradA=7.35e-02 gradB=1.46e-02
+2026-11-28 17:24:08,303 Epoch 17/300 lr=4.97e-04 loss=3.2967e-01 (ber 1.217e-01 ler 1.970e-01 g 1.436e-01) train LER=2.491e-01 LER_strict=4.006e-01 BER=4.531e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.235e-01 |B-I|=3.518e+00 gradA=7.18e-02 gradB=1.46e-02
+2026-11-28 17:24:53,678 Epoch 18/300 lr=4.96e-04 loss=3.2636e-01 (ber 1.208e-01 ler 1.946e-01 g 1.426e-01) train LER=2.473e-01 LER_strict=3.975e-01 BER=4.491e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.336e-01 |B-I|=3.533e+00 gradA=7.21e-02 gradB=1.48e-02
+2026-11-28 17:24:55,265 best model saved (selection loss 3.2636e-01)
+2026-11-28 17:25:39,363 Epoch 19/300 lr=4.96e-04 loss=3.2760e-01 (ber 1.207e-01 ler 1.960e-01 g 1.425e-01) train LER=2.481e-01 LER_strict=3.972e-01 BER=4.499e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.392e-01 |B-I|=3.498e+00 gradA=7.06e-02 gradB=1.45e-02
+2026-11-28 17:26:23,571 Epoch 20/300 lr=4.95e-04 loss=3.2758e-01 (ber 1.211e-01 ler 1.955e-01 g 1.430e-01) train LER=2.455e-01 LER_strict=3.945e-01 BER=4.490e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.543e-01 |B-I|=3.499e+00 gradA=7.05e-02 gradB=1.48e-02
+2026-11-28 17:26:24,273 Test[ep20] p=0.0500: LER=2.595e-02 LER_strict=6.420e-02 BER=3.862e-03 (n=20000)
+2026-11-28 17:26:24,923 Test[ep20] p=0.0688: LER=4.940e-02 LER_strict=1.200e-01 BER=8.291e-03 (n=20000)
+2026-11-28 17:26:25,574 Test[ep20] p=0.0875: LER=9.415e-02 LER_strict=2.031e-01 BER=1.568e-02 (n=20000)
+2026-11-28 17:26:26,224 Test[ep20] p=0.1063: LER=1.535e-01 LER_strict=2.944e-01 BER=2.520e-02 (n=20000)
+2026-11-28 17:26:26,875 Test[ep20] p=0.1250: LER=2.252e-01 LER_strict=3.993e-01 BER=3.825e-02 (n=20000)
+2026-11-28 17:26:27,525 Test[ep20] p=0.1438: LER=3.007e-01 LER_strict=4.893e-01 BER=5.264e-02 (n=20000)
+2026-11-28 17:26:28,175 Test[ep20] p=0.1625: LER=3.782e-01 LER_strict=5.820e-01 BER=6.872e-02 (n=20000)
+2026-11-28 17:26:28,826 Test[ep20] p=0.1813: LER=4.612e-01 LER_strict=6.694e-01 BER=8.715e-02 (n=20000)
+2026-11-28 17:26:29,758 Test[ep20] p=0.2000: LER=5.385e-01 LER_strict=7.492e-01 BER=1.062e-01 (n=20000)
+2026-11-28 17:26:29,759 Test[ep20] time 6.1s
+2026-11-28 17:27:13,882 Epoch 21/300 lr=4.95e-04 loss=3.2512e-01 (ber 1.202e-01 ler 1.939e-01 g 1.421e-01) train LER=2.428e-01 LER_strict=3.916e-01 BER=4.469e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.515e-01 |B-I|=3.514e+00 gradA=6.92e-02 gradB=1.50e-02
+2026-11-28 17:27:13,985 best model saved (selection loss 3.2512e-01)
+2026-11-28 17:27:58,116 Epoch 22/300 lr=4.94e-04 loss=3.2354e-01 (ber 1.201e-01 ler 1.928e-01 g 1.415e-01) train LER=2.433e-01 LER_strict=3.918e-01 BER=4.462e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.464e-01 |B-I|=3.512e+00 gradA=6.88e-02 gradB=1.50e-02
+2026-11-28 17:27:58,216 best model saved (selection loss 3.2354e-01)
+2026-11-28 17:28:42,480 Epoch 23/300 lr=4.93e-04 loss=3.2636e-01 (ber 1.209e-01 ler 1.946e-01 g 1.427e-01) train LER=2.465e-01 LER_strict=3.970e-01 BER=4.495e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.644e-01 |B-I|=3.507e+00 gradA=6.90e-02 gradB=1.58e-02
+2026-11-28 17:29:31,355 Epoch 24/300 lr=4.93e-04 loss=3.2706e-01 (ber 1.212e-01 ler 1.951e-01 g 1.427e-01) train LER=2.462e-01 LER_strict=3.969e-01 BER=4.505e-02 time=48.8s peak_mem=1.0GiB mix|A|=8.491e-01 |B-I|=3.482e+00 gradA=6.79e-02 gradB=1.54e-02
+2026-11-28 17:30:15,829 Epoch 25/300 lr=4.92e-04 loss=3.2382e-01 (ber 1.202e-01 ler 1.927e-01 g 1.421e-01) train LER=2.429e-01 LER_strict=3.946e-01 BER=4.470e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.516e-01 |B-I|=3.486e+00 gradA=6.75e-02 gradB=1.54e-02
+2026-11-28 17:31:00,562 Epoch 26/300 lr=4.91e-04 loss=3.2579e-01 (ber 1.210e-01 ler 1.941e-01 g 1.425e-01) train LER=2.447e-01 LER_strict=3.961e-01 BER=4.494e-02 time=44.7s peak_mem=1.0GiB mix|A|=8.641e-01 |B-I|=3.475e+00 gradA=6.80e-02 gradB=1.55e-02
+2026-11-28 17:31:44,792 Epoch 27/300 lr=4.91e-04 loss=3.2230e-01 (ber 1.195e-01 ler 1.919e-01 g 1.412e-01) train LER=2.429e-01 LER_strict=3.937e-01 BER=4.441e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.670e-01 |B-I|=3.464e+00 gradA=6.64e-02 gradB=1.58e-02
+2026-11-28 17:31:45,232 best model saved (selection loss 3.2230e-01)
+2026-11-28 17:32:29,383 Epoch 28/300 lr=4.90e-04 loss=3.2594e-01 (ber 1.211e-01 ler 1.938e-01 g 1.432e-01) train LER=2.460e-01 LER_strict=3.917e-01 BER=4.513e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.858e-01 |B-I|=3.516e+00 gradA=6.66e-02 gradB=1.54e-02
+2026-11-28 17:33:13,618 Epoch 29/300 lr=4.89e-04 loss=3.2398e-01 (ber 1.205e-01 ler 1.927e-01 g 1.420e-01) train LER=2.435e-01 LER_strict=3.938e-01 BER=4.480e-02 time=44.2s peak_mem=1.0GiB mix|A|=8.712e-01 |B-I|=3.505e+00 gradA=6.52e-02 gradB=1.52e-02
+2026-11-28 17:33:57,873 Epoch 30/300 lr=4.89e-04 loss=3.2317e-01 (ber 1.196e-01 ler 1.925e-01 g 1.418e-01) train LER=2.440e-01 LER_strict=3.944e-01 BER=4.455e-02 time=44.2s peak_mem=1.0GiB mix|A|=8.798e-01 |B-I|=3.480e+00 gradA=6.47e-02 gradB=1.51e-02
+2026-11-28 17:34:42,102 Epoch 31/300 lr=4.88e-04 loss=3.2443e-01 (ber 1.208e-01 ler 1.929e-01 g 1.422e-01) train LER=2.432e-01 LER_strict=3.963e-01 BER=4.505e-02 time=44.2s peak_mem=1.0GiB mix|A|=8.857e-01 |B-I|=3.486e+00 gradA=6.50e-02 gradB=1.53e-02
+2026-11-28 17:35:26,548 Epoch 32/300 lr=4.87e-04 loss=3.2192e-01 (ber 1.196e-01 ler 1.915e-01 g 1.413e-01) train LER=2.417e-01 LER_strict=3.928e-01 BER=4.454e-02 time=44.2s peak_mem=1.0GiB mix|A|=8.900e-01 |B-I|=3.502e+00 gradA=6.46e-02 gradB=1.51e-02
+2026-11-28 17:35:26,649 best model saved (selection loss 3.2192e-01)
+2026-11-28 17:36:10,799 Epoch 33/300 lr=4.86e-04 loss=3.2541e-01 (ber 1.208e-01 ler 1.938e-01 g 1.425e-01) train LER=2.453e-01 LER_strict=3.969e-01 BER=4.499e-02 time=44.1s peak_mem=1.0GiB mix|A|=8.992e-01 |B-I|=3.488e+00 gradA=6.36e-02 gradB=1.55e-02
+2026-11-28 17:36:55,029 Epoch 34/300 lr=4.85e-04 loss=3.2310e-01 (ber 1.198e-01 ler 1.924e-01 g 1.415e-01) train LER=2.434e-01 LER_strict=3.970e-01 BER=4.458e-02 time=44.2s peak_mem=1.0GiB mix|A|=9.093e-01 |B-I|=3.482e+00 gradA=6.31e-02 gradB=1.60e-02
+2026-11-28 17:37:39,295 Epoch 35/300 lr=4.84e-04 loss=3.2391e-01 (ber 1.207e-01 ler 1.925e-01 g 1.421e-01) train LER=2.446e-01 LER_strict=3.925e-01 BER=4.491e-02 time=44.2s peak_mem=1.0GiB mix|A|=9.139e-01 |B-I|=3.479e+00 gradA=6.36e-02 gradB=1.62e-02
+2026-11-28 17:38:23,546 Epoch 36/300 lr=4.83e-04 loss=3.2150e-01 (ber 1.199e-01 ler 1.908e-01 g 1.414e-01) train LER=2.418e-01 LER_strict=3.880e-01 BER=4.460e-02 time=44.2s peak_mem=1.0GiB mix|A|=9.183e-01 |B-I|=3.503e+00 gradA=6.29e-02 gradB=1.59e-02
+2026-11-28 17:38:23,647 best model saved (selection loss 3.2150e-01)
+2026-11-28 17:39:07,926 Epoch 37/300 lr=4.82e-04 loss=3.2477e-01 (ber 1.210e-01 ler 1.930e-01 g 1.424e-01) train LER=2.434e-01 LER_strict=3.941e-01 BER=4.497e-02 time=44.2s peak_mem=1.0GiB mix|A|=9.235e-01 |B-I|=3.497e+00 gradA=6.36e-02 gradB=1.60e-02
+2026-11-28 17:39:52,182 Epoch 38/300 lr=4.82e-04 loss=3.2374e-01 (ber 1.204e-01 ler 1.926e-01 g 1.419e-01) train LER=2.445e-01 LER_strict=3.942e-01 BER=4.486e-02 time=44.2s peak_mem=1.0GiB mix|A|=9.119e-01 |B-I|=3.500e+00 gradA=6.42e-02 gradB=1.63e-02
+2026-11-28 17:40:37,610 Epoch 39/300 lr=4.81e-04 loss=3.2022e-01 (ber 1.192e-01 ler 1.902e-01 g 1.408e-01) train LER=2.397e-01 LER_strict=3.898e-01 BER=4.442e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.220e-01 |B-I|=3.485e+00 gradA=6.26e-02 gradB=1.62e-02
+2026-11-28 17:40:38,390 best model saved (selection loss 3.2022e-01)
+2026-11-28 17:41:22,728 Epoch 40/300 lr=4.79e-04 loss=3.2457e-01 (ber 1.209e-01 ler 1.929e-01 g 1.425e-01) train LER=2.430e-01 LER_strict=3.912e-01 BER=4.501e-02 time=44.3s peak_mem=1.0GiB mix|A|=9.308e-01 |B-I|=3.502e+00 gradA=6.30e-02 gradB=1.64e-02
+2026-11-28 17:41:23,905 Test[ep40] p=0.0500: LER=2.040e-02 LER_strict=6.360e-02 BER=3.655e-03 (n=20000)
+2026-11-28 17:41:24,554 Test[ep40] p=0.0688: LER=4.875e-02 LER_strict=1.258e-01 BER=8.257e-03 (n=20000)
+2026-11-28 17:41:25,202 Test[ep40] p=0.0875: LER=9.270e-02 LER_strict=2.100e-01 BER=1.588e-02 (n=20000)
+2026-11-28 17:41:25,850 Test[ep40] p=0.1063: LER=1.505e-01 LER_strict=3.074e-01 BER=2.566e-02 (n=20000)
+2026-11-28 17:41:26,498 Test[ep40] p=0.1250: LER=2.120e-01 LER_strict=4.046e-01 BER=3.802e-02 (n=20000)
+2026-11-28 17:41:27,146 Test[ep40] p=0.1438: LER=2.882e-01 LER_strict=5.024e-01 BER=5.222e-02 (n=20000)
+2026-11-28 17:41:27,794 Test[ep40] p=0.1625: LER=3.734e-01 LER_strict=5.991e-01 BER=6.864e-02 (n=20000)
+2026-11-28 17:41:28,442 Test[ep40] p=0.1813: LER=4.561e-01 LER_strict=6.855e-01 BER=8.609e-02 (n=20000)
+2026-11-28 17:41:29,090 Test[ep40] p=0.2000: LER=5.349e-01 LER_strict=7.581e-01 BER=1.063e-01 (n=20000)
+2026-11-28 17:41:29,091 Test[ep40] time 5.8s
+2026-11-28 17:42:13,133 Epoch 41/300 lr=4.78e-04 loss=3.2194e-01 (ber 1.202e-01 ler 1.911e-01 g 1.414e-01) train LER=2.421e-01 LER_strict=3.891e-01 BER=4.470e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.282e-01 |B-I|=3.509e+00 gradA=6.18e-02 gradB=1.66e-02
+2026-11-28 17:42:57,768 Epoch 42/300 lr=4.77e-04 loss=3.2164e-01 (ber 1.202e-01 ler 1.909e-01 g 1.413e-01) train LER=2.428e-01 LER_strict=3.937e-01 BER=4.470e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.276e-01 |B-I|=3.521e+00 gradA=6.17e-02 gradB=1.66e-02
+2026-11-28 17:43:41,896 Epoch 43/300 lr=4.76e-04 loss=3.2318e-01 (ber 1.202e-01 ler 1.923e-01 g 1.416e-01) train LER=2.435e-01 LER_strict=3.929e-01 BER=4.467e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.369e-01 |B-I|=3.513e+00 gradA=6.19e-02 gradB=1.64e-02
+2026-11-28 17:44:26,028 Epoch 44/300 lr=4.75e-04 loss=3.1947e-01 (ber 1.193e-01 ler 1.896e-01 g 1.405e-01) train LER=2.397e-01 LER_strict=3.927e-01 BER=4.445e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.395e-01 |B-I|=3.512e+00 gradA=6.20e-02 gradB=1.62e-02
+2026-11-28 17:44:26,128 best model saved (selection loss 3.1947e-01)
+2026-11-28 17:45:10,215 Epoch 45/300 lr=4.74e-04 loss=3.1939e-01 (ber 1.195e-01 ler 1.894e-01 g 1.405e-01) train LER=2.397e-01 LER_strict=3.904e-01 BER=4.441e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.293e-01 |B-I|=3.505e+00 gradA=6.07e-02 gradB=1.62e-02
+2026-11-28 17:45:10,320 best model saved (selection loss 3.1939e-01)
+2026-11-28 17:45:54,362 Epoch 46/300 lr=4.73e-04 loss=3.2258e-01 (ber 1.201e-01 ler 1.917e-01 g 1.415e-01) train LER=2.414e-01 LER_strict=3.941e-01 BER=4.468e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.295e-01 |B-I|=3.503e+00 gradA=6.13e-02 gradB=1.66e-02
+2026-11-28 17:46:38,805 Epoch 47/300 lr=4.72e-04 loss=3.1935e-01 (ber 1.194e-01 ler 1.891e-01 g 1.411e-01) train LER=2.393e-01 LER_strict=3.933e-01 BER=4.449e-02 time=44.4s peak_mem=1.0GiB mix|A|=9.365e-01 |B-I|=3.496e+00 gradA=6.04e-02 gradB=1.58e-02
+2026-11-28 17:46:38,917 best model saved (selection loss 3.1935e-01)
+2026-11-28 17:47:22,802 Epoch 48/300 lr=4.70e-04 loss=3.2105e-01 (ber 1.200e-01 ler 1.905e-01 g 1.410e-01) train LER=2.396e-01 LER_strict=3.946e-01 BER=4.470e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.428e-01 |B-I|=3.479e+00 gradA=5.96e-02 gradB=1.61e-02
+2026-11-28 17:48:06,820 Epoch 49/300 lr=4.69e-04 loss=3.2147e-01 (ber 1.198e-01 ler 1.909e-01 g 1.413e-01) train LER=2.403e-01 LER_strict=3.878e-01 BER=4.465e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.451e-01 |B-I|=3.483e+00 gradA=6.07e-02 gradB=1.66e-02
+2026-11-28 17:48:50,803 Epoch 50/300 lr=4.68e-04 loss=3.1999e-01 (ber 1.192e-01 ler 1.899e-01 g 1.408e-01) train LER=2.398e-01 LER_strict=3.882e-01 BER=4.422e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.562e-01 |B-I|=3.483e+00 gradA=5.86e-02 gradB=1.61e-02
+2026-11-28 17:49:34,795 Epoch 51/300 lr=4.67e-04 loss=3.2024e-01 (ber 1.196e-01 ler 1.901e-01 g 1.408e-01) train LER=2.411e-01 LER_strict=3.904e-01 BER=4.455e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.553e-01 |B-I|=3.483e+00 gradA=5.90e-02 gradB=1.64e-02
+2026-11-28 17:50:18,825 Epoch 52/300 lr=4.65e-04 loss=3.2146e-01 (ber 1.203e-01 ler 1.902e-01 g 1.421e-01) train LER=2.410e-01 LER_strict=3.961e-01 BER=4.486e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.757e-01 |B-I|=3.495e+00 gradA=6.00e-02 gradB=1.69e-02
+2026-11-28 17:51:04,001 Epoch 53/300 lr=4.64e-04 loss=3.1936e-01 (ber 1.192e-01 ler 1.895e-01 g 1.405e-01) train LER=2.399e-01 LER_strict=3.903e-01 BER=4.449e-02 time=44.7s peak_mem=1.0GiB mix|A|=9.768e-01 |B-I|=3.483e+00 gradA=5.84e-02 gradB=1.61e-02
+2026-11-28 17:51:48,323 Epoch 54/300 lr=4.63e-04 loss=3.1992e-01 (ber 1.197e-01 ler 1.894e-01 g 1.414e-01) train LER=2.401e-01 LER_strict=3.922e-01 BER=4.466e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.771e-01 |B-I|=3.479e+00 gradA=5.75e-02 gradB=1.60e-02
+2026-11-28 17:52:32,668 Epoch 55/300 lr=4.61e-04 loss=3.1989e-01 (ber 1.194e-01 ler 1.899e-01 g 1.407e-01) train LER=2.405e-01 LER_strict=3.956e-01 BER=4.446e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.675e-01 |B-I|=3.491e+00 gradA=5.80e-02 gradB=1.61e-02
+2026-11-28 17:53:16,690 Epoch 56/300 lr=4.60e-04 loss=3.2014e-01 (ber 1.197e-01 ler 1.899e-01 g 1.409e-01) train LER=2.397e-01 LER_strict=3.928e-01 BER=4.459e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.656e-01 |B-I|=3.492e+00 gradA=5.74e-02 gradB=1.61e-02
+2026-11-28 17:54:00,725 Epoch 57/300 lr=4.58e-04 loss=3.1888e-01 (ber 1.191e-01 ler 1.888e-01 g 1.412e-01) train LER=2.400e-01 LER_strict=3.905e-01 BER=4.442e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.771e-01 |B-I|=3.477e+00 gradA=5.76e-02 gradB=1.64e-02
+2026-11-28 17:54:01,095 best model saved (selection loss 3.1888e-01)
+2026-11-28 17:54:45,028 Epoch 58/300 lr=4.57e-04 loss=3.1945e-01 (ber 1.193e-01 ler 1.895e-01 g 1.407e-01) train LER=2.398e-01 LER_strict=3.889e-01 BER=4.441e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.584e-01 |B-I|=3.463e+00 gradA=5.80e-02 gradB=1.61e-02
+2026-11-28 17:55:32,091 Epoch 59/300 lr=4.55e-04 loss=3.2045e-01 (ber 1.199e-01 ler 1.900e-01 g 1.409e-01) train LER=2.405e-01 LER_strict=3.955e-01 BER=4.465e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.509e-01 |B-I|=3.469e+00 gradA=5.78e-02 gradB=1.61e-02
+2026-11-28 17:56:16,167 Epoch 60/300 lr=4.54e-04 loss=3.1896e-01 (ber 1.193e-01 ler 1.890e-01 g 1.405e-01) train LER=2.395e-01 LER_strict=3.894e-01 BER=4.453e-02 time=44.0s peak_mem=1.0GiB mix|A|=9.563e-01 |B-I|=3.460e+00 gradA=5.82e-02 gradB=1.61e-02
+2026-11-28 17:56:16,871 Test[ep60] p=0.0500: LER=2.270e-02 LER_strict=6.295e-02 BER=3.893e-03 (n=20000)
+2026-11-28 17:56:17,523 Test[ep60] p=0.0688: LER=4.740e-02 LER_strict=1.177e-01 BER=8.069e-03 (n=20000)
+2026-11-28 17:56:18,174 Test[ep60] p=0.0875: LER=9.000e-02 LER_strict=1.984e-01 BER=1.561e-02 (n=20000)
+2026-11-28 17:56:18,825 Test[ep60] p=0.1063: LER=1.475e-01 LER_strict=2.895e-01 BER=2.520e-02 (n=20000)
+2026-11-28 17:56:19,475 Test[ep60] p=0.1250: LER=2.117e-01 LER_strict=3.872e-01 BER=3.704e-02 (n=20000)
+2026-11-28 17:56:20,126 Test[ep60] p=0.1438: LER=2.911e-01 LER_strict=4.898e-01 BER=5.289e-02 (n=20000)
+2026-11-28 17:56:20,777 Test[ep60] p=0.1625: LER=3.748e-01 LER_strict=5.842e-01 BER=6.829e-02 (n=20000)
+2026-11-28 17:56:21,428 Test[ep60] p=0.1813: LER=4.501e-01 LER_strict=6.608e-01 BER=8.588e-02 (n=20000)
+2026-11-28 17:56:22,079 Test[ep60] p=0.2000: LER=5.290e-01 LER_strict=7.386e-01 BER=1.050e-01 (n=20000)
+2026-11-28 17:56:22,080 Test[ep60] time 5.9s
+2026-11-28 17:57:05,946 Epoch 61/300 lr=4.52e-04 loss=3.2011e-01 (ber 1.197e-01 ler 1.899e-01 g 1.407e-01) train LER=2.400e-01 LER_strict=3.943e-01 BER=4.454e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.592e-01 |B-I|=3.462e+00 gradA=5.75e-02 gradB=1.59e-02
+2026-11-28 17:57:49,914 Epoch 62/300 lr=4.51e-04 loss=3.2072e-01 (ber 1.197e-01 ler 1.904e-01 g 1.409e-01) train LER=2.407e-01 LER_strict=3.961e-01 BER=4.455e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.738e-01 |B-I|=3.433e+00 gradA=5.81e-02 gradB=1.63e-02
+2026-11-28 17:58:33,904 Epoch 63/300 lr=4.49e-04 loss=3.1805e-01 (ber 1.193e-01 ler 1.881e-01 g 1.406e-01) train LER=2.374e-01 LER_strict=3.933e-01 BER=4.439e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.689e-01 |B-I|=3.442e+00 gradA=5.63e-02 gradB=1.58e-02
+2026-11-28 17:58:34,005 best model saved (selection loss 3.1805e-01)
+2026-11-28 17:59:17,952 Epoch 64/300 lr=4.48e-04 loss=3.1998e-01 (ber 1.198e-01 ler 1.895e-01 g 1.411e-01) train LER=2.396e-01 LER_strict=3.906e-01 BER=4.471e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.651e-01 |B-I|=3.464e+00 gradA=5.65e-02 gradB=1.62e-02
+2026-11-28 18:00:01,918 Epoch 65/300 lr=4.46e-04 loss=3.1826e-01 (ber 1.195e-01 ler 1.884e-01 g 1.402e-01) train LER=2.390e-01 LER_strict=3.907e-01 BER=4.453e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.698e-01 |B-I|=3.452e+00 gradA=5.57e-02 gradB=1.62e-02
+2026-11-28 18:00:46,277 Epoch 66/300 lr=4.44e-04 loss=3.1615e-01 (ber 1.185e-01 ler 1.872e-01 g 1.394e-01) train LER=2.379e-01 LER_strict=3.912e-01 BER=4.423e-02 time=43.9s peak_mem=1.0GiB mix|A|=9.612e-01 |B-I|=3.443e+00 gradA=5.51e-02 gradB=1.59e-02
+2026-11-28 18:00:46,402 best model saved (selection loss 3.1615e-01)
+2026-11-28 18:01:30,931 Epoch 67/300 lr=4.43e-04 loss=3.2003e-01 (ber 1.200e-01 ler 1.895e-01 g 1.410e-01) train LER=2.387e-01 LER_strict=3.960e-01 BER=4.476e-02 time=44.5s peak_mem=1.0GiB mix|A|=9.703e-01 |B-I|=3.426e+00 gradA=5.59e-02 gradB=1.60e-02
+2026-11-28 18:02:15,081 Epoch 68/300 lr=4.41e-04 loss=3.1837e-01 (ber 1.192e-01 ler 1.885e-01 g 1.405e-01) train LER=2.377e-01 LER_strict=3.896e-01 BER=4.432e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.753e-01 |B-I|=3.451e+00 gradA=5.53e-02 gradB=1.64e-02
+2026-11-28 18:02:59,240 Epoch 69/300 lr=4.39e-04 loss=3.1976e-01 (ber 1.198e-01 ler 1.892e-01 g 1.413e-01) train LER=2.387e-01 LER_strict=3.902e-01 BER=4.463e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.823e-01 |B-I|=3.450e+00 gradA=5.44e-02 gradB=1.62e-02
+2026-11-28 18:03:45,251 Epoch 70/300 lr=4.38e-04 loss=3.1677e-01 (ber 1.188e-01 ler 1.874e-01 g 1.400e-01) train LER=2.370e-01 LER_strict=3.890e-01 BER=4.422e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.842e-01 |B-I|=3.436e+00 gradA=5.32e-02 gradB=1.64e-02
+2026-11-28 18:04:29,649 Epoch 71/300 lr=4.36e-04 loss=3.2035e-01 (ber 1.201e-01 ler 1.899e-01 g 1.408e-01) train LER=2.406e-01 LER_strict=3.924e-01 BER=4.479e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.907e-01 |B-I|=3.440e+00 gradA=5.43e-02 gradB=1.68e-02
+2026-11-28 18:05:14,441 Epoch 72/300 lr=4.34e-04 loss=3.1943e-01 (ber 1.193e-01 ler 1.895e-01 g 1.406e-01) train LER=2.402e-01 LER_strict=3.950e-01 BER=4.436e-02 time=44.1s peak_mem=1.0GiB mix|A|=9.869e-01 |B-I|=3.453e+00 gradA=5.32e-02 gradB=1.62e-02
+2026-11-28 18:05:58,645 Epoch 73/300 lr=4.32e-04 loss=3.1999e-01 (ber 1.198e-01 ler 1.898e-01 g 1.405e-01) train LER=2.413e-01 LER_strict=3.970e-01 BER=4.470e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.004e+00 |B-I|=3.444e+00 gradA=5.38e-02 gradB=1.59e-02
+2026-11-28 18:06:42,943 Epoch 74/300 lr=4.31e-04 loss=3.1919e-01 (ber 1.195e-01 ler 1.891e-01 g 1.406e-01) train LER=2.400e-01 LER_strict=3.972e-01 BER=4.457e-02 time=44.2s peak_mem=1.0GiB mix|A|=9.928e-01 |B-I|=3.449e+00 gradA=5.43e-02 gradB=1.65e-02
+2026-11-28 18:07:28,016 Epoch 75/300 lr=4.29e-04 loss=3.1815e-01 (ber 1.194e-01 ler 1.883e-01 g 1.402e-01) train LER=2.379e-01 LER_strict=3.948e-01 BER=4.438e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.000e+00 |B-I|=3.441e+00 gradA=5.48e-02 gradB=1.70e-02
+2026-11-28 18:08:12,412 Epoch 76/300 lr=4.27e-04 loss=3.1846e-01 (ber 1.189e-01 ler 1.890e-01 g 1.401e-01) train LER=2.389e-01 LER_strict=3.983e-01 BER=4.444e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.007e+00 |B-I|=3.431e+00 gradA=5.31e-02 gradB=1.66e-02
+2026-11-28 18:08:56,801 Epoch 77/300 lr=4.25e-04 loss=3.1944e-01 (ber 1.201e-01 ler 1.888e-01 g 1.411e-01) train LER=2.402e-01 LER_strict=3.958e-01 BER=4.478e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.011e+00 |B-I|=3.431e+00 gradA=5.35e-02 gradB=1.67e-02
+2026-11-28 18:09:41,056 Epoch 78/300 lr=4.23e-04 loss=3.1760e-01 (ber 1.193e-01 ler 1.878e-01 g 1.403e-01) train LER=2.377e-01 LER_strict=3.912e-01 BER=4.451e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.008e+00 |B-I|=3.435e+00 gradA=5.35e-02 gradB=1.65e-02
+2026-11-28 18:10:25,108 Epoch 79/300 lr=4.21e-04 loss=3.1692e-01 (ber 1.186e-01 ler 1.876e-01 g 1.400e-01) train LER=2.368e-01 LER_strict=3.889e-01 BER=4.414e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.000e+00 |B-I|=3.420e+00 gradA=5.28e-02 gradB=1.65e-02
+2026-11-28 18:11:15,681 Epoch 80/300 lr=4.19e-04 loss=3.2043e-01 (ber 1.200e-01 ler 1.899e-01 g 1.410e-01) train LER=2.406e-01 LER_strict=3.937e-01 BER=4.469e-02 time=50.5s peak_mem=1.0GiB mix|A|=1.002e+00 |B-I|=3.399e+00 gradA=5.41e-02 gradB=1.67e-02
+2026-11-28 18:11:16,385 Test[ep80] p=0.0500: LER=2.240e-02 LER_strict=7.055e-02 BER=3.891e-03 (n=20000)
+2026-11-28 18:11:17,035 Test[ep80] p=0.0688: LER=4.915e-02 LER_strict=1.312e-01 BER=8.302e-03 (n=20000)
+2026-11-28 18:11:17,685 Test[ep80] p=0.0875: LER=8.870e-02 LER_strict=2.117e-01 BER=1.483e-02 (n=20000)
+2026-11-28 18:11:18,335 Test[ep80] p=0.1063: LER=1.477e-01 LER_strict=3.115e-01 BER=2.525e-02 (n=20000)
+2026-11-28 18:11:18,985 Test[ep80] p=0.1250: LER=2.123e-01 LER_strict=4.075e-01 BER=3.677e-02 (n=20000)
+2026-11-28 18:11:19,635 Test[ep80] p=0.1438: LER=2.912e-01 LER_strict=5.080e-01 BER=5.206e-02 (n=20000)
+2026-11-28 18:11:20,285 Test[ep80] p=0.1625: LER=3.731e-01 LER_strict=6.036e-01 BER=6.819e-02 (n=20000)
+2026-11-28 18:11:20,935 Test[ep80] p=0.1813: LER=4.515e-01 LER_strict=6.815e-01 BER=8.561e-02 (n=20000)
+2026-11-28 18:11:21,585 Test[ep80] p=0.2000: LER=5.286e-01 LER_strict=7.579e-01 BER=1.055e-01 (n=20000)
+2026-11-28 18:11:21,586 Test[ep80] time 5.9s
+2026-11-28 18:12:05,457 Epoch 81/300 lr=4.17e-04 loss=3.1725e-01 (ber 1.189e-01 ler 1.878e-01 g 1.400e-01) train LER=2.381e-01 LER_strict=3.935e-01 BER=4.424e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.008e+00 |B-I|=3.389e+00 gradA=5.35e-02 gradB=1.66e-02
+2026-11-28 18:12:49,435 Epoch 82/300 lr=4.15e-04 loss=3.1858e-01 (ber 1.192e-01 ler 1.888e-01 g 1.402e-01) train LER=2.380e-01 LER_strict=3.949e-01 BER=4.445e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.006e+00 |B-I|=3.379e+00 gradA=5.32e-02 gradB=1.64e-02
+2026-11-28 18:13:33,364 Epoch 83/300 lr=4.14e-04 loss=3.1893e-01 (ber 1.197e-01 ler 1.887e-01 g 1.407e-01) train LER=2.393e-01 LER_strict=3.963e-01 BER=4.470e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.020e+00 |B-I|=3.399e+00 gradA=5.22e-02 gradB=1.62e-02
+2026-11-28 18:14:18,857 Epoch 84/300 lr=4.12e-04 loss=3.1708e-01 (ber 1.190e-01 ler 1.875e-01 g 1.401e-01) train LER=2.375e-01 LER_strict=3.948e-01 BER=4.434e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.015e+00 |B-I|=3.398e+00 gradA=5.33e-02 gradB=1.64e-02
+2026-11-28 18:15:04,140 Epoch 85/300 lr=4.10e-04 loss=3.1854e-01 (ber 1.192e-01 ler 1.888e-01 g 1.404e-01) train LER=2.372e-01 LER_strict=3.891e-01 BER=4.442e-02 time=43.8s peak_mem=1.0GiB mix|A|=1.012e+00 |B-I|=3.402e+00 gradA=5.33e-02 gradB=1.65e-02
+2026-11-28 18:15:48,497 Epoch 86/300 lr=4.08e-04 loss=3.1773e-01 (ber 1.192e-01 ler 1.880e-01 g 1.403e-01) train LER=2.377e-01 LER_strict=3.954e-01 BER=4.441e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.004e+00 |B-I|=3.396e+00 gradA=5.34e-02 gradB=1.68e-02
+2026-11-28 18:16:33,122 Epoch 87/300 lr=4.05e-04 loss=3.1766e-01 (ber 1.195e-01 ler 1.878e-01 g 1.402e-01) train LER=2.378e-01 LER_strict=3.947e-01 BER=4.451e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.021e+00 |B-I|=3.395e+00 gradA=5.21e-02 gradB=1.62e-02
+2026-11-28 18:17:18,699 Epoch 88/300 lr=4.03e-04 loss=3.1603e-01 (ber 1.187e-01 ler 1.869e-01 g 1.396e-01) train LER=2.369e-01 LER_strict=3.947e-01 BER=4.422e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.021e+00 |B-I|=3.380e+00 gradA=5.24e-02 gradB=1.66e-02
+2026-11-28 18:17:19,081 best model saved (selection loss 3.1603e-01)
+2026-11-28 18:18:03,083 Epoch 89/300 lr=4.01e-04 loss=3.1767e-01 (ber 1.197e-01 ler 1.876e-01 g 1.404e-01) train LER=2.369e-01 LER_strict=3.926e-01 BER=4.458e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.015e+00 |B-I|=3.376e+00 gradA=5.26e-02 gradB=1.62e-02
+2026-11-28 18:18:47,568 Epoch 90/300 lr=3.99e-04 loss=3.1821e-01 (ber 1.194e-01 ler 1.881e-01 g 1.408e-01) train LER=2.380e-01 LER_strict=3.887e-01 BER=4.450e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.013e+00 |B-I|=3.363e+00 gradA=5.25e-02 gradB=1.67e-02
+2026-11-28 18:19:32,427 Epoch 91/300 lr=3.97e-04 loss=3.1823e-01 (ber 1.192e-01 ler 1.884e-01 g 1.404e-01) train LER=2.375e-01 LER_strict=3.864e-01 BER=4.439e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.014e+00 |B-I|=3.355e+00 gradA=5.22e-02 gradB=1.65e-02
+2026-11-28 18:20:16,424 Epoch 92/300 lr=3.95e-04 loss=3.1691e-01 (ber 1.190e-01 ler 1.875e-01 g 1.398e-01) train LER=2.360e-01 LER_strict=3.921e-01 BER=4.427e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.004e+00 |B-I|=3.349e+00 gradA=5.26e-02 gradB=1.64e-02
+2026-11-28 18:21:08,259 Epoch 93/300 lr=3.93e-04 loss=3.1481e-01 (ber 1.180e-01 ler 1.863e-01 g 1.390e-01) train LER=2.349e-01 LER_strict=3.913e-01 BER=4.400e-02 time=50.4s peak_mem=1.0GiB mix|A|=1.008e+00 |B-I|=3.359e+00 gradA=5.17e-02 gradB=1.68e-02
+2026-11-28 18:21:08,901 best model saved (selection loss 3.1481e-01)
+2026-11-28 18:21:52,932 Epoch 94/300 lr=3.91e-04 loss=3.1443e-01 (ber 1.184e-01 ler 1.855e-01 g 1.395e-01) train LER=2.343e-01 LER_strict=3.885e-01 BER=4.406e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.022e+00 |B-I|=3.345e+00 gradA=5.16e-02 gradB=1.61e-02
+2026-11-28 18:21:53,046 best model saved (selection loss 3.1443e-01)
+2026-11-28 18:22:37,243 Epoch 95/300 lr=3.89e-04 loss=3.1729e-01 (ber 1.194e-01 ler 1.874e-01 g 1.404e-01) train LER=2.363e-01 LER_strict=3.895e-01 BER=4.446e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.023e+00 |B-I|=3.346e+00 gradA=5.28e-02 gradB=1.65e-02
+2026-11-28 18:23:21,402 Epoch 96/300 lr=3.86e-04 loss=3.1720e-01 (ber 1.191e-01 ler 1.876e-01 g 1.400e-01) train LER=2.371e-01 LER_strict=3.910e-01 BER=4.452e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.022e+00 |B-I|=3.335e+00 gradA=5.18e-02 gradB=1.60e-02
+2026-11-28 18:24:05,701 Epoch 97/300 lr=3.84e-04 loss=3.1709e-01 (ber 1.188e-01 ler 1.876e-01 g 1.402e-01) train LER=2.373e-01 LER_strict=3.898e-01 BER=4.438e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.021e+00 |B-I|=3.328e+00 gradA=5.23e-02 gradB=1.62e-02
+2026-11-28 18:24:50,225 Epoch 98/300 lr=3.82e-04 loss=3.1633e-01 (ber 1.188e-01 ler 1.870e-01 g 1.398e-01) train LER=2.372e-01 LER_strict=3.900e-01 BER=4.420e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.026e+00 |B-I|=3.327e+00 gradA=5.24e-02 gradB=1.63e-02
+2026-11-28 18:25:35,566 Epoch 99/300 lr=3.80e-04 loss=3.1669e-01 (ber 1.187e-01 ler 1.874e-01 g 1.398e-01) train LER=2.369e-01 LER_strict=3.881e-01 BER=4.420e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.016e+00 |B-I|=3.324e+00 gradA=5.26e-02 gradB=1.62e-02
+2026-11-28 18:26:19,670 Epoch 100/300 lr=3.78e-04 loss=3.1672e-01 (ber 1.189e-01 ler 1.872e-01 g 1.401e-01) train LER=2.358e-01 LER_strict=3.876e-01 BER=4.439e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.028e+00 |B-I|=3.336e+00 gradA=5.22e-02 gradB=1.61e-02
+2026-11-28 18:26:20,374 Test[ep100] p=0.0500: LER=2.245e-02 LER_strict=6.145e-02 BER=3.720e-03 (n=20000)
+2026-11-28 18:26:21,025 Test[ep100] p=0.0688: LER=4.520e-02 LER_strict=1.120e-01 BER=7.821e-03 (n=20000)
+2026-11-28 18:26:21,676 Test[ep100] p=0.0875: LER=8.735e-02 LER_strict=1.883e-01 BER=1.496e-02 (n=20000)
+2026-11-28 18:26:22,328 Test[ep100] p=0.1063: LER=1.434e-01 LER_strict=2.798e-01 BER=2.484e-02 (n=20000)
+2026-11-28 18:26:22,979 Test[ep100] p=0.1250: LER=2.079e-01 LER_strict=3.681e-01 BER=3.669e-02 (n=20000)
+2026-11-28 18:26:23,630 Test[ep100] p=0.1438: LER=2.859e-01 LER_strict=4.694e-01 BER=5.132e-02 (n=20000)
+2026-11-28 18:26:24,281 Test[ep100] p=0.1625: LER=3.594e-01 LER_strict=5.554e-01 BER=6.691e-02 (n=20000)
+2026-11-28 18:26:24,933 Test[ep100] p=0.1813: LER=4.471e-01 LER_strict=6.498e-01 BER=8.631e-02 (n=20000)
+2026-11-28 18:26:25,584 Test[ep100] p=0.2000: LER=5.262e-01 LER_strict=7.244e-01 BER=1.046e-01 (n=20000)
+2026-11-28 18:26:25,624 Test[ep100] time 5.9s
+2026-11-28 18:27:09,969 Epoch 101/300 lr=3.75e-04 loss=3.1418e-01 (ber 1.181e-01 ler 1.855e-01 g 1.393e-01) train LER=2.361e-01 LER_strict=3.875e-01 BER=4.407e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.031e+00 |B-I|=3.330e+00 gradA=5.14e-02 gradB=1.59e-02
+2026-11-28 18:27:10,135 best model saved (selection loss 3.1418e-01)
+2026-11-28 18:27:54,343 Epoch 102/300 lr=3.73e-04 loss=3.1755e-01 (ber 1.188e-01 ler 1.879e-01 g 1.404e-01) train LER=2.365e-01 LER_strict=3.860e-01 BER=4.431e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.024e+00 |B-I|=3.313e+00 gradA=5.14e-02 gradB=1.63e-02
+2026-11-28 18:28:38,658 Epoch 103/300 lr=3.71e-04 loss=3.1577e-01 (ber 1.188e-01 ler 1.867e-01 g 1.394e-01) train LER=2.355e-01 LER_strict=3.901e-01 BER=4.425e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.021e+00 |B-I|=3.310e+00 gradA=5.13e-02 gradB=1.64e-02
+2026-11-28 18:29:22,991 Epoch 104/300 lr=3.68e-04 loss=3.1513e-01 (ber 1.182e-01 ler 1.864e-01 g 1.393e-01) train LER=2.355e-01 LER_strict=3.926e-01 BER=4.392e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.021e+00 |B-I|=3.297e+00 gradA=5.10e-02 gradB=1.65e-02
+2026-11-28 18:30:07,253 Epoch 105/300 lr=3.66e-04 loss=3.1706e-01 (ber 1.193e-01 ler 1.873e-01 g 1.402e-01) train LER=2.373e-01 LER_strict=3.872e-01 BER=4.455e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.031e+00 |B-I|=3.315e+00 gradA=5.10e-02 gradB=1.64e-02
+2026-11-28 18:30:54,285 Epoch 106/300 lr=3.64e-04 loss=3.1387e-01 (ber 1.179e-01 ler 1.855e-01 g 1.389e-01) train LER=2.348e-01 LER_strict=3.860e-01 BER=4.395e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.040e+00 |B-I|=3.308e+00 gradA=5.20e-02 gradB=1.73e-02
+2026-11-28 18:30:54,385 best model saved (selection loss 3.1387e-01)
+2026-11-28 18:31:41,836 Epoch 107/300 lr=3.61e-04 loss=3.1808e-01 (ber 1.195e-01 ler 1.882e-01 g 1.402e-01) train LER=2.373e-01 LER_strict=3.860e-01 BER=4.461e-02 time=47.4s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.306e+00 gradA=5.12e-02 gradB=1.66e-02
+2026-11-28 18:32:27,368 Epoch 108/300 lr=3.59e-04 loss=3.1647e-01 (ber 1.190e-01 ler 1.869e-01 g 1.402e-01) train LER=2.380e-01 LER_strict=3.867e-01 BER=4.440e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.291e+00 gradA=5.03e-02 gradB=1.65e-02
+2026-11-28 18:33:12,347 Epoch 109/300 lr=3.57e-04 loss=3.1602e-01 (ber 1.185e-01 ler 1.870e-01 g 1.395e-01) train LER=2.361e-01 LER_strict=3.935e-01 BER=4.425e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.039e+00 |B-I|=3.279e+00 gradA=5.02e-02 gradB=1.67e-02
+2026-11-28 18:33:56,401 Epoch 110/300 lr=3.54e-04 loss=3.1738e-01 (ber 1.191e-01 ler 1.879e-01 g 1.399e-01) train LER=2.367e-01 LER_strict=3.904e-01 BER=4.435e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.057e+00 |B-I|=3.268e+00 gradA=5.18e-02 gradB=1.69e-02
+2026-11-28 18:34:40,487 Epoch 111/300 lr=3.52e-04 loss=3.1661e-01 (ber 1.191e-01 ler 1.870e-01 g 1.400e-01) train LER=2.378e-01 LER_strict=3.937e-01 BER=4.446e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.059e+00 |B-I|=3.253e+00 gradA=5.15e-02 gradB=1.67e-02
+2026-11-28 18:35:24,585 Epoch 112/300 lr=3.50e-04 loss=3.1704e-01 (ber 1.190e-01 ler 1.875e-01 g 1.401e-01) train LER=2.369e-01 LER_strict=3.921e-01 BER=4.441e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.056e+00 |B-I|=3.243e+00 gradA=5.05e-02 gradB=1.63e-02
+2026-11-28 18:36:09,068 Epoch 113/300 lr=3.47e-04 loss=3.1447e-01 (ber 1.182e-01 ler 1.858e-01 g 1.392e-01) train LER=2.356e-01 LER_strict=3.941e-01 BER=4.404e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.237e+00 gradA=5.00e-02 gradB=1.67e-02
+2026-11-28 18:36:53,224 Epoch 114/300 lr=3.45e-04 loss=3.1492e-01 (ber 1.184e-01 ler 1.860e-01 g 1.395e-01) train LER=2.361e-01 LER_strict=3.899e-01 BER=4.422e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.054e+00 |B-I|=3.244e+00 gradA=5.00e-02 gradB=1.66e-02
+2026-11-28 18:37:37,516 Epoch 115/300 lr=3.42e-04 loss=3.1681e-01 (ber 1.187e-01 ler 1.874e-01 g 1.400e-01) train LER=2.371e-01 LER_strict=3.916e-01 BER=4.436e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.233e+00 gradA=5.03e-02 gradB=1.70e-02
+2026-11-28 18:38:21,535 Epoch 116/300 lr=3.40e-04 loss=3.1656e-01 (ber 1.186e-01 ler 1.872e-01 g 1.401e-01) train LER=2.359e-01 LER_strict=3.932e-01 BER=4.411e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.243e+00 gradA=5.12e-02 gradB=1.65e-02
+2026-11-28 18:39:05,568 Epoch 117/300 lr=3.37e-04 loss=3.1498e-01 (ber 1.185e-01 ler 1.860e-01 g 1.395e-01) train LER=2.350e-01 LER_strict=3.871e-01 BER=4.420e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.225e+00 gradA=4.93e-02 gradB=1.61e-02
+2026-11-28 18:39:49,562 Epoch 118/300 lr=3.35e-04 loss=3.1706e-01 (ber 1.192e-01 ler 1.874e-01 g 1.401e-01) train LER=2.384e-01 LER_strict=3.874e-01 BER=4.445e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.039e+00 |B-I|=3.226e+00 gradA=4.98e-02 gradB=1.63e-02
+2026-11-28 18:40:33,551 Epoch 119/300 lr=3.33e-04 loss=3.1438e-01 (ber 1.184e-01 ler 1.855e-01 g 1.393e-01) train LER=2.343e-01 LER_strict=3.937e-01 BER=4.417e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.040e+00 |B-I|=3.224e+00 gradA=4.97e-02 gradB=1.63e-02
+2026-11-28 18:41:17,884 Epoch 120/300 lr=3.30e-04 loss=3.1558e-01 (ber 1.186e-01 ler 1.865e-01 g 1.395e-01) train LER=2.355e-01 LER_strict=3.872e-01 BER=4.427e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.029e+00 |B-I|=3.224e+00 gradA=4.96e-02 gradB=1.62e-02
+2026-11-28 18:41:18,590 Test[ep120] p=0.0500: LER=2.145e-02 LER_strict=6.240e-02 BER=3.890e-03 (n=20000)
+2026-11-28 18:41:19,241 Test[ep120] p=0.0688: LER=4.795e-02 LER_strict=1.179e-01 BER=8.240e-03 (n=20000)
+2026-11-28 18:41:19,891 Test[ep120] p=0.0875: LER=8.490e-02 LER_strict=1.905e-01 BER=1.477e-02 (n=20000)
+2026-11-28 18:41:20,542 Test[ep120] p=0.1063: LER=1.353e-01 LER_strict=2.737e-01 BER=2.351e-02 (n=20000)
+2026-11-28 18:41:21,193 Test[ep120] p=0.1250: LER=2.004e-01 LER_strict=3.676e-01 BER=3.604e-02 (n=20000)
+2026-11-28 18:41:21,843 Test[ep120] p=0.1438: LER=2.764e-01 LER_strict=4.718e-01 BER=5.109e-02 (n=20000)
+2026-11-28 18:41:22,494 Test[ep120] p=0.1625: LER=3.654e-01 LER_strict=5.702e-01 BER=6.847e-02 (n=20000)
+2026-11-28 18:41:23,145 Test[ep120] p=0.1813: LER=4.467e-01 LER_strict=6.585e-01 BER=8.557e-02 (n=20000)
+2026-11-28 18:41:23,796 Test[ep120] p=0.2000: LER=5.230e-01 LER_strict=7.328e-01 BER=1.051e-01 (n=20000)
+2026-11-28 18:41:23,796 Test[ep120] time 5.9s
+2026-11-28 18:42:07,569 Epoch 121/300 lr=3.28e-04 loss=3.1581e-01 (ber 1.185e-01 ler 1.867e-01 g 1.397e-01) train LER=2.356e-01 LER_strict=3.877e-01 BER=4.420e-02 time=43.8s peak_mem=1.0GiB mix|A|=1.025e+00 |B-I|=3.214e+00 gradA=4.95e-02 gradB=1.60e-02
+2026-11-28 18:42:51,538 Epoch 122/300 lr=3.25e-04 loss=3.1354e-01 (ber 1.181e-01 ler 1.848e-01 g 1.394e-01) train LER=2.335e-01 LER_strict=3.900e-01 BER=4.403e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.031e+00 |B-I|=3.204e+00 gradA=5.01e-02 gradB=1.61e-02
+2026-11-28 18:42:52,149 best model saved (selection loss 3.1354e-01)
+2026-11-28 18:43:35,921 Epoch 123/300 lr=3.23e-04 loss=3.1549e-01 (ber 1.190e-01 ler 1.861e-01 g 1.398e-01) train LER=2.355e-01 LER_strict=3.945e-01 BER=4.442e-02 time=43.8s peak_mem=1.0GiB mix|A|=1.029e+00 |B-I|=3.205e+00 gradA=4.98e-02 gradB=1.61e-02
+2026-11-28 18:44:20,337 Epoch 124/300 lr=3.20e-04 loss=3.1490e-01 (ber 1.183e-01 ler 1.862e-01 g 1.392e-01) train LER=2.349e-01 LER_strict=3.927e-01 BER=4.414e-02 time=43.8s peak_mem=1.0GiB mix|A|=1.032e+00 |B-I|=3.207e+00 gradA=4.98e-02 gradB=1.54e-02
+2026-11-28 18:45:04,564 Epoch 125/300 lr=3.18e-04 loss=3.1634e-01 (ber 1.191e-01 ler 1.868e-01 g 1.401e-01) train LER=2.365e-01 LER_strict=3.931e-01 BER=4.438e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.029e+00 |B-I|=3.200e+00 gradA=4.98e-02 gradB=1.58e-02
+2026-11-28 18:45:48,571 Epoch 126/300 lr=3.15e-04 loss=3.1576e-01 (ber 1.188e-01 ler 1.865e-01 g 1.397e-01) train LER=2.357e-01 LER_strict=3.932e-01 BER=4.433e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.033e+00 |B-I|=3.193e+00 gradA=4.91e-02 gradB=1.59e-02
+2026-11-28 18:46:32,461 Epoch 127/300 lr=3.13e-04 loss=3.1706e-01 (ber 1.190e-01 ler 1.875e-01 g 1.401e-01) train LER=2.350e-01 LER_strict=3.914e-01 BER=4.433e-02 time=43.8s peak_mem=1.0GiB mix|A|=1.033e+00 |B-I|=3.188e+00 gradA=4.96e-02 gradB=1.58e-02
+2026-11-28 18:47:16,378 Epoch 128/300 lr=3.10e-04 loss=3.1579e-01 (ber 1.191e-01 ler 1.864e-01 g 1.397e-01) train LER=2.360e-01 LER_strict=3.901e-01 BER=4.447e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.033e+00 |B-I|=3.183e+00 gradA=4.91e-02 gradB=1.60e-02
+2026-11-28 18:48:00,520 Epoch 129/300 lr=3.07e-04 loss=3.1392e-01 (ber 1.181e-01 ler 1.853e-01 g 1.391e-01) train LER=2.353e-01 LER_strict=3.934e-01 BER=4.402e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.037e+00 |B-I|=3.180e+00 gradA=4.90e-02 gradB=1.57e-02
+2026-11-28 18:48:44,443 Epoch 130/300 lr=3.05e-04 loss=3.1423e-01 (ber 1.181e-01 ler 1.857e-01 g 1.391e-01) train LER=2.355e-01 LER_strict=3.892e-01 BER=4.402e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.035e+00 |B-I|=3.175e+00 gradA=4.82e-02 gradB=1.57e-02
+2026-11-28 18:49:29,555 Epoch 131/300 lr=3.02e-04 loss=3.1516e-01 (ber 1.187e-01 ler 1.860e-01 g 1.396e-01) train LER=2.358e-01 LER_strict=3.912e-01 BER=4.429e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.040e+00 |B-I|=3.162e+00 gradA=4.87e-02 gradB=1.56e-02
+2026-11-28 18:50:13,991 Epoch 132/300 lr=3.00e-04 loss=3.1389e-01 (ber 1.182e-01 ler 1.853e-01 g 1.389e-01) train LER=2.338e-01 LER_strict=3.881e-01 BER=4.415e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.154e+00 gradA=4.84e-02 gradB=1.58e-02
+2026-11-28 18:50:59,877 Epoch 133/300 lr=2.97e-04 loss=3.1751e-01 (ber 1.192e-01 ler 1.876e-01 g 1.405e-01) train LER=2.376e-01 LER_strict=3.912e-01 BER=4.453e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.036e+00 |B-I|=3.159e+00 gradA=4.89e-02 gradB=1.60e-02
+2026-11-28 18:51:44,426 Epoch 134/300 lr=2.95e-04 loss=3.1225e-01 (ber 1.173e-01 ler 1.843e-01 g 1.385e-01) train LER=2.335e-01 LER_strict=3.880e-01 BER=4.366e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.041e+00 |B-I|=3.149e+00 gradA=4.87e-02 gradB=1.57e-02
+2026-11-28 18:51:44,595 best model saved (selection loss 3.1225e-01)
+2026-11-28 18:52:28,483 Epoch 135/300 lr=2.92e-04 loss=3.1479e-01 (ber 1.183e-01 ler 1.859e-01 g 1.396e-01) train LER=2.352e-01 LER_strict=3.856e-01 BER=4.404e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.035e+00 |B-I|=3.145e+00 gradA=4.88e-02 gradB=1.56e-02
+2026-11-28 18:53:12,652 Epoch 136/300 lr=2.90e-04 loss=3.1562e-01 (ber 1.190e-01 ler 1.863e-01 g 1.397e-01) train LER=2.352e-01 LER_strict=3.931e-01 BER=4.434e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.038e+00 |B-I|=3.152e+00 gradA=4.91e-02 gradB=1.56e-02
+2026-11-28 18:53:57,158 Epoch 137/300 lr=2.87e-04 loss=3.1351e-01 (ber 1.183e-01 ler 1.848e-01 g 1.390e-01) train LER=2.343e-01 LER_strict=3.882e-01 BER=4.415e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.041e+00 |B-I|=3.153e+00 gradA=4.90e-02 gradB=1.59e-02
+2026-11-28 18:54:41,230 Epoch 138/300 lr=2.84e-04 loss=3.1480e-01 (ber 1.182e-01 ler 1.861e-01 g 1.392e-01) train LER=2.355e-01 LER_strict=3.878e-01 BER=4.413e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.141e+00 gradA=4.81e-02 gradB=1.56e-02
+2026-11-28 18:55:25,276 Epoch 139/300 lr=2.82e-04 loss=3.1441e-01 (ber 1.181e-01 ler 1.859e-01 g 1.390e-01) train LER=2.355e-01 LER_strict=3.900e-01 BER=4.406e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.136e+00 gradA=4.85e-02 gradB=1.55e-02
+2026-11-28 18:56:09,904 Epoch 140/300 lr=2.79e-04 loss=3.1450e-01 (ber 1.183e-01 ler 1.857e-01 g 1.392e-01) train LER=2.338e-01 LER_strict=3.847e-01 BER=4.413e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.138e+00 gradA=4.78e-02 gradB=1.58e-02
+2026-11-28 18:56:10,607 Test[ep140] p=0.0500: LER=2.220e-02 LER_strict=6.785e-02 BER=3.693e-03 (n=20000)
+2026-11-28 18:56:11,257 Test[ep140] p=0.0688: LER=4.550e-02 LER_strict=1.234e-01 BER=8.152e-03 (n=20000)
+2026-11-28 18:56:11,907 Test[ep140] p=0.0875: LER=8.740e-02 LER_strict=2.023e-01 BER=1.482e-02 (n=20000)
+2026-11-28 18:56:12,559 Test[ep140] p=0.1063: LER=1.341e-01 LER_strict=2.813e-01 BER=2.390e-02 (n=20000)
+2026-11-28 18:56:13,209 Test[ep140] p=0.1250: LER=2.064e-01 LER_strict=3.855e-01 BER=3.682e-02 (n=20000)
+2026-11-28 18:56:13,859 Test[ep140] p=0.1438: LER=2.847e-01 LER_strict=4.876e-01 BER=5.168e-02 (n=20000)
+2026-11-28 18:56:14,509 Test[ep140] p=0.1625: LER=3.649e-01 LER_strict=5.836e-01 BER=6.857e-02 (n=20000)
+2026-11-28 18:56:15,160 Test[ep140] p=0.1813: LER=4.415e-01 LER_strict=6.625e-01 BER=8.558e-02 (n=20000)
+2026-11-28 18:56:15,810 Test[ep140] p=0.2000: LER=5.262e-01 LER_strict=7.338e-01 BER=1.049e-01 (n=20000)
+2026-11-28 18:56:15,810 Test[ep140] time 5.9s
+2026-11-28 18:56:59,962 Epoch 141/300 lr=2.77e-04 loss=3.1108e-01 (ber 1.173e-01 ler 1.833e-01 g 1.383e-01) train LER=2.307e-01 LER_strict=3.846e-01 BER=4.371e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.129e+00 gradA=4.80e-02 gradB=1.57e-02
+2026-11-28 18:57:00,063 best model saved (selection loss 3.1108e-01)
+2026-11-28 18:57:44,223 Epoch 142/300 lr=2.74e-04 loss=3.1687e-01 (ber 1.193e-01 ler 1.872e-01 g 1.400e-01) train LER=2.362e-01 LER_strict=3.889e-01 BER=4.457e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.122e+00 gradA=4.78e-02 gradB=1.57e-02
+2026-11-28 18:58:28,702 Epoch 143/300 lr=2.71e-04 loss=3.1608e-01 (ber 1.189e-01 ler 1.867e-01 g 1.399e-01) train LER=2.356e-01 LER_strict=3.874e-01 BER=4.427e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.123e+00 gradA=4.79e-02 gradB=1.60e-02
+2026-11-28 18:59:12,902 Epoch 144/300 lr=2.69e-04 loss=3.1490e-01 (ber 1.188e-01 ler 1.858e-01 g 1.393e-01) train LER=2.353e-01 LER_strict=3.865e-01 BER=4.433e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.127e+00 gradA=4.89e-02 gradB=1.58e-02
+2026-11-28 18:59:57,100 Epoch 145/300 lr=2.66e-04 loss=3.1517e-01 (ber 1.187e-01 ler 1.862e-01 g 1.393e-01) train LER=2.345e-01 LER_strict=3.884e-01 BER=4.428e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.118e+00 gradA=4.80e-02 gradB=1.60e-02
+2026-11-28 19:00:42,298 Epoch 146/300 lr=2.64e-04 loss=3.1576e-01 (ber 1.190e-01 ler 1.862e-01 g 1.401e-01) train LER=2.358e-01 LER_strict=3.914e-01 BER=4.448e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.041e+00 |B-I|=3.119e+00 gradA=4.78e-02 gradB=1.58e-02
+2026-11-28 19:01:26,523 Epoch 147/300 lr=2.61e-04 loss=3.1505e-01 (ber 1.191e-01 ler 1.857e-01 g 1.396e-01) train LER=2.346e-01 LER_strict=3.919e-01 BER=4.432e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.126e+00 gradA=4.78e-02 gradB=1.59e-02
+2026-11-28 19:02:10,836 Epoch 148/300 lr=2.58e-04 loss=3.1524e-01 (ber 1.189e-01 ler 1.860e-01 g 1.395e-01) train LER=2.357e-01 LER_strict=3.884e-01 BER=4.438e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.124e+00 gradA=4.84e-02 gradB=1.59e-02
+2026-11-28 19:02:55,306 Epoch 149/300 lr=2.56e-04 loss=3.1151e-01 (ber 1.174e-01 ler 1.837e-01 g 1.383e-01) train LER=2.321e-01 LER_strict=3.849e-01 BER=4.380e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.119e+00 gradA=4.76e-02 gradB=1.56e-02
+2026-11-28 19:03:39,630 Epoch 150/300 lr=2.53e-04 loss=3.1352e-01 (ber 1.181e-01 ler 1.851e-01 g 1.388e-01) train LER=2.357e-01 LER_strict=3.859e-01 BER=4.422e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.111e+00 gradA=4.68e-02 gradB=1.60e-02
+2026-11-28 19:04:23,898 Epoch 151/300 lr=2.51e-04 loss=3.1305e-01 (ber 1.183e-01 ler 1.845e-01 g 1.389e-01) train LER=2.327e-01 LER_strict=3.834e-01 BER=4.405e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.116e+00 gradA=4.74e-02 gradB=1.57e-02
+2026-11-28 19:05:08,168 Epoch 152/300 lr=2.48e-04 loss=3.1487e-01 (ber 1.185e-01 ler 1.859e-01 g 1.394e-01) train LER=2.360e-01 LER_strict=3.896e-01 BER=4.424e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.117e+00 gradA=4.83e-02 gradB=1.60e-02
+2026-11-28 19:05:52,451 Epoch 153/300 lr=2.45e-04 loss=3.1440e-01 (ber 1.188e-01 ler 1.854e-01 g 1.393e-01) train LER=2.351e-01 LER_strict=3.900e-01 BER=4.435e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.041e+00 |B-I|=3.121e+00 gradA=4.79e-02 gradB=1.58e-02
+2026-11-28 19:06:36,647 Epoch 154/300 lr=2.43e-04 loss=3.1455e-01 (ber 1.186e-01 ler 1.857e-01 g 1.391e-01) train LER=2.365e-01 LER_strict=3.931e-01 BER=4.437e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.130e+00 gradA=4.78e-02 gradB=1.56e-02
+2026-11-28 19:07:20,886 Epoch 155/300 lr=2.40e-04 loss=3.1591e-01 (ber 1.190e-01 ler 1.865e-01 g 1.397e-01) train LER=2.353e-01 LER_strict=3.911e-01 BER=4.430e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.132e+00 gradA=4.73e-02 gradB=1.59e-02
+2026-11-28 19:08:05,388 Epoch 156/300 lr=2.37e-04 loss=3.1412e-01 (ber 1.184e-01 ler 1.853e-01 g 1.391e-01) train LER=2.340e-01 LER_strict=3.889e-01 BER=4.412e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.130e+00 gradA=4.80e-02 gradB=1.60e-02
+2026-11-28 19:08:49,447 Epoch 157/300 lr=2.35e-04 loss=3.1471e-01 (ber 1.185e-01 ler 1.857e-01 g 1.394e-01) train LER=2.355e-01 LER_strict=3.871e-01 BER=4.436e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.133e+00 gradA=4.81e-02 gradB=1.60e-02
+2026-11-28 19:09:34,171 Epoch 158/300 lr=2.32e-04 loss=3.1151e-01 (ber 1.177e-01 ler 1.834e-01 g 1.385e-01) train LER=2.321e-01 LER_strict=3.879e-01 BER=4.388e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.128e+00 gradA=4.78e-02 gradB=1.58e-02
+2026-11-28 19:10:18,113 Epoch 159/300 lr=2.30e-04 loss=3.1478e-01 (ber 1.185e-01 ler 1.858e-01 g 1.395e-01) train LER=2.350e-01 LER_strict=3.891e-01 BER=4.425e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.124e+00 gradA=4.76e-02 gradB=1.60e-02
+2026-11-28 19:11:02,137 Epoch 160/300 lr=2.27e-04 loss=3.1361e-01 (ber 1.186e-01 ler 1.846e-01 g 1.393e-01) train LER=2.332e-01 LER_strict=3.904e-01 BER=4.421e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.054e+00 |B-I|=3.125e+00 gradA=4.77e-02 gradB=1.60e-02
+2026-11-28 19:11:05,550 Test[ep160] p=0.0500: LER=2.200e-02 LER_strict=6.505e-02 BER=3.724e-03 (n=20000)
+2026-11-28 19:11:06,199 Test[ep160] p=0.0688: LER=4.765e-02 LER_strict=1.237e-01 BER=8.248e-03 (n=20000)
+2026-11-28 19:11:06,849 Test[ep160] p=0.0875: LER=8.500e-02 LER_strict=1.930e-01 BER=1.460e-02 (n=20000)
+2026-11-28 19:11:07,498 Test[ep160] p=0.1063: LER=1.421e-01 LER_strict=2.923e-01 BER=2.480e-02 (n=20000)
+2026-11-28 19:11:08,148 Test[ep160] p=0.1250: LER=2.038e-01 LER_strict=3.809e-01 BER=3.662e-02 (n=20000)
+2026-11-28 19:11:08,798 Test[ep160] p=0.1438: LER=2.848e-01 LER_strict=4.859e-01 BER=5.165e-02 (n=20000)
+2026-11-28 19:11:09,448 Test[ep160] p=0.1625: LER=3.640e-01 LER_strict=5.729e-01 BER=6.792e-02 (n=20000)
+2026-11-28 19:11:10,097 Test[ep160] p=0.1813: LER=4.462e-01 LER_strict=6.633e-01 BER=8.588e-02 (n=20000)
+2026-11-28 19:11:10,747 Test[ep160] p=0.2000: LER=5.270e-01 LER_strict=7.409e-01 BER=1.054e-01 (n=20000)
+2026-11-28 19:11:10,748 Test[ep160] time 5.8s
+2026-11-28 19:11:54,746 Epoch 161/300 lr=2.24e-04 loss=3.1391e-01 (ber 1.184e-01 ler 1.850e-01 g 1.395e-01) train LER=2.340e-01 LER_strict=3.869e-01 BER=4.410e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.128e+00 gradA=4.65e-02 gradB=1.57e-02
+2026-11-28 19:12:39,605 Epoch 162/300 lr=2.22e-04 loss=3.1494e-01 (ber 1.185e-01 ler 1.859e-01 g 1.395e-01) train LER=2.355e-01 LER_strict=3.886e-01 BER=4.421e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.121e+00 gradA=4.70e-02 gradB=1.56e-02
+2026-11-28 19:13:24,593 Epoch 163/300 lr=2.19e-04 loss=3.1226e-01 (ber 1.176e-01 ler 1.842e-01 g 1.385e-01) train LER=2.339e-01 LER_strict=3.880e-01 BER=4.390e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.048e+00 |B-I|=3.120e+00 gradA=4.64e-02 gradB=1.58e-02
+2026-11-28 19:14:08,779 Epoch 164/300 lr=2.17e-04 loss=3.1500e-01 (ber 1.189e-01 ler 1.859e-01 g 1.393e-01) train LER=2.339e-01 LER_strict=3.859e-01 BER=4.447e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.126e+00 gradA=4.66e-02 gradB=1.56e-02
+2026-11-28 19:14:53,158 Epoch 165/300 lr=2.14e-04 loss=3.1204e-01 (ber 1.177e-01 ler 1.838e-01 g 1.388e-01) train LER=2.322e-01 LER_strict=3.884e-01 BER=4.391e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.123e+00 gradA=4.71e-02 gradB=1.57e-02
+2026-11-28 19:15:37,544 Epoch 166/300 lr=2.11e-04 loss=3.1001e-01 (ber 1.172e-01 ler 1.825e-01 g 1.378e-01) train LER=2.307e-01 LER_strict=3.867e-01 BER=4.372e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.127e+00 gradA=4.66e-02 gradB=1.57e-02
+2026-11-28 19:15:37,672 best model saved (selection loss 3.1001e-01)
+2026-11-28 19:16:22,019 Epoch 167/300 lr=2.09e-04 loss=3.1522e-01 (ber 1.186e-01 ler 1.862e-01 g 1.395e-01) train LER=2.340e-01 LER_strict=3.848e-01 BER=4.428e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.048e+00 |B-I|=3.124e+00 gradA=4.72e-02 gradB=1.58e-02
+2026-11-28 19:17:06,616 Epoch 168/300 lr=2.06e-04 loss=3.1449e-01 (ber 1.185e-01 ler 1.857e-01 g 1.392e-01) train LER=2.351e-01 LER_strict=3.911e-01 BER=4.434e-02 time=44.5s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.127e+00 gradA=4.63e-02 gradB=1.58e-02
+2026-11-28 19:17:52,041 Epoch 169/300 lr=2.04e-04 loss=3.0937e-01 (ber 1.168e-01 ler 1.821e-01 g 1.377e-01) train LER=2.299e-01 LER_strict=3.854e-01 BER=4.362e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.053e+00 |B-I|=3.130e+00 gradA=4.62e-02 gradB=1.56e-02
+2026-11-28 19:17:52,149 best model saved (selection loss 3.0937e-01)
+2026-11-28 19:18:36,062 Epoch 170/300 lr=2.01e-04 loss=3.1306e-01 (ber 1.176e-01 ler 1.850e-01 g 1.386e-01) train LER=2.339e-01 LER_strict=3.892e-01 BER=4.389e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.125e+00 gradA=4.64e-02 gradB=1.58e-02
+2026-11-28 19:19:20,015 Epoch 171/300 lr=1.99e-04 loss=3.1198e-01 (ber 1.179e-01 ler 1.835e-01 g 1.390e-01) train LER=2.312e-01 LER_strict=3.817e-01 BER=4.395e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.120e+00 gradA=4.62e-02 gradB=1.56e-02
+2026-11-28 19:20:04,881 Epoch 172/300 lr=1.96e-04 loss=3.1323e-01 (ber 1.183e-01 ler 1.846e-01 g 1.389e-01) train LER=2.339e-01 LER_strict=3.866e-01 BER=4.426e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.062e+00 |B-I|=3.111e+00 gradA=4.62e-02 gradB=1.57e-02
+2026-11-28 19:20:49,781 Epoch 173/300 lr=1.94e-04 loss=3.1212e-01 (ber 1.178e-01 ler 1.839e-01 g 1.386e-01) train LER=2.319e-01 LER_strict=3.879e-01 BER=4.384e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.110e+00 gradA=4.67e-02 gradB=1.58e-02
+2026-11-28 19:21:33,778 Epoch 174/300 lr=1.91e-04 loss=3.1191e-01 (ber 1.175e-01 ler 1.840e-01 g 1.383e-01) train LER=2.319e-01 LER_strict=3.851e-01 BER=4.387e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.110e+00 gradA=4.64e-02 gradB=1.56e-02
+2026-11-28 19:22:17,763 Epoch 175/300 lr=1.88e-04 loss=3.1324e-01 (ber 1.182e-01 ler 1.847e-01 g 1.389e-01) train LER=2.337e-01 LER_strict=3.905e-01 BER=4.411e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.115e+00 gradA=4.72e-02 gradB=1.54e-02
+2026-11-28 19:23:01,754 Epoch 176/300 lr=1.86e-04 loss=3.1292e-01 (ber 1.178e-01 ler 1.848e-01 g 1.386e-01) train LER=2.318e-01 LER_strict=3.884e-01 BER=4.390e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.048e+00 |B-I|=3.113e+00 gradA=4.67e-02 gradB=1.53e-02
+2026-11-28 19:23:45,736 Epoch 177/300 lr=1.83e-04 loss=3.1282e-01 (ber 1.178e-01 ler 1.845e-01 g 1.387e-01) train LER=2.330e-01 LER_strict=3.897e-01 BER=4.406e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.095e+00 gradA=4.64e-02 gradB=1.51e-02
+2026-11-28 19:24:30,033 Epoch 178/300 lr=1.81e-04 loss=3.1289e-01 (ber 1.182e-01 ler 1.844e-01 g 1.389e-01) train LER=2.344e-01 LER_strict=3.897e-01 BER=4.411e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.097e+00 gradA=4.70e-02 gradB=1.53e-02
+2026-11-28 19:25:14,007 Epoch 179/300 lr=1.78e-04 loss=3.1323e-01 (ber 1.182e-01 ler 1.846e-01 g 1.390e-01) train LER=2.322e-01 LER_strict=3.843e-01 BER=4.415e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.091e+00 gradA=4.64e-02 gradB=1.51e-02
+2026-11-28 19:25:58,249 Epoch 180/300 lr=1.76e-04 loss=3.1105e-01 (ber 1.175e-01 ler 1.832e-01 g 1.381e-01) train LER=2.312e-01 LER_strict=3.831e-01 BER=4.389e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.092e+00 gradA=4.72e-02 gradB=1.54e-02
+2026-11-28 19:25:58,953 Test[ep180] p=0.0500: LER=2.150e-02 LER_strict=6.400e-02 BER=3.750e-03 (n=20000)
+2026-11-28 19:25:59,604 Test[ep180] p=0.0688: LER=4.770e-02 LER_strict=1.205e-01 BER=8.057e-03 (n=20000)
+2026-11-28 19:26:00,255 Test[ep180] p=0.0875: LER=8.720e-02 LER_strict=1.950e-01 BER=1.495e-02 (n=20000)
+2026-11-28 19:26:00,906 Test[ep180] p=0.1063: LER=1.417e-01 LER_strict=2.863e-01 BER=2.456e-02 (n=20000)
+2026-11-28 19:26:01,558 Test[ep180] p=0.1250: LER=2.092e-01 LER_strict=3.749e-01 BER=3.654e-02 (n=20000)
+2026-11-28 19:26:02,209 Test[ep180] p=0.1438: LER=2.756e-01 LER_strict=4.681e-01 BER=5.089e-02 (n=20000)
+2026-11-28 19:26:02,860 Test[ep180] p=0.1625: LER=3.594e-01 LER_strict=5.600e-01 BER=6.763e-02 (n=20000)
+2026-11-28 19:26:03,511 Test[ep180] p=0.1813: LER=4.377e-01 LER_strict=6.462e-01 BER=8.648e-02 (n=20000)
+2026-11-28 19:26:04,162 Test[ep180] p=0.2000: LER=5.202e-01 LER_strict=7.240e-01 BER=1.049e-01 (n=20000)
+2026-11-28 19:26:04,163 Test[ep180] time 5.9s
+2026-11-28 19:26:48,535 Epoch 181/300 lr=1.73e-04 loss=3.1406e-01 (ber 1.184e-01 ler 1.853e-01 g 1.391e-01) train LER=2.338e-01 LER_strict=3.866e-01 BER=4.420e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.053e+00 |B-I|=3.083e+00 gradA=4.66e-02 gradB=1.56e-02
+2026-11-28 19:27:32,842 Epoch 182/300 lr=1.71e-04 loss=3.1229e-01 (ber 1.181e-01 ler 1.839e-01 g 1.388e-01) train LER=2.320e-01 LER_strict=3.844e-01 BER=4.401e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.083e+00 gradA=4.63e-02 gradB=1.53e-02
+2026-11-28 19:28:18,273 Epoch 183/300 lr=1.68e-04 loss=3.1414e-01 (ber 1.186e-01 ler 1.851e-01 g 1.394e-01) train LER=2.331e-01 LER_strict=3.871e-01 BER=4.438e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.069e+00 gradA=4.68e-02 gradB=1.55e-02
+2026-11-28 19:29:02,383 Epoch 184/300 lr=1.66e-04 loss=3.1267e-01 (ber 1.180e-01 ler 1.842e-01 g 1.390e-01) train LER=2.324e-01 LER_strict=3.887e-01 BER=4.410e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.049e+00 |B-I|=3.069e+00 gradA=4.65e-02 gradB=1.54e-02
+2026-11-28 19:29:46,941 Epoch 185/300 lr=1.64e-04 loss=3.1200e-01 (ber 1.180e-01 ler 1.836e-01 g 1.387e-01) train LER=2.331e-01 LER_strict=3.880e-01 BER=4.408e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.049e+00 |B-I|=3.066e+00 gradA=4.61e-02 gradB=1.55e-02
+2026-11-28 19:30:31,040 Epoch 186/300 lr=1.61e-04 loss=3.1084e-01 (ber 1.171e-01 ler 1.831e-01 g 1.383e-01) train LER=2.311e-01 LER_strict=3.876e-01 BER=4.377e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.059e+00 gradA=4.69e-02 gradB=1.56e-02
+2026-11-28 19:31:16,377 Epoch 187/300 lr=1.59e-04 loss=3.1160e-01 (ber 1.178e-01 ler 1.834e-01 g 1.386e-01) train LER=2.313e-01 LER_strict=3.822e-01 BER=4.394e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.058e+00 |B-I|=3.064e+00 gradA=4.71e-02 gradB=1.56e-02
+2026-11-28 19:32:00,529 Epoch 188/300 lr=1.56e-04 loss=3.1138e-01 (ber 1.177e-01 ler 1.834e-01 g 1.383e-01) train LER=2.321e-01 LER_strict=3.821e-01 BER=4.390e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.054e+00 |B-I|=3.061e+00 gradA=4.55e-02 gradB=1.52e-02
+2026-11-28 19:32:44,703 Epoch 189/300 lr=1.54e-04 loss=3.1221e-01 (ber 1.179e-01 ler 1.837e-01 g 1.390e-01) train LER=2.320e-01 LER_strict=3.869e-01 BER=4.409e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.054e+00 |B-I|=3.060e+00 gradA=4.58e-02 gradB=1.51e-02
+2026-11-28 19:33:28,891 Epoch 190/300 lr=1.51e-04 loss=3.1298e-01 (ber 1.182e-01 ler 1.845e-01 g 1.387e-01) train LER=2.328e-01 LER_strict=3.870e-01 BER=4.411e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.054e+00 gradA=4.58e-02 gradB=1.51e-02
+2026-11-28 19:34:13,501 Epoch 191/300 lr=1.49e-04 loss=3.1470e-01 (ber 1.187e-01 ler 1.857e-01 g 1.393e-01) train LER=2.347e-01 LER_strict=3.822e-01 BER=4.436e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.054e+00 gradA=4.60e-02 gradB=1.50e-02
+2026-11-28 19:34:57,744 Epoch 192/300 lr=1.47e-04 loss=3.1160e-01 (ber 1.179e-01 ler 1.832e-01 g 1.389e-01) train LER=2.320e-01 LER_strict=3.796e-01 BER=4.401e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.059e+00 gradA=4.63e-02 gradB=1.50e-02
+2026-11-28 19:35:44,565 Epoch 193/300 lr=1.44e-04 loss=3.1382e-01 (ber 1.183e-01 ler 1.852e-01 g 1.390e-01) train LER=2.329e-01 LER_strict=3.825e-01 BER=4.413e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.049e+00 gradA=4.57e-02 gradB=1.51e-02
+2026-11-28 19:36:28,741 Epoch 194/300 lr=1.42e-04 loss=3.1287e-01 (ber 1.180e-01 ler 1.845e-01 g 1.386e-01) train LER=2.331e-01 LER_strict=3.855e-01 BER=4.406e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.053e+00 |B-I|=3.046e+00 gradA=4.61e-02 gradB=1.53e-02
+2026-11-28 19:37:12,875 Epoch 195/300 lr=1.40e-04 loss=3.1270e-01 (ber 1.180e-01 ler 1.843e-01 g 1.389e-01) train LER=2.336e-01 LER_strict=3.872e-01 BER=4.406e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.044e+00 gradA=4.62e-02 gradB=1.52e-02
+2026-11-28 19:37:57,284 Epoch 196/300 lr=1.37e-04 loss=3.1047e-01 (ber 1.174e-01 ler 1.828e-01 g 1.380e-01) train LER=2.296e-01 LER_strict=3.813e-01 BER=4.367e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.042e+00 gradA=4.49e-02 gradB=1.52e-02
+2026-11-28 19:38:41,787 Epoch 197/300 lr=1.35e-04 loss=3.1093e-01 (ber 1.178e-01 ler 1.829e-01 g 1.384e-01) train LER=2.299e-01 LER_strict=3.839e-01 BER=4.388e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.047e+00 |B-I|=3.037e+00 gradA=4.52e-02 gradB=1.51e-02
+2026-11-28 19:39:25,977 Epoch 198/300 lr=1.33e-04 loss=3.1261e-01 (ber 1.181e-01 ler 1.842e-01 g 1.388e-01) train LER=2.324e-01 LER_strict=3.833e-01 BER=4.407e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.049e+00 |B-I|=3.041e+00 gradA=4.57e-02 gradB=1.52e-02
+2026-11-28 19:40:10,220 Epoch 199/300 lr=1.30e-04 loss=3.1169e-01 (ber 1.178e-01 ler 1.836e-01 g 1.383e-01) train LER=2.315e-01 LER_strict=3.836e-01 BER=4.398e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.048e+00 |B-I|=3.034e+00 gradA=4.60e-02 gradB=1.53e-02
+2026-11-28 19:40:54,397 Epoch 200/300 lr=1.28e-04 loss=3.1301e-01 (ber 1.182e-01 ler 1.843e-01 g 1.392e-01) train LER=2.330e-01 LER_strict=3.880e-01 BER=4.426e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.035e+00 gradA=4.55e-02 gradB=1.54e-02
+2026-11-28 19:40:55,119 Test[ep200] p=0.0500: LER=1.995e-02 LER_strict=6.615e-02 BER=3.673e-03 (n=20000)
+2026-11-28 19:40:55,771 Test[ep200] p=0.0688: LER=4.710e-02 LER_strict=1.260e-01 BER=8.087e-03 (n=20000)
+2026-11-28 19:40:56,423 Test[ep200] p=0.0875: LER=8.455e-02 LER_strict=1.988e-01 BER=1.470e-02 (n=20000)
+2026-11-28 19:40:57,075 Test[ep200] p=0.1063: LER=1.406e-01 LER_strict=2.846e-01 BER=2.424e-02 (n=20000)
+2026-11-28 19:40:57,727 Test[ep200] p=0.1250: LER=2.056e-01 LER_strict=3.827e-01 BER=3.651e-02 (n=20000)
+2026-11-28 19:40:58,379 Test[ep200] p=0.1438: LER=2.757e-01 LER_strict=4.814e-01 BER=5.028e-02 (n=20000)
+2026-11-28 19:40:59,031 Test[ep200] p=0.1625: LER=3.620e-01 LER_strict=5.770e-01 BER=6.804e-02 (n=20000)
+2026-11-28 19:40:59,684 Test[ep200] p=0.1813: LER=4.385e-01 LER_strict=6.605e-01 BER=8.503e-02 (n=20000)
+2026-11-28 19:41:00,335 Test[ep200] p=0.2000: LER=5.220e-01 LER_strict=7.348e-01 BER=1.044e-01 (n=20000)
+2026-11-28 19:41:00,336 Test[ep200] time 5.9s
+2026-11-28 19:41:44,495 Epoch 201/300 lr=1.26e-04 loss=3.1127e-01 (ber 1.175e-01 ler 1.833e-01 g 1.384e-01) train LER=2.304e-01 LER_strict=3.804e-01 BER=4.385e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.033e+00 gradA=4.60e-02 gradB=1.53e-02
+2026-11-28 19:42:28,714 Epoch 202/300 lr=1.23e-04 loss=3.1101e-01 (ber 1.178e-01 ler 1.829e-01 g 1.384e-01) train LER=2.311e-01 LER_strict=3.800e-01 BER=4.404e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.054e+00 |B-I|=3.032e+00 gradA=4.62e-02 gradB=1.53e-02
+2026-11-28 19:43:12,920 Epoch 203/300 lr=1.21e-04 loss=3.1168e-01 (ber 1.176e-01 ler 1.838e-01 g 1.381e-01) train LER=2.331e-01 LER_strict=3.831e-01 BER=4.406e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.049e+00 |B-I|=3.029e+00 gradA=4.67e-02 gradB=1.57e-02
+2026-11-28 19:43:57,098 Epoch 204/300 lr=1.19e-04 loss=3.0897e-01 (ber 1.172e-01 ler 1.814e-01 g 1.380e-01) train LER=2.299e-01 LER_strict=3.858e-01 BER=4.375e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.029e+00 gradA=4.65e-02 gradB=1.50e-02
+2026-11-28 19:43:57,237 best model saved (selection loss 3.0897e-01)
+2026-11-28 19:44:41,390 Epoch 205/300 lr=1.17e-04 loss=3.1284e-01 (ber 1.179e-01 ler 1.845e-01 g 1.388e-01) train LER=2.343e-01 LER_strict=3.899e-01 BER=4.402e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.025e+00 gradA=4.65e-02 gradB=1.49e-02
+2026-11-28 19:45:25,613 Epoch 206/300 lr=1.15e-04 loss=3.1205e-01 (ber 1.177e-01 ler 1.840e-01 g 1.384e-01) train LER=2.318e-01 LER_strict=3.885e-01 BER=4.403e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.049e+00 |B-I|=3.023e+00 gradA=4.65e-02 gradB=1.52e-02
+2026-11-28 19:46:09,827 Epoch 207/300 lr=1.12e-04 loss=3.1031e-01 (ber 1.172e-01 ler 1.828e-01 g 1.379e-01) train LER=2.302e-01 LER_strict=3.829e-01 BER=4.368e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.053e+00 |B-I|=3.024e+00 gradA=4.61e-02 gradB=1.50e-02
+2026-11-28 19:46:55,198 Epoch 208/300 lr=1.10e-04 loss=3.1152e-01 (ber 1.174e-01 ler 1.837e-01 g 1.383e-01) train LER=2.309e-01 LER_strict=3.876e-01 BER=4.383e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.053e+00 |B-I|=3.026e+00 gradA=4.49e-02 gradB=1.50e-02
+2026-11-28 19:47:39,386 Epoch 209/300 lr=1.08e-04 loss=3.1105e-01 (ber 1.181e-01 ler 1.826e-01 g 1.388e-01) train LER=2.313e-01 LER_strict=3.844e-01 BER=4.407e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.031e+00 gradA=4.62e-02 gradB=1.52e-02
+2026-11-28 19:48:25,282 Epoch 210/300 lr=1.06e-04 loss=3.1190e-01 (ber 1.178e-01 ler 1.839e-01 g 1.382e-01) train LER=2.311e-01 LER_strict=3.825e-01 BER=4.401e-02 time=44.7s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.029e+00 gradA=4.59e-02 gradB=1.52e-02
+2026-11-28 19:49:09,595 Epoch 211/300 lr=1.04e-04 loss=3.1111e-01 (ber 1.176e-01 ler 1.830e-01 g 1.385e-01) train LER=2.318e-01 LER_strict=3.859e-01 BER=4.407e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.053e+00 |B-I|=3.030e+00 gradA=4.61e-02 gradB=1.49e-02
+2026-11-28 19:49:54,976 Epoch 212/300 lr=1.02e-04 loss=3.0920e-01 (ber 1.171e-01 ler 1.818e-01 g 1.377e-01) train LER=2.289e-01 LER_strict=3.844e-01 BER=4.368e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.054e+00 |B-I|=3.029e+00 gradA=4.52e-02 gradB=1.50e-02
+2026-11-28 19:50:46,940 Epoch 213/300 lr=9.97e-05 loss=3.0960e-01 (ber 1.167e-01 ler 1.826e-01 g 1.374e-01) train LER=2.303e-01 LER_strict=3.824e-01 BER=4.357e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.034e+00 gradA=4.67e-02 gradB=1.49e-02
+2026-11-28 19:51:31,974 Epoch 214/300 lr=9.76e-05 loss=3.1244e-01 (ber 1.180e-01 ler 1.842e-01 g 1.386e-01) train LER=2.327e-01 LER_strict=3.853e-01 BER=4.408e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.032e+00 gradA=4.59e-02 gradB=1.50e-02
+2026-11-28 19:52:22,563 Epoch 215/300 lr=9.55e-05 loss=3.0877e-01 (ber 1.169e-01 ler 1.815e-01 g 1.377e-01) train LER=2.284e-01 LER_strict=3.793e-01 BER=4.354e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.054e+00 |B-I|=3.037e+00 gradA=4.59e-02 gradB=1.47e-02
+2026-11-28 19:52:22,722 best model saved (selection loss 3.0877e-01)
+2026-11-28 19:53:06,802 Epoch 216/300 lr=9.35e-05 loss=3.1286e-01 (ber 1.181e-01 ler 1.843e-01 g 1.390e-01) train LER=2.337e-01 LER_strict=3.862e-01 BER=4.408e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.057e+00 |B-I|=3.034e+00 gradA=4.54e-02 gradB=1.54e-02
+2026-11-28 19:53:51,001 Epoch 217/300 lr=9.15e-05 loss=3.1079e-01 (ber 1.171e-01 ler 1.833e-01 g 1.379e-01) train LER=2.316e-01 LER_strict=3.862e-01 BER=4.386e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.029e+00 gradA=4.54e-02 gradB=1.49e-02
+2026-11-28 19:54:35,167 Epoch 218/300 lr=8.95e-05 loss=3.1344e-01 (ber 1.184e-01 ler 1.846e-01 g 1.392e-01) train LER=2.333e-01 LER_strict=3.858e-01 BER=4.423e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.057e+00 |B-I|=3.028e+00 gradA=4.58e-02 gradB=1.52e-02
+2026-11-28 19:55:19,316 Epoch 219/300 lr=8.75e-05 loss=3.1237e-01 (ber 1.180e-01 ler 1.839e-01 g 1.389e-01) train LER=2.321e-01 LER_strict=3.825e-01 BER=4.415e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.055e+00 |B-I|=3.030e+00 gradA=4.60e-02 gradB=1.50e-02
+2026-11-28 19:56:03,482 Epoch 220/300 lr=8.55e-05 loss=3.0712e-01 (ber 1.160e-01 ler 1.806e-01 g 1.370e-01) train LER=2.282e-01 LER_strict=3.769e-01 BER=4.329e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.052e+00 |B-I|=3.029e+00 gradA=4.54e-02 gradB=1.47e-02
+2026-11-28 19:56:03,588 best model saved (selection loss 3.0712e-01)
+2026-11-28 19:56:04,241 Test[ep220] p=0.0500: LER=2.140e-02 LER_strict=6.620e-02 BER=3.720e-03 (n=20000)
+2026-11-28 19:56:04,892 Test[ep220] p=0.0688: LER=4.550e-02 LER_strict=1.187e-01 BER=7.999e-03 (n=20000)
+2026-11-28 19:56:05,544 Test[ep220] p=0.0875: LER=8.740e-02 LER_strict=1.909e-01 BER=1.513e-02 (n=20000)
+2026-11-28 19:56:06,195 Test[ep220] p=0.1063: LER=1.336e-01 LER_strict=2.731e-01 BER=2.375e-02 (n=20000)
+2026-11-28 19:56:06,847 Test[ep220] p=0.1250: LER=2.067e-01 LER_strict=3.736e-01 BER=3.662e-02 (n=20000)
+2026-11-28 19:56:07,499 Test[ep220] p=0.1438: LER=2.782e-01 LER_strict=4.670e-01 BER=5.118e-02 (n=20000)
+2026-11-28 19:56:08,151 Test[ep220] p=0.1625: LER=3.507e-01 LER_strict=5.537e-01 BER=6.643e-02 (n=20000)
+2026-11-28 19:56:08,803 Test[ep220] p=0.1813: LER=4.440e-01 LER_strict=6.474e-01 BER=8.645e-02 (n=20000)
+2026-11-28 19:56:09,454 Test[ep220] p=0.2000: LER=5.187e-01 LER_strict=7.195e-01 BER=1.049e-01 (n=20000)
+2026-11-28 19:56:09,455 Test[ep220] time 5.9s
+2026-11-28 19:56:53,504 Epoch 221/300 lr=8.36e-05 loss=3.1200e-01 (ber 1.179e-01 ler 1.836e-01 g 1.388e-01) train LER=2.315e-01 LER_strict=3.826e-01 BER=4.403e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.027e+00 gradA=4.46e-02 gradB=1.52e-02
+2026-11-28 19:57:37,675 Epoch 222/300 lr=8.16e-05 loss=3.1258e-01 (ber 1.183e-01 ler 1.839e-01 g 1.389e-01) train LER=2.328e-01 LER_strict=3.831e-01 BER=4.415e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.024e+00 gradA=4.49e-02 gradB=1.52e-02
+2026-11-28 19:58:22,006 Epoch 223/300 lr=7.97e-05 loss=3.0733e-01 (ber 1.160e-01 ler 1.809e-01 g 1.369e-01) train LER=2.286e-01 LER_strict=3.802e-01 BER=4.332e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.023e+00 gradA=4.52e-02 gradB=1.50e-02
+2026-11-28 19:59:06,604 Epoch 224/300 lr=7.78e-05 loss=3.0820e-01 (ber 1.163e-01 ler 1.813e-01 g 1.374e-01) train LER=2.292e-01 LER_strict=3.805e-01 BER=4.339e-02 time=44.5s peak_mem=1.0GiB mix|A|=1.048e+00 |B-I|=3.022e+00 gradA=4.53e-02 gradB=1.46e-02
+2026-11-28 19:59:50,849 Epoch 225/300 lr=7.59e-05 loss=3.1100e-01 (ber 1.176e-01 ler 1.830e-01 g 1.383e-01) train LER=2.317e-01 LER_strict=3.825e-01 BER=4.394e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.048e+00 |B-I|=3.016e+00 gradA=4.53e-02 gradB=1.48e-02
+2026-11-28 20:00:35,092 Epoch 226/300 lr=7.41e-05 loss=3.1335e-01 (ber 1.183e-01 ler 1.846e-01 g 1.391e-01) train LER=2.327e-01 LER_strict=3.866e-01 BER=4.420e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.014e+00 gradA=4.63e-02 gradB=1.50e-02
+2026-11-28 20:01:19,282 Epoch 227/300 lr=7.22e-05 loss=3.1018e-01 (ber 1.172e-01 ler 1.825e-01 g 1.381e-01) train LER=2.312e-01 LER_strict=3.836e-01 BER=4.378e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.050e+00 |B-I|=3.013e+00 gradA=4.55e-02 gradB=1.47e-02
+2026-11-28 20:02:03,529 Epoch 228/300 lr=7.04e-05 loss=3.1141e-01 (ber 1.176e-01 ler 1.834e-01 g 1.385e-01) train LER=2.315e-01 LER_strict=3.849e-01 BER=4.397e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.053e+00 |B-I|=3.016e+00 gradA=4.50e-02 gradB=1.48e-02
+2026-11-28 20:02:47,798 Epoch 229/300 lr=6.86e-05 loss=3.1199e-01 (ber 1.180e-01 ler 1.836e-01 g 1.388e-01) train LER=2.328e-01 LER_strict=3.898e-01 BER=4.405e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.051e+00 |B-I|=3.017e+00 gradA=4.56e-02 gradB=1.47e-02
+2026-11-28 20:03:32,045 Epoch 230/300 lr=6.68e-05 loss=3.1157e-01 (ber 1.177e-01 ler 1.834e-01 g 1.386e-01) train LER=2.315e-01 LER_strict=3.870e-01 BER=4.390e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.049e+00 |B-I|=3.018e+00 gradA=4.55e-02 gradB=1.46e-02
+2026-11-28 20:04:16,232 Epoch 231/300 lr=6.51e-05 loss=3.0879e-01 (ber 1.171e-01 ler 1.812e-01 g 1.381e-01) train LER=2.303e-01 LER_strict=3.851e-01 BER=4.380e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.048e+00 |B-I|=3.022e+00 gradA=4.57e-02 gradB=1.47e-02
+2026-11-28 20:05:00,512 Epoch 232/300 lr=6.33e-05 loss=3.1165e-01 (ber 1.178e-01 ler 1.835e-01 g 1.385e-01) train LER=2.325e-01 LER_strict=3.840e-01 BER=4.408e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.049e+00 |B-I|=3.018e+00 gradA=4.46e-02 gradB=1.46e-02
+2026-11-28 20:05:44,762 Epoch 233/300 lr=6.16e-05 loss=3.1167e-01 (ber 1.176e-01 ler 1.837e-01 g 1.383e-01) train LER=2.316e-01 LER_strict=3.843e-01 BER=4.401e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.015e+00 gradA=4.52e-02 gradB=1.47e-02
+2026-11-28 20:06:28,997 Epoch 234/300 lr=5.99e-05 loss=3.1091e-01 (ber 1.175e-01 ler 1.831e-01 g 1.381e-01) train LER=2.326e-01 LER_strict=3.820e-01 BER=4.390e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.014e+00 gradA=4.57e-02 gradB=1.50e-02
+2026-11-28 20:07:13,503 Epoch 235/300 lr=5.83e-05 loss=3.1204e-01 (ber 1.179e-01 ler 1.837e-01 g 1.388e-01) train LER=2.330e-01 LER_strict=3.853e-01 BER=4.420e-02 time=44.5s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.013e+00 gradA=4.59e-02 gradB=1.48e-02
+2026-11-28 20:07:57,959 Epoch 236/300 lr=5.66e-05 loss=3.1259e-01 (ber 1.181e-01 ler 1.843e-01 g 1.385e-01) train LER=2.324e-01 LER_strict=3.858e-01 BER=4.417e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.014e+00 gradA=4.58e-02 gradB=1.48e-02
+2026-11-28 20:08:42,526 Epoch 237/300 lr=5.50e-05 loss=3.1208e-01 (ber 1.176e-01 ler 1.840e-01 g 1.384e-01) train LER=2.319e-01 LER_strict=3.881e-01 BER=4.396e-02 time=44.5s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.014e+00 gradA=4.63e-02 gradB=1.49e-02
+2026-11-28 20:09:26,608 Epoch 238/300 lr=5.34e-05 loss=3.0878e-01 (ber 1.168e-01 ler 1.815e-01 g 1.377e-01) train LER=2.285e-01 LER_strict=3.842e-01 BER=4.353e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.014e+00 gradA=4.57e-02 gradB=1.48e-02
+2026-11-28 20:10:10,674 Epoch 239/300 lr=5.18e-05 loss=3.0985e-01 (ber 1.175e-01 ler 1.821e-01 g 1.380e-01) train LER=2.296e-01 LER_strict=3.872e-01 BER=4.389e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.014e+00 gradA=4.63e-02 gradB=1.47e-02
+2026-11-28 20:10:54,731 Epoch 240/300 lr=5.02e-05 loss=3.1170e-01 (ber 1.175e-01 ler 1.838e-01 g 1.383e-01) train LER=2.311e-01 LER_strict=3.850e-01 BER=4.393e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.012e+00 gradA=4.63e-02 gradB=1.49e-02
+2026-11-28 20:10:55,437 Test[ep240] p=0.0500: LER=2.170e-02 LER_strict=6.440e-02 BER=3.771e-03 (n=20000)
+2026-11-28 20:10:56,088 Test[ep240] p=0.0688: LER=4.735e-02 LER_strict=1.259e-01 BER=8.328e-03 (n=20000)
+2026-11-28 20:10:56,740 Test[ep240] p=0.0875: LER=8.500e-02 LER_strict=1.961e-01 BER=1.487e-02 (n=20000)
+2026-11-28 20:10:57,392 Test[ep240] p=0.1063: LER=1.379e-01 LER_strict=2.819e-01 BER=2.429e-02 (n=20000)
+2026-11-28 20:10:58,044 Test[ep240] p=0.1250: LER=2.028e-01 LER_strict=3.780e-01 BER=3.658e-02 (n=20000)
+2026-11-28 20:10:58,696 Test[ep240] p=0.1438: LER=2.764e-01 LER_strict=4.684e-01 BER=5.077e-02 (n=20000)
+2026-11-28 20:10:59,347 Test[ep240] p=0.1625: LER=3.499e-01 LER_strict=5.664e-01 BER=6.668e-02 (n=20000)
+2026-11-28 20:10:59,999 Test[ep240] p=0.1813: LER=4.315e-01 LER_strict=6.496e-01 BER=8.508e-02 (n=20000)
+2026-11-28 20:11:00,651 Test[ep240] p=0.2000: LER=5.123e-01 LER_strict=7.258e-01 BER=1.037e-01 (n=20000)
+2026-11-28 20:11:00,652 Test[ep240] time 5.9s
+2026-11-28 20:11:44,680 Epoch 241/300 lr=4.87e-05 loss=3.0694e-01 (ber 1.159e-01 ler 1.805e-01 g 1.369e-01) train LER=2.287e-01 LER_strict=3.813e-01 BER=4.328e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.014e+00 gradA=4.59e-02 gradB=1.47e-02
+2026-11-28 20:11:44,838 best model saved (selection loss 3.0694e-01)
+2026-11-28 20:12:28,885 Epoch 242/300 lr=4.71e-05 loss=3.0753e-01 (ber 1.162e-01 ler 1.810e-01 g 1.369e-01) train LER=2.273e-01 LER_strict=3.806e-01 BER=4.333e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.012e+00 gradA=4.60e-02 gradB=1.50e-02
+2026-11-28 20:13:12,971 Epoch 243/300 lr=4.56e-05 loss=3.0876e-01 (ber 1.167e-01 ler 1.818e-01 g 1.373e-01) train LER=2.301e-01 LER_strict=3.840e-01 BER=4.340e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.010e+00 gradA=4.59e-02 gradB=1.49e-02
+2026-11-28 20:13:57,103 Epoch 244/300 lr=4.41e-05 loss=3.1011e-01 (ber 1.171e-01 ler 1.826e-01 g 1.380e-01) train LER=2.311e-01 LER_strict=3.866e-01 BER=4.364e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.010e+00 gradA=4.62e-02 gradB=1.53e-02
+2026-11-28 20:14:41,505 Epoch 245/300 lr=4.27e-05 loss=3.0898e-01 (ber 1.169e-01 ler 1.818e-01 g 1.374e-01) train LER=2.294e-01 LER_strict=3.853e-01 BER=4.365e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.011e+00 gradA=4.65e-02 gradB=1.52e-02
+2026-11-28 20:15:25,559 Epoch 246/300 lr=4.13e-05 loss=3.0929e-01 (ber 1.169e-01 ler 1.819e-01 g 1.378e-01) train LER=2.308e-01 LER_strict=3.841e-01 BER=4.361e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.046e+00 |B-I|=3.011e+00 gradA=4.54e-02 gradB=1.51e-02
+2026-11-28 20:16:09,588 Epoch 247/300 lr=3.98e-05 loss=3.0908e-01 (ber 1.170e-01 ler 1.817e-01 g 1.377e-01) train LER=2.284e-01 LER_strict=3.845e-01 BER=4.362e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.010e+00 gradA=4.53e-02 gradB=1.48e-02
+2026-11-28 20:16:53,646 Epoch 248/300 lr=3.85e-05 loss=3.1166e-01 (ber 1.177e-01 ler 1.836e-01 g 1.384e-01) train LER=2.328e-01 LER_strict=3.876e-01 BER=4.409e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.008e+00 gradA=4.51e-02 gradB=1.48e-02
+2026-11-28 20:17:37,956 Epoch 249/300 lr=3.71e-05 loss=3.0826e-01 (ber 1.169e-01 ler 1.809e-01 g 1.378e-01) train LER=2.280e-01 LER_strict=3.839e-01 BER=4.357e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.010e+00 gradA=4.58e-02 gradB=1.48e-02
+2026-11-28 20:18:21,964 Epoch 250/300 lr=3.57e-05 loss=3.1023e-01 (ber 1.176e-01 ler 1.824e-01 g 1.382e-01) train LER=2.301e-01 LER_strict=3.868e-01 BER=4.394e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.009e+00 gradA=4.63e-02 gradB=1.52e-02
+2026-11-28 20:19:06,384 Epoch 251/300 lr=3.44e-05 loss=3.1204e-01 (ber 1.183e-01 ler 1.835e-01 g 1.388e-01) train LER=2.309e-01 LER_strict=3.872e-01 BER=4.407e-02 time=44.4s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.009e+00 gradA=4.67e-02 gradB=1.49e-02
+2026-11-28 20:19:50,588 Epoch 252/300 lr=3.31e-05 loss=3.1235e-01 (ber 1.181e-01 ler 1.838e-01 g 1.390e-01) train LER=2.322e-01 LER_strict=3.861e-01 BER=4.423e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.009e+00 gradA=4.61e-02 gradB=1.48e-02
+2026-11-28 20:20:34,751 Epoch 253/300 lr=3.19e-05 loss=3.1010e-01 (ber 1.174e-01 ler 1.824e-01 g 1.380e-01) train LER=2.296e-01 LER_strict=3.853e-01 BER=4.378e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.010e+00 gradA=4.56e-02 gradB=1.51e-02
+2026-11-28 20:21:18,946 Epoch 254/300 lr=3.06e-05 loss=3.0891e-01 (ber 1.167e-01 ler 1.817e-01 g 1.376e-01) train LER=2.308e-01 LER_strict=3.853e-01 BER=4.376e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.008e+00 gradA=4.59e-02 gradB=1.48e-02
+2026-11-28 20:22:03,136 Epoch 255/300 lr=2.94e-05 loss=3.1061e-01 (ber 1.176e-01 ler 1.827e-01 g 1.383e-01) train LER=2.306e-01 LER_strict=3.853e-01 BER=4.397e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.045e+00 |B-I|=3.008e+00 gradA=4.57e-02 gradB=1.49e-02
+2026-11-28 20:22:47,339 Epoch 256/300 lr=2.82e-05 loss=3.1015e-01 (ber 1.171e-01 ler 1.826e-01 g 1.380e-01) train LER=2.303e-01 LER_strict=3.875e-01 BER=4.376e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.044e+00 |B-I|=3.006e+00 gradA=4.61e-02 gradB=1.49e-02
+2026-11-28 20:23:31,508 Epoch 257/300 lr=2.70e-05 loss=3.0974e-01 (ber 1.172e-01 ler 1.822e-01 g 1.379e-01) train LER=2.302e-01 LER_strict=3.858e-01 BER=4.370e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.006e+00 gradA=4.57e-02 gradB=1.50e-02
+2026-11-28 20:24:15,684 Epoch 258/300 lr=2.59e-05 loss=3.1192e-01 (ber 1.177e-01 ler 1.837e-01 g 1.387e-01) train LER=2.316e-01 LER_strict=3.877e-01 BER=4.394e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.005e+00 gradA=4.65e-02 gradB=1.50e-02
+2026-11-28 20:24:59,785 Epoch 259/300 lr=2.47e-05 loss=3.0899e-01 (ber 1.170e-01 ler 1.817e-01 g 1.376e-01) train LER=2.291e-01 LER_strict=3.865e-01 BER=4.369e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.004e+00 gradA=4.63e-02 gradB=1.50e-02
+2026-11-28 20:25:43,962 Epoch 260/300 lr=2.36e-05 loss=3.0891e-01 (ber 1.168e-01 ler 1.817e-01 g 1.376e-01) train LER=2.287e-01 LER_strict=3.861e-01 BER=4.353e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.003e+00 gradA=4.63e-02 gradB=1.49e-02
+2026-11-28 20:25:44,665 Test[ep260] p=0.0500: LER=1.975e-02 LER_strict=6.335e-02 BER=3.648e-03 (n=20000)
+2026-11-28 20:25:45,316 Test[ep260] p=0.0688: LER=4.730e-02 LER_strict=1.235e-01 BER=8.194e-03 (n=20000)
+2026-11-28 20:25:45,966 Test[ep260] p=0.0875: LER=8.205e-02 LER_strict=1.953e-01 BER=1.440e-02 (n=20000)
+2026-11-28 20:25:46,617 Test[ep260] p=0.1063: LER=1.379e-01 LER_strict=2.838e-01 BER=2.429e-02 (n=20000)
+2026-11-28 20:25:47,268 Test[ep260] p=0.1250: LER=2.031e-01 LER_strict=3.803e-01 BER=3.629e-02 (n=20000)
+2026-11-28 20:25:47,918 Test[ep260] p=0.1438: LER=2.744e-01 LER_strict=4.725e-01 BER=5.021e-02 (n=20000)
+2026-11-28 20:25:48,569 Test[ep260] p=0.1625: LER=3.580e-01 LER_strict=5.716e-01 BER=6.757e-02 (n=20000)
+2026-11-28 20:25:49,220 Test[ep260] p=0.1813: LER=4.393e-01 LER_strict=6.573e-01 BER=8.543e-02 (n=20000)
+2026-11-28 20:25:49,871 Test[ep260] p=0.2000: LER=5.086e-01 LER_strict=7.284e-01 BER=1.040e-01 (n=20000)
+2026-11-28 20:25:49,871 Test[ep260] time 5.9s
+2026-11-28 20:26:34,623 Epoch 261/300 lr=2.26e-05 loss=3.0781e-01 (ber 1.169e-01 ler 1.804e-01 g 1.378e-01) train LER=2.277e-01 LER_strict=3.819e-01 BER=4.349e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.003e+00 gradA=4.66e-02 gradB=1.47e-02
+2026-11-28 20:27:18,701 Epoch 262/300 lr=2.15e-05 loss=3.1005e-01 (ber 1.174e-01 ler 1.822e-01 g 1.382e-01) train LER=2.307e-01 LER_strict=3.842e-01 BER=4.387e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.003e+00 gradA=4.57e-02 gradB=1.49e-02
+2026-11-28 20:28:02,853 Epoch 263/300 lr=2.05e-05 loss=3.1086e-01 (ber 1.177e-01 ler 1.828e-01 g 1.384e-01) train LER=2.311e-01 LER_strict=3.877e-01 BER=4.391e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.002e+00 gradA=4.52e-02 gradB=1.48e-02
+2026-11-28 20:28:47,009 Epoch 264/300 lr=1.95e-05 loss=3.0918e-01 (ber 1.170e-01 ler 1.817e-01 g 1.380e-01) train LER=2.302e-01 LER_strict=3.843e-01 BER=4.371e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.002e+00 gradA=4.58e-02 gradB=1.49e-02
+2026-11-28 20:29:31,413 Epoch 265/300 lr=1.85e-05 loss=3.0898e-01 (ber 1.169e-01 ler 1.817e-01 g 1.377e-01) train LER=2.297e-01 LER_strict=3.834e-01 BER=4.361e-02 time=44.3s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.003e+00 gradA=4.54e-02 gradB=1.49e-02
+2026-11-28 20:30:15,584 Epoch 266/300 lr=1.76e-05 loss=3.0673e-01 (ber 1.164e-01 ler 1.800e-01 g 1.372e-01) train LER=2.284e-01 LER_strict=3.848e-01 BER=4.342e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.002e+00 gradA=4.54e-02 gradB=1.47e-02
+2026-11-28 20:30:15,771 best model saved (selection loss 3.0673e-01)
+2026-11-28 20:30:59,903 Epoch 267/300 lr=1.66e-05 loss=3.0967e-01 (ber 1.170e-01 ler 1.822e-01 g 1.379e-01) train LER=2.308e-01 LER_strict=3.862e-01 BER=4.364e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.001e+00 gradA=4.60e-02 gradB=1.52e-02
+2026-11-28 20:31:44,155 Epoch 268/300 lr=1.58e-05 loss=3.0852e-01 (ber 1.167e-01 ler 1.814e-01 g 1.375e-01) train LER=2.286e-01 LER_strict=3.839e-01 BER=4.361e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.001e+00 gradA=4.58e-02 gradB=1.49e-02
+2026-11-28 20:32:28,322 Epoch 269/300 lr=1.49e-05 loss=3.0993e-01 (ber 1.172e-01 ler 1.824e-01 g 1.379e-01) train LER=2.295e-01 LER_strict=3.866e-01 BER=4.372e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.001e+00 gradA=4.60e-02 gradB=1.51e-02
+2026-11-28 20:33:12,862 Epoch 270/300 lr=1.40e-05 loss=3.1148e-01 (ber 1.178e-01 ler 1.833e-01 g 1.385e-01) train LER=2.325e-01 LER_strict=3.883e-01 BER=4.398e-02 time=44.5s peak_mem=1.0GiB mix|A|=1.041e+00 |B-I|=3.002e+00 gradA=4.58e-02 gradB=1.48e-02
+2026-11-28 20:33:56,930 Epoch 271/300 lr=1.32e-05 loss=3.0854e-01 (ber 1.167e-01 ler 1.814e-01 g 1.376e-01) train LER=2.290e-01 LER_strict=3.855e-01 BER=4.356e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.001e+00 gradA=4.56e-02 gradB=1.49e-02
+2026-11-28 20:34:41,050 Epoch 272/300 lr=1.24e-05 loss=3.0995e-01 (ber 1.171e-01 ler 1.825e-01 g 1.379e-01) train LER=2.303e-01 LER_strict=3.848e-01 BER=4.368e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.002e+00 gradA=4.62e-02 gradB=1.48e-02
+2026-11-28 20:35:25,163 Epoch 273/300 lr=1.16e-05 loss=3.0947e-01 (ber 1.172e-01 ler 1.818e-01 g 1.381e-01) train LER=2.296e-01 LER_strict=3.849e-01 BER=4.381e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.001e+00 gradA=4.55e-02 gradB=1.47e-02
+2026-11-28 20:36:09,308 Epoch 274/300 lr=1.09e-05 loss=3.0982e-01 (ber 1.173e-01 ler 1.821e-01 g 1.381e-01) train LER=2.304e-01 LER_strict=3.857e-01 BER=4.386e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.001e+00 gradA=4.54e-02 gradB=1.47e-02
+2026-11-28 20:36:53,427 Epoch 275/300 lr=1.02e-05 loss=3.0913e-01 (ber 1.172e-01 ler 1.816e-01 g 1.378e-01) train LER=2.301e-01 LER_strict=3.848e-01 BER=4.389e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.001e+00 gradA=4.58e-02 gradB=1.49e-02
+2026-11-28 20:37:38,753 Epoch 276/300 lr=9.50e-06 loss=3.0943e-01 (ber 1.172e-01 ler 1.818e-01 g 1.381e-01) train LER=2.291e-01 LER_strict=3.839e-01 BER=4.367e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.001e+00 gradA=4.62e-02 gradB=1.50e-02
+2026-11-28 20:38:22,969 Epoch 277/300 lr=8.84e-06 loss=3.1036e-01 (ber 1.176e-01 ler 1.825e-01 g 1.382e-01) train LER=2.302e-01 LER_strict=3.850e-01 BER=4.398e-02 time=44.2s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.001e+00 gradA=4.55e-02 gradB=1.47e-02
+2026-11-28 20:39:07,175 Epoch 278/300 lr=8.20e-06 loss=3.0915e-01 (ber 1.169e-01 ler 1.819e-01 g 1.376e-01) train LER=2.293e-01 LER_strict=3.825e-01 BER=4.355e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.042e+00 |B-I|=3.000e+00 gradA=4.60e-02 gradB=1.47e-02
+2026-11-28 20:39:51,293 Epoch 279/300 lr=7.59e-06 loss=3.0727e-01 (ber 1.165e-01 ler 1.804e-01 g 1.373e-01) train LER=2.287e-01 LER_strict=3.860e-01 BER=4.351e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.54e-02 gradB=1.49e-02
+2026-11-28 20:40:35,440 Epoch 280/300 lr=7.01e-06 loss=3.0980e-01 (ber 1.173e-01 ler 1.822e-01 g 1.380e-01) train LER=2.322e-01 LER_strict=3.834e-01 BER=4.388e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.59e-02 gradB=1.49e-02
+2026-11-28 20:40:36,143 Test[ep280] p=0.0500: LER=1.840e-02 LER_strict=6.075e-02 BER=3.438e-03 (n=20000)
+2026-11-28 20:40:36,793 Test[ep280] p=0.0688: LER=4.620e-02 LER_strict=1.211e-01 BER=8.073e-03 (n=20000)
+2026-11-28 20:40:37,444 Test[ep280] p=0.0875: LER=8.725e-02 LER_strict=1.993e-01 BER=1.498e-02 (n=20000)
+2026-11-28 20:40:38,094 Test[ep280] p=0.1063: LER=1.393e-01 LER_strict=2.909e-01 BER=2.421e-02 (n=20000)
+2026-11-28 20:40:38,744 Test[ep280] p=0.1250: LER=2.016e-01 LER_strict=3.788e-01 BER=3.634e-02 (n=20000)
+2026-11-28 20:40:39,395 Test[ep280] p=0.1438: LER=2.727e-01 LER_strict=4.734e-01 BER=5.043e-02 (n=20000)
+2026-11-28 20:40:40,045 Test[ep280] p=0.1625: LER=3.459e-01 LER_strict=5.629e-01 BER=6.689e-02 (n=20000)
+2026-11-28 20:40:40,696 Test[ep280] p=0.1813: LER=4.286e-01 LER_strict=6.541e-01 BER=8.505e-02 (n=20000)
+2026-11-28 20:40:41,346 Test[ep280] p=0.2000: LER=5.167e-01 LER_strict=7.317e-01 BER=1.040e-01 (n=20000)
+2026-11-28 20:40:41,347 Test[ep280] time 5.9s
+2026-11-28 20:41:25,456 Epoch 281/300 lr=6.45e-06 loss=3.0613e-01 (ber 1.159e-01 ler 1.798e-01 g 1.368e-01) train LER=2.273e-01 LER_strict=3.823e-01 BER=4.315e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.59e-02 gradB=1.47e-02
+2026-11-28 20:41:25,566 best model saved (selection loss 3.0613e-01)
+2026-11-28 20:42:09,665 Epoch 282/300 lr=5.92e-06 loss=3.0952e-01 (ber 1.175e-01 ler 1.817e-01 g 1.381e-01) train LER=2.298e-01 LER_strict=3.851e-01 BER=4.388e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.57e-02 gradB=1.50e-02
+2026-11-28 20:42:54,174 Epoch 283/300 lr=5.42e-06 loss=3.0945e-01 (ber 1.173e-01 ler 1.818e-01 g 1.380e-01) train LER=2.308e-01 LER_strict=3.865e-01 BER=4.376e-02 time=44.5s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.56e-02 gradB=1.46e-02
+2026-11-28 20:43:38,314 Epoch 284/300 lr=4.94e-06 loss=3.1171e-01 (ber 1.178e-01 ler 1.834e-01 g 1.387e-01) train LER=2.307e-01 LER_strict=3.880e-01 BER=4.400e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.61e-02 gradB=1.49e-02
+2026-11-28 20:44:22,477 Epoch 285/300 lr=4.49e-06 loss=3.0916e-01 (ber 1.170e-01 ler 1.817e-01 g 1.379e-01) train LER=2.287e-01 LER_strict=3.843e-01 BER=4.361e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.63e-02 gradB=1.48e-02
+2026-11-28 20:45:06,550 Epoch 286/300 lr=4.07e-06 loss=3.1073e-01 (ber 1.175e-01 ler 1.829e-01 g 1.382e-01) train LER=2.303e-01 LER_strict=3.828e-01 BER=4.390e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.58e-02 gradB=1.47e-02
+2026-11-28 20:45:50,660 Epoch 287/300 lr=3.68e-06 loss=3.1096e-01 (ber 1.176e-01 ler 1.829e-01 g 1.384e-01) train LER=2.318e-01 LER_strict=3.870e-01 BER=4.390e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.68e-02 gradB=1.49e-02
+2026-11-28 20:46:34,745 Epoch 288/300 lr=3.31e-06 loss=3.1063e-01 (ber 1.178e-01 ler 1.825e-01 g 1.384e-01) train LER=2.316e-01 LER_strict=3.867e-01 BER=4.398e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.58e-02 gradB=1.50e-02
+2026-11-28 20:47:19,546 Epoch 289/300 lr=2.97e-06 loss=3.0899e-01 (ber 1.166e-01 ler 1.819e-01 g 1.376e-01) train LER=2.295e-01 LER_strict=3.838e-01 BER=4.353e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.61e-02 gradB=1.49e-02
+2026-11-28 20:48:03,673 Epoch 290/300 lr=2.65e-06 loss=3.0931e-01 (ber 1.175e-01 ler 1.815e-01 g 1.381e-01) train LER=2.300e-01 LER_strict=3.839e-01 BER=4.379e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.57e-02 gradB=1.47e-02
+2026-11-28 20:48:47,851 Epoch 291/300 lr=2.37e-06 loss=3.0873e-01 (ber 1.172e-01 ler 1.813e-01 g 1.377e-01) train LER=2.300e-01 LER_strict=3.842e-01 BER=4.373e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.57e-02 gradB=1.46e-02
+2026-11-28 20:49:31,935 Epoch 292/300 lr=2.11e-06 loss=3.0885e-01 (ber 1.169e-01 ler 1.816e-01 g 1.375e-01) train LER=2.304e-01 LER_strict=3.847e-01 BER=4.376e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.59e-02 gradB=1.49e-02
+2026-11-28 20:50:16,052 Epoch 293/300 lr=1.88e-06 loss=3.0927e-01 (ber 1.168e-01 ler 1.821e-01 g 1.374e-01) train LER=2.308e-01 LER_strict=3.833e-01 BER=4.372e-02 time=44.1s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.57e-02 gradB=1.48e-02
+2026-11-28 20:51:00,122 Epoch 294/300 lr=1.67e-06 loss=3.0977e-01 (ber 1.172e-01 ler 1.822e-01 g 1.379e-01) train LER=2.296e-01 LER_strict=3.848e-01 BER=4.384e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.57e-02 gradB=1.50e-02
+2026-11-28 20:51:44,209 Epoch 295/300 lr=1.49e-06 loss=3.0881e-01 (ber 1.170e-01 ler 1.814e-01 g 1.379e-01) train LER=2.293e-01 LER_strict=3.847e-01 BER=4.372e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.54e-02 gradB=1.48e-02
+2026-11-28 20:52:28,894 Epoch 296/300 lr=1.34e-06 loss=3.0991e-01 (ber 1.177e-01 ler 1.821e-01 g 1.380e-01) train LER=2.301e-01 LER_strict=3.845e-01 BER=4.400e-02 time=44.6s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.63e-02 gradB=1.48e-02
+2026-11-28 20:53:12,948 Epoch 297/300 lr=1.22e-06 loss=3.0960e-01 (ber 1.171e-01 ler 1.821e-01 g 1.380e-01) train LER=2.294e-01 LER_strict=3.848e-01 BER=4.367e-02 time=44.0s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.58e-02 gradB=1.49e-02
+2026-11-28 20:53:56,908 Epoch 298/300 lr=1.12e-06 loss=3.0916e-01 (ber 1.171e-01 ler 1.816e-01 g 1.380e-01) train LER=2.302e-01 LER_strict=3.836e-01 BER=4.382e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.55e-02 gradB=1.50e-02
+2026-11-28 20:54:40,841 Epoch 299/300 lr=1.05e-06 loss=3.0916e-01 (ber 1.169e-01 ler 1.820e-01 g 1.375e-01) train LER=2.298e-01 LER_strict=3.837e-01 BER=4.355e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.53e-02 gradB=1.49e-02
+2026-11-28 20:55:24,816 Epoch 300/300 lr=1.01e-06 loss=3.0980e-01 (ber 1.174e-01 ler 1.821e-01 g 1.381e-01) train LER=2.303e-01 LER_strict=3.867e-01 BER=4.391e-02 time=43.9s peak_mem=1.0GiB mix|A|=1.043e+00 |B-I|=3.000e+00 gradA=4.58e-02 gradB=1.46e-02
+2026-11-28 20:55:25,541 Test[ep300] p=0.0500: LER=2.040e-02 LER_strict=6.275e-02 BER=3.476e-03 (n=20000)
+2026-11-28 20:55:26,191 Test[ep300] p=0.0688: LER=4.405e-02 LER_strict=1.216e-01 BER=7.721e-03 (n=20000)
+2026-11-28 20:55:26,841 Test[ep300] p=0.0875: LER=8.425e-02 LER_strict=1.981e-01 BER=1.479e-02 (n=20000)
+2026-11-28 20:55:27,492 Test[ep300] p=0.1063: LER=1.359e-01 LER_strict=2.793e-01 BER=2.393e-02 (n=20000)
+2026-11-28 20:55:28,142 Test[ep300] p=0.1250: LER=1.948e-01 LER_strict=3.720e-01 BER=3.545e-02 (n=20000)
+2026-11-28 20:55:28,793 Test[ep300] p=0.1438: LER=2.772e-01 LER_strict=4.738e-01 BER=5.069e-02 (n=20000)
+2026-11-28 20:55:29,443 Test[ep300] p=0.1625: LER=3.494e-01 LER_strict=5.614e-01 BER=6.634e-02 (n=20000)
+2026-11-28 20:55:30,093 Test[ep300] p=0.1813: LER=4.319e-01 LER_strict=6.503e-01 BER=8.462e-02 (n=20000)
+2026-11-28 20:55:30,743 Test[ep300] p=0.2000: LER=5.189e-01 LER_strict=7.263e-01 BER=1.038e-01 (n=20000)
+2026-11-28 20:55:30,744 Test[ep300] time 5.9s
+2026-11-28 20:55:31,169 loaded best checkpoint (epoch 281, loss 3.0613e-01)
+2026-11-28 20:55:47,553 Final p=0.0500: LER=2.100e-02 LER_strict=6.521e-02 BER=3.664e-03 (n=500000)
+2026-11-28 20:56:03,502 Final p=0.0588: LER=3.091e-02 LER_strict=8.920e-02 BER=5.386e-03 (n=500000)
+2026-11-28 20:56:19,450 Final p=0.0676: LER=4.412e-02 LER_strict=1.182e-01 BER=7.715e-03 (n=500000)
+2026-11-28 20:56:35,402 Final p=0.0765: LER=5.999e-02 LER_strict=1.517e-01 BER=1.050e-02 (n=500000)
+2026-11-28 20:56:51,357 Final p=0.0853: LER=7.879e-02 LER_strict=1.870e-01 BER=1.382e-02 (n=500000)
+2026-11-28 20:57:07,313 Final p=0.0941: LER=1.011e-01 LER_strict=2.271e-01 BER=1.772e-02 (n=500000)
+2026-11-28 20:57:23,269 Final p=0.1029: LER=1.256e-01 LER_strict=2.667e-01 BER=2.214e-02 (n=500000)
+2026-11-28 20:57:39,218 Final p=0.1118: LER=1.540e-01 LER_strict=3.120e-01 BER=2.733e-02 (n=500000)
+2026-11-28 20:57:55,172 Final p=0.1206: LER=1.843e-01 LER_strict=3.551e-01 BER=3.297e-02 (n=500000)
+2026-11-28 20:58:11,129 Final p=0.1294: LER=2.175e-01 LER_strict=4.009e-01 BER=3.921e-02 (n=500000)
+2026-11-28 20:58:27,089 Final p=0.1382: LER=2.518e-01 LER_strict=4.470e-01 BER=4.610e-02 (n=500000)
+2026-11-28 20:58:43,046 Final p=0.1471: LER=2.887e-01 LER_strict=4.918e-01 BER=5.327e-02 (n=500000)
+2026-11-28 20:58:58,999 Final p=0.1559: LER=3.258e-01 LER_strict=5.362e-01 BER=6.114e-02 (n=500000)
+2026-11-28 20:59:14,951 Final p=0.1647: LER=3.644e-01 LER_strict=5.795e-01 BER=6.918e-02 (n=500000)
+2026-11-28 20:59:30,905 Final p=0.1735: LER=4.027e-01 LER_strict=6.189e-01 BER=7.748e-02 (n=500000)
+2026-11-28 20:59:46,858 Final p=0.1824: LER=4.402e-01 LER_strict=6.573e-01 BER=8.610e-02 (n=500000)
+2026-11-28 21:00:02,811 Final p=0.1912: LER=4.778e-01 LER_strict=6.943e-01 BER=9.511e-02 (n=500000)
+2026-11-28 21:00:18,764 Final p=0.2000: LER=5.144e-01 LER_strict=7.284e-01 BER=1.041e-01 (n=500000)
+2026-11-28 21:00:18,765 Final time 287.2s
+2026-11-28 21:00:18,785 done

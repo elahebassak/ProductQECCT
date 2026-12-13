@@ -1,0 +1,1007 @@
+{
+  "code": "toric-L8",
+  "n": 128,
+  "k": 2,
+  "hardware": {
+    "cpu": "AMD EPYC 7543 32-Core Processor",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "torch": "2.14.1",
+    "python": "3.11.5",
+    "omp_threads": "1",
+    "precision": "fp32",
+    "cpus_visible": 8
+  },
+  "config": {
+    "timed_codewords": 1000,
+    "timed_codewords_large": 200,
+    "warmup": 20,
+    "batches": [
+      1,
+      8,
+      32,
+      128,
+      512
+    ],
+    "throughput_repetitions": 5,
+    "throughput_warmup": 3,
+    "classical_workers": [
+      1,
+      4,
+      8
+    ],
+    "classical_throughput_codewords": 2000,
+    "latency_process_pinned_to_cpu": 2,
+    "worker_cpu_ids": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11
+    ],
+    "worker_chunk": 4,
+    "omp_threads": 1,
+    "torch_threads": 1,
+    "precision": "fp32 (weights and activations); classical decoders in ldpc/pymatching native precision",
+    "timing": "time.perf_counter; GPU paths end with torch.cuda.synchronize()"
+  },
+  "protocol": "Unified inference benchmark: latency, throughput and memory of every decoder on every code, one protocol.\n\nMeasurements (per code, per physical error rate p):\n  A. single-codeword latency (batch size 1), N timed codewords after warm-up; median, 95th percentile and mean.\n     * classical decoders (MWPM / BP / BP+OSD separate / BP+OSD joint): one CPU core, syndrome -> binary correction\n       (both CSS decodes for the separate decoders, the single 3n-column decode for the joint one);\n     * neural decoders: END-TO-END, syndrome in CPU memory -> binary correction in CPU memory (host->device copy,\n       forward pass, threshold, device->host copy), in eager PyTorch and with the same forward captured in a CUDA\n       graph (corrections verified identical on the first 50 codewords); plus the device-only time of the\n       graph-captured forward (input already on the GPU), labelled separately.\n  B. throughput: neural decoders at batch sizes B in --batches on the GPU, in two forms: device-resident (inputs\n     already on the GPU; forward + threshold) and END-TO-END (pinned host buffers -> device -> forward -> threshold ->\n     host, synchronized); 5 repetitions each, median; classical decoders with W worker processes (--workers), each\n     pinned to its own CPU core, codewords/s.\n  CPU pinning: the measuring process is pinned to one core (os.sched_setaffinity) during every classical batch-1\n     timing loop and released afterwards; each throughput worker is pinned to its own core in its initializer and\n     codewords are scheduled dynamically (chunks of 4) so that heavy-tailed OSD times do not idle the other workers.\n     The core ids are recorded in the output. The CSV is rewritten after every code and existing per-code JSON\n     files are reused (--resume 1), so a run that hits its time limit is continued, not repeated.\n  C. peak memory: neural, torch.cuda.max_memory_allocated at B=1 and at the largest feasible B (OOM -> recorded);\n     classical, max resident set size of the decoding process.\nEverything is written to results/benchmark/<code>.json and appended as flat rows to results/benchmark_inference.csv.\nDecoders are only benchmarked where the paper evaluated them (MWPM: toric; BP: HGP; joint BP+OSD and the\nglobal-attention neural baselines: toric and the mid-size HGP codes).\n\n",
+  "bp_settings": {
+    "max_iter": 100,
+    "bp_method": "minimum_sum",
+    "ms_scaling": 0.625,
+    "schedule_separate": "serial",
+    "schedule_joint": "serial",
+    "osd_method": "OSD_CS",
+    "osd_order": 10
+  },
+  "per_p": {
+    "0.076471": {
+      "classical": {
+        "mwpm": {
+          "batch1": {
+            "median_us": 13.98683525621891,
+            "p95_us": 20.642532035708424,
+            "mean_us": 14.897781889885664,
+            "p05_us": 11.140946298837662,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 25296.7250162797,
+              "amortized_us": 39.53080880455673,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 71089.02993074535,
+              "amortized_us": 14.066867996007204,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 52429.80929942951,
+              "amortized_us": 19.073119154199958,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1122.125
+        },
+        "bposd": {
+          "batch1": {
+            "median_us": 434.1709427535534,
+            "p95_us": 846.8382293358445,
+            "mean_us": 465.20608430728316,
+            "p05_us": 28.41413952410221,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 2085.0537444244364,
+              "amortized_us": 479.6039443463087,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 5191.775368835566,
+              "amortized_us": 192.61233950965106,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 10089.901628183763,
+              "amortized_us": 99.1089940071106,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1122.125
+        },
+        "bposd_corr": {
+          "batch1": {
+            "median_us": 2056.3264843076468,
+            "p95_us": 2246.027998626232,
+            "mean_us": 1227.7619307860732,
+            "p05_us": 47.30774089694023,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 785.6251755557529,
+              "amortized_us": 1272.8716328274459,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 3177.4986625588044,
+              "amortized_us": 314.7129570133984,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 5855.674124081008,
+              "amortized_us": 170.77453061938286,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1122.125
+        }
+      },
+      "neural": {
+        "product": {
+          "params": 1208580,
+          "epoch": 281,
+          "ckpt": "runs/product_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 16352.081904187799,
+            "p95_us": 16555.690323002636,
+            "mean_us": 16370.352284051478,
+            "p05_us": 16258.181468583643,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 160.52392578125,
+          "e2e_graph": {
+            "median_us": 2889.2001137137413,
+            "p95_us": 2898.518112488091,
+            "mean_us": 2892.964808270335,
+            "p05_us": 2887.475350871682,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 2885.3630647063255,
+            "p95_us": 2889.220626093447,
+            "mean_us": 2886.200917419046,
+            "p05_us": 2883.2372277975082,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 61.45885187637092,
+              "amortized_us": 16271.049156785011,
+              "batch_time_ms": 16.27104915678501,
+              "peak_mem_mib": 176.77685546875,
+              "e2e_codewords_per_s": 61.21441336049307,
+              "e2e_amortized_us": 16336.021944880486,
+              "e2e_batch_time_ms": 16.336021944880486
+            },
+            "B8": {
+              "codewords_per_s": 496.7696335307135,
+              "amortized_us": 2013.0054908804595,
+              "batch_time_ms": 16.104043927043676,
+              "peak_mem_mib": 184.607421875,
+              "e2e_codewords_per_s": 500.52038445968515,
+              "e2e_amortized_us": 1997.920626308769,
+              "e2e_batch_time_ms": 15.983365010470152
+            },
+            "B32": {
+              "codewords_per_s": 1964.8988038244336,
+              "amortized_us": 508.93206207547337,
+              "batch_time_ms": 16.285825986415148,
+              "peak_mem_mib": 211.02734375,
+              "e2e_codewords_per_s": 1967.6598872841846,
+              "e2e_amortized_us": 508.21791228372604,
+              "e2e_batch_time_ms": 16.262973193079233
+            },
+            "B128": {
+              "codewords_per_s": 3910.90700118721,
+              "amortized_us": 255.6951621954795,
+              "batch_time_ms": 32.728980761021376,
+              "peak_mem_mib": 316.70703125,
+              "e2e_codewords_per_s": 3907.3042845620635,
+              "e2e_amortized_us": 255.93092505005188,
+              "e2e_batch_time_ms": 32.75915840640664
+            },
+            "B512": {
+              "codewords_per_s": 4249.439268460138,
+              "amortized_us": 235.32516570412554,
+              "batch_time_ms": 120.48648484051228,
+              "peak_mem_mib": 739.42578125,
+              "e2e_codewords_per_s": 4245.106939661028,
+              "e2e_amortized_us": 235.565325965581,
+              "e2e_batch_time_ms": 120.60944689437747
+            }
+          }
+        },
+        "qecct": {
+          "params": 3470465,
+          "epoch": 281,
+          "ckpt": "runs/qecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 2428.244100883603,
+            "p95_us": 2447.8679057210684,
+            "mean_us": 2431.698514148593,
+            "p05_us": 2410.237118601799,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 178.4345703125,
+          "e2e_graph": {
+            "median_us": 895.7027457654476,
+            "p95_us": 897.0858296379447,
+            "mean_us": 895.79634135589,
+            "p05_us": 894.1385895013809,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 887.4575141817331,
+            "p95_us": 890.9724652767181,
+            "mean_us": 888.017469085753,
+            "p05_us": 885.5027845129371,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 418.7688760411288,
+              "amortized_us": 2387.95205950737,
+              "batch_time_ms": 2.38795205950737,
+              "peak_mem_mib": 194.6875,
+              "e2e_codewords_per_s": 413.52578485288285,
+              "e2e_amortized_us": 2418.228890746832,
+              "e2e_batch_time_ms": 2.418228890746832
+            },
+            "B8": {
+              "codewords_per_s": 3045.5954971644546,
+              "amortized_us": 328.34301237016916,
+              "batch_time_ms": 2.6267440989613533,
+              "peak_mem_mib": 209.15380859375,
+              "e2e_codewords_per_s": 3005.2589254945506,
+              "e2e_amortized_us": 332.7500307932496,
+              "e2e_batch_time_ms": 2.662000246345997
+            },
+            "B32": {
+              "codewords_per_s": 4416.43555949216,
+              "amortized_us": 226.42694239038974,
+              "batch_time_ms": 7.245662156492472,
+              "peak_mem_mib": 258.75341796875,
+              "e2e_codewords_per_s": 4404.2245458942025,
+              "e2e_amortized_us": 227.05472656525671,
+              "e2e_batch_time_ms": 7.265751250088215
+            },
+            "B128": {
+              "codewords_per_s": 5156.083514783036,
+              "amortized_us": 193.94565606489778,
+              "batch_time_ms": 24.825043976306915,
+              "peak_mem_mib": 457.15185546875,
+              "e2e_codewords_per_s": 5143.1953722415055,
+              "e2e_amortized_us": 194.43165729171596,
+              "e2e_batch_time_ms": 24.887252133339643
+            },
+            "B512": {
+              "codewords_per_s": 5477.2079015542495,
+              "amortized_us": 182.5747749535367,
+              "batch_time_ms": 93.47828477621078,
+              "peak_mem_mib": 1250.74560546875,
+              "e2e_codewords_per_s": 5475.324188803695,
+              "e2e_amortized_us": 182.63758738612523,
+              "e2e_batch_time_ms": 93.51044474169612
+            }
+          }
+        },
+        "crossqecct": {
+          "params": 3472001,
+          "epoch": 281,
+          "ckpt": "runs/crossqecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 5402.575014159083,
+            "p95_us": 5442.593758925796,
+            "mean_us": 5408.716687466949,
+            "p05_us": 5369.159346446395,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 187.58203125,
+          "e2e_graph": {
+            "median_us": 1576.0981477797031,
+            "p95_us": 1583.1124503165483,
+            "mean_us": 1579.1021664626896,
+            "p05_us": 1567.983953282237,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 1566.990977153182,
+            "p95_us": 1569.9872747063637,
+            "mean_us": 1567.333310842514,
+            "p05_us": 1565.086655318737,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 187.11418225643908,
+              "amortized_us": 5344.330333173275,
+              "batch_time_ms": 5.344330333173275,
+              "peak_mem_mib": 203.8349609375,
+              "e2e_codewords_per_s": 186.3818650236123,
+              "e2e_amortized_us": 5365.32886326313,
+              "e2e_batch_time_ms": 5.36532886326313
+            },
+            "B8": {
+              "codewords_per_s": 1465.4762709606073,
+              "amortized_us": 682.372017763555,
+              "batch_time_ms": 5.45897614210844,
+              "peak_mem_mib": 224.8671875,
+              "e2e_codewords_per_s": 1450.1590699868302,
+              "e2e_amortized_us": 689.5795231685042,
+              "e2e_batch_time_ms": 5.516636185348034
+            },
+            "B32": {
+              "codewords_per_s": 3657.5930701922043,
+              "amortized_us": 273.40384258423,
+              "batch_time_ms": 8.74892296269536,
+              "peak_mem_mib": 297.353515625,
+              "e2e_codewords_per_s": 3647.8386649318422,
+              "e2e_amortized_us": 274.13493080530316,
+              "e2e_batch_time_ms": 8.772317785769701
+            },
+            "B128": {
+              "codewords_per_s": 4531.853136702475,
+              "amortized_us": 220.66028395784087,
+              "batch_time_ms": 28.244516346603632,
+              "peak_mem_mib": 585.423828125,
+              "e2e_codewords_per_s": 4519.3807484456,
+              "e2e_amortized_us": 221.26925250631757,
+              "e2e_batch_time_ms": 28.32246432080865
+            },
+            "B512": {
+              "codewords_per_s": 4833.666450287462,
+              "amortized_us": 206.88229324150598,
+              "batch_time_ms": 105.92373413965106,
+              "peak_mem_mib": 1739.205078125,
+              "e2e_codewords_per_s": 4833.517409237801,
+              "e2e_amortized_us": 206.8886724373442,
+              "e2e_batch_time_ms": 105.92700028792024
+            }
+          }
+        }
+      }
+    },
+    "0.102941": {
+      "classical": {
+        "mwpm": {
+          "batch1": {
+            "median_us": 16.95193350315094,
+            "p95_us": 26.099407114088535,
+            "mean_us": 17.863045912235975,
+            "p05_us": 12.553762644529343,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 29117.806430128392,
+              "amortized_us": 34.34324637055397,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 60503.28034520406,
+              "amortized_us": 16.528029460459948,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 53410.322912441945,
+              "amortized_us": 18.722972366958857,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1145.3984375
+        },
+        "bposd": {
+          "batch1": {
+            "median_us": 814.2439182847738,
+            "p95_us": 840.5603002756834,
+            "mean_us": 623.5266947187483,
+            "p05_us": 31.66159149259329,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 1531.0584457739988,
+              "amortized_us": 653.1429304741323,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 5837.4534506772525,
+              "amortized_us": 171.30757588893175,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 10500.539560703857,
+              "amortized_us": 95.23320151492953,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1145.3984375
+        },
+        "bposd_corr": {
+          "batch1": {
+            "median_us": 2165.617421269417,
+            "p95_us": 2300.4840593785048,
+            "mean_us": 1741.3652408868074,
+            "p05_us": 66.2404578179121,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 562.6520008421687,
+              "amortized_us": 1777.2975098341703,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 2223.8674274215896,
+              "amortized_us": 449.6670924127102,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 4126.150038704111,
+              "amortized_us": 242.35667404718697,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1145.3984375
+        }
+      },
+      "neural": {
+        "product": {
+          "params": 1208580,
+          "epoch": 281,
+          "ckpt": "runs/product_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 16263.104043900967,
+            "p95_us": 16444.00912337005,
+            "mean_us": 16272.770991548896,
+            "p05_us": 16167.98429749906,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 184.89892578125,
+          "e2e_graph": {
+            "median_us": 2921.255538240075,
+            "p95_us": 2929.4580686837435,
+            "mean_us": 2922.708097845316,
+            "p05_us": 2920.0687538832426,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 2916.6063759475946,
+            "p95_us": 2920.301863923669,
+            "mean_us": 2917.373165488243,
+            "p05_us": 2914.4575353711843,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 61.035706316398155,
+              "amortized_us": 16383.8523440063,
+              "batch_time_ms": 16.3838523440063,
+              "peak_mem_mib": 201.15185546875,
+              "e2e_codewords_per_s": 60.830891666141206,
+              "e2e_amortized_us": 16439.015977084637,
+              "e2e_batch_time_ms": 16.439015977084637
+            },
+            "B8": {
+              "codewords_per_s": 498.08477073053007,
+              "amortized_us": 2007.690374739468,
+              "batch_time_ms": 16.061522997915745,
+              "peak_mem_mib": 208.982421875,
+              "e2e_codewords_per_s": 500.2986434057283,
+              "e2e_amortized_us": 1998.8061394542456,
+              "e2e_batch_time_ms": 15.990449115633965
+            },
+            "B32": {
+              "codewords_per_s": 1975.1066474025238,
+              "amortized_us": 506.3017742941156,
+              "batch_time_ms": 16.2016567774117,
+              "peak_mem_mib": 235.40234375,
+              "e2e_codewords_per_s": 1968.2722166408257,
+              "e2e_amortized_us": 508.05980572476983,
+              "e2e_batch_time_ms": 16.257913783192635
+            },
+            "B128": {
+              "codewords_per_s": 3888.827838605625,
+              "amortized_us": 257.14689400047064,
+              "batch_time_ms": 32.91480243206024,
+              "peak_mem_mib": 341.08203125,
+              "e2e_codewords_per_s": 3911.7188427257897,
+              "e2e_amortized_us": 255.64209499862045,
+              "e2e_batch_time_ms": 32.72218815982342
+            },
+            "B512": {
+              "codewords_per_s": 4250.55691284748,
+              "amortized_us": 235.26328914158512,
+              "batch_time_ms": 120.45480404049158,
+              "peak_mem_mib": 763.80078125,
+              "e2e_codewords_per_s": 4246.571952039959,
+              "e2e_amortized_us": 235.48405897599878,
+              "e2e_batch_time_ms": 120.56783819571137
+            }
+          }
+        },
+        "qecct": {
+          "params": 3470465,
+          "epoch": 281,
+          "ckpt": "runs/qecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 2422.9385890066624,
+            "p95_us": 2442.166325636208,
+            "mean_us": 2425.8821648545563,
+            "p05_us": 2404.5520462095737,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 202.8095703125,
+          "e2e_graph": {
+            "median_us": 897.0457129180431,
+            "p95_us": 898.8389745354652,
+            "mean_us": 897.5164736621082,
+            "p05_us": 895.2910313382745,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 887.4367922544479,
+            "p95_us": 890.6509261578321,
+            "mean_us": 888.1146498024464,
+            "p05_us": 885.6030181050301,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 416.1740010100654,
+              "amortized_us": 2402.8411135077477,
+              "batch_time_ms": 2.4028411135077477,
+              "peak_mem_mib": 219.0625,
+              "e2e_codewords_per_s": 411.7379765843453,
+              "e2e_amortized_us": 2428.729087114334,
+              "e2e_batch_time_ms": 2.428729087114334
+            },
+            "B8": {
+              "codewords_per_s": 3039.531941070847,
+              "amortized_us": 328.9980231784284,
+              "batch_time_ms": 2.6319841854274273,
+              "peak_mem_mib": 233.52880859375,
+              "e2e_codewords_per_s": 3016.1906738604007,
+              "e2e_amortized_us": 331.5440262667835,
+              "e2e_batch_time_ms": 2.652352210134268
+            },
+            "B32": {
+              "codewords_per_s": 4418.915386964448,
+              "amortized_us": 226.29987506661564,
+              "batch_time_ms": 7.2415960021317005,
+              "peak_mem_mib": 283.12841796875,
+              "e2e_codewords_per_s": 4404.230755762011,
+              "e2e_amortized_us": 227.0544064231217,
+              "e2e_batch_time_ms": 7.265741005539894
+            },
+            "B128": {
+              "codewords_per_s": 5143.464647626858,
+              "amortized_us": 194.42147822701372,
+              "batch_time_ms": 24.885949213057756,
+              "peak_mem_mib": 481.52685546875,
+              "e2e_codewords_per_s": 5145.395151573736,
+              "e2e_amortized_us": 194.34853311395273,
+              "e2e_batch_time_ms": 24.87661223858595
+            },
+            "B512": {
+              "codewords_per_s": 5475.757696414783,
+              "amortized_us": 182.62312823935645,
+              "batch_time_ms": 93.5030416585505,
+              "peak_mem_mib": 1275.12060546875,
+              "e2e_codewords_per_s": 5467.575050816334,
+              "e2e_amortized_us": 182.89643776370212,
+              "e2e_batch_time_ms": 93.64297613501549
+            }
+          }
+        },
+        "crossqecct": {
+          "params": 3472001,
+          "epoch": 281,
+          "ckpt": "runs/crossqecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 5396.288121119142,
+            "p95_us": 5506.962933577596,
+            "mean_us": 5405.705416575074,
+            "p05_us": 5363.907176069915,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 211.95703125,
+          "e2e_graph": {
+            "median_us": 1576.7188742756844,
+            "p95_us": 1578.7947922945023,
+            "mean_us": 1576.2352929450572,
+            "p05_us": 1568.7844483181834,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 1567.9732896387577,
+            "p95_us": 1571.6296853497624,
+            "mean_us": 1568.4367287904024,
+            "p05_us": 1565.7683135941625,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 186.82177832198403,
+              "amortized_us": 5352.695006877184,
+              "batch_time_ms": 5.352695006877184,
+              "peak_mem_mib": 228.2099609375,
+              "e2e_codewords_per_s": 185.23108717977203,
+              "e2e_amortized_us": 5398.661829531193,
+              "e2e_batch_time_ms": 5.398661829531193
+            },
+            "B8": {
+              "codewords_per_s": 1456.805324044984,
+              "amortized_us": 686.4335155114532,
+              "batch_time_ms": 5.491468124091625,
+              "peak_mem_mib": 249.2421875,
+              "e2e_codewords_per_s": 1453.9644261790065,
+              "e2e_amortized_us": 687.7747364342213,
+              "e2e_batch_time_ms": 5.50219789147377
+            },
+            "B32": {
+              "codewords_per_s": 3650.423243343943,
+              "amortized_us": 273.9408373599872,
+              "batch_time_ms": 8.76610679551959,
+              "peak_mem_mib": 321.728515625,
+              "e2e_codewords_per_s": 3640.811151351187,
+              "e2e_amortized_us": 274.66406754683703,
+              "e2e_batch_time_ms": 8.789250161498785
+            },
+            "B128": {
+              "codewords_per_s": 4532.216508242883,
+              "amortized_us": 220.642592466902,
+              "batch_time_ms": 28.242251835763454,
+              "peak_mem_mib": 609.798828125,
+              "e2e_codewords_per_s": 4526.108589627611,
+              "e2e_amortized_us": 220.94034648034722,
+              "e2e_batch_time_ms": 28.280364349484444
+            },
+            "B512": {
+              "codewords_per_s": 4830.980553265898,
+              "amortized_us": 206.9973143079551,
+              "batch_time_ms": 105.98262492567301,
+              "peak_mem_mib": 1763.580078125,
+              "e2e_codewords_per_s": 4828.537537152283,
+              "e2e_amortized_us": 207.10204535134835,
+              "e2e_batch_time_ms": 106.03624721989036
+            }
+          }
+        }
+      }
+    },
+    "0.147059": {
+      "classical": {
+        "mwpm": {
+          "batch1": {
+            "median_us": 23.554544895887375,
+            "p95_us": 35.00957973301411,
+            "mean_us": 24.21165769919753,
+            "p05_us": 16.24037977308035,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 21672.02044158882,
+              "amortized_us": 46.14244448021054,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 56568.45495029116,
+              "amortized_us": 17.677696887403727,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 35498.52391550461,
+              "amortized_us": 28.170185396447778,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1145.98046875
+        },
+        "bposd": {
+          "batch1": {
+            "median_us": 828.1399495899677,
+            "p95_us": 847.482611425221,
+            "mean_us": 778.7979636341333,
+            "p05_us": 429.22014836221933,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 1262.5564490788006,
+              "amortized_us": 792.0437939465046,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 4840.800389598697,
+              "amortized_us": 206.577408593148,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 8196.644960379665,
+              "amortized_us": 122.00113642029464,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1145.98046875
+        },
+        "bposd_corr": {
+          "batch1": {
+            "median_us": 2269.288757815957,
+            "p95_us": 2402.0419223234057,
+            "mean_us": 2207.7701152302325,
+            "p05_us": 2116.8554900214076,
+            "n": 1000,
+            "hardware": "cpu, 1 core (pinned to cpu 2)"
+          },
+          "throughput": {
+            "workers1": {
+              "codewords_per_s": 449.03542948204785,
+              "amortized_us": 2226.9957654643804,
+              "n": 2000
+            },
+            "workers4": {
+              "codewords_per_s": 1762.1051481642462,
+              "amortized_us": 567.5030238926411,
+              "n": 2000
+            },
+            "workers8": {
+              "codewords_per_s": 3248.373495240782,
+              "amortized_us": 307.8463734127581,
+              "n": 2000
+            }
+          },
+          "peak_rss_mib": 1145.98046875
+        }
+      },
+      "neural": {
+        "product": {
+          "params": 1208580,
+          "epoch": 281,
+          "ckpt": "runs/product_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 16322.104958817363,
+            "p95_us": 16500.26934221387,
+            "mean_us": 16333.070720545948,
+            "p05_us": 16232.851007953286,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 209.27392578125,
+          "e2e_graph": {
+            "median_us": 2920.8799824118614,
+            "p95_us": 2928.907726891339,
+            "mean_us": 2921.9041750766337,
+            "p05_us": 2919.7874944657087,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 2916.215918958187,
+            "p95_us": 2919.669379480183,
+            "mean_us": 2917.0269649475813,
+            "p05_us": 2914.085518568754,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 61.29320566705739,
+              "amortized_us": 16315.022017806768,
+              "batch_time_ms": 16.31502201780677,
+              "peak_mem_mib": 225.52685546875,
+              "e2e_codewords_per_s": 61.467594810086155,
+              "e2e_amortized_us": 16268.734820187092,
+              "e2e_batch_time_ms": 16.268734820187092
+            },
+            "B8": {
+              "codewords_per_s": 497.7432238465669,
+              "amortized_us": 2009.068033657968,
+              "batch_time_ms": 16.072544269263744,
+              "peak_mem_mib": 233.357421875,
+              "e2e_codewords_per_s": 501.0804135479059,
+              "e2e_amortized_us": 1995.6876640208066,
+              "e2e_batch_time_ms": 15.965501312166452
+            },
+            "B32": {
+              "codewords_per_s": 1969.2442155661402,
+              "amortized_us": 507.8090325696394,
+              "batch_time_ms": 16.24988904222846,
+              "peak_mem_mib": 259.77734375,
+              "e2e_codewords_per_s": 1967.7580372231528,
+              "e2e_amortized_us": 508.1925628473982,
+              "e2e_batch_time_ms": 16.262162011116743
+            },
+            "B128": {
+              "codewords_per_s": 3877.8986863602818,
+              "amortized_us": 257.8716157586314,
+              "batch_time_ms": 33.007566817104816,
+              "peak_mem_mib": 365.45703125,
+              "e2e_codewords_per_s": 3904.832325666405,
+              "e2e_amortized_us": 256.0929424362257,
+              "e2e_batch_time_ms": 32.77989663183689
+            },
+            "B512": {
+              "codewords_per_s": 4256.548405063016,
+              "amortized_us": 234.93213393521728,
+              "batch_time_ms": 120.28525257483125,
+              "peak_mem_mib": 788.17578125,
+              "e2e_codewords_per_s": 4249.171123886032,
+              "e2e_amortized_us": 235.3400159336161,
+              "e2e_batch_time_ms": 120.49408815801144
+            }
+          }
+        },
+        "qecct": {
+          "params": 3470465,
+          "epoch": 281,
+          "ckpt": "runs/qecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 2438.056981191039,
+            "p95_us": 2459.4499031081796,
+            "mean_us": 2441.946507897228,
+            "p05_us": 2421.744423918426,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 227.1845703125,
+          "e2e_graph": {
+            "median_us": 896.0631676018238,
+            "p95_us": 898.8244459033012,
+            "mean_us": 896.6288808733225,
+            "p05_us": 894.3602442741394,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 887.9681117832661,
+            "p95_us": 894.5645531639457,
+            "mean_us": 888.8327027671039,
+            "p05_us": 886.0640227794647,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 417.2962394472799,
+              "amortized_us": 2396.379131823778,
+              "batch_time_ms": 2.396379131823778,
+              "peak_mem_mib": 243.4375,
+              "e2e_codewords_per_s": 413.9182538472525,
+              "e2e_amortized_us": 2415.9359745681286,
+              "e2e_batch_time_ms": 2.4159359745681286
+            },
+            "B8": {
+              "codewords_per_s": 3055.2217184881624,
+              "amortized_us": 327.3084876127541,
+              "batch_time_ms": 2.618467900902033,
+              "peak_mem_mib": 257.90380859375,
+              "e2e_codewords_per_s": 3018.915491863803,
+              "e2e_amortized_us": 331.24478068202734,
+              "e2e_batch_time_ms": 2.6499582454562187
+            },
+            "B32": {
+              "codewords_per_s": 4418.995519431092,
+              "amortized_us": 226.29577142652124,
+              "batch_time_ms": 7.24146468564868,
+              "peak_mem_mib": 307.50341796875,
+              "e2e_codewords_per_s": 4402.531316926177,
+              "e2e_amortized_us": 227.14205260854214,
+              "e2e_batch_time_ms": 7.268545683473349
+            },
+            "B128": {
+              "codewords_per_s": 5154.6315338447885,
+              "amortized_us": 194.00028759264387,
+              "batch_time_ms": 24.832036811858416,
+              "peak_mem_mib": 505.90185546875,
+              "e2e_codewords_per_s": 5143.528939129161,
+              "e2e_amortized_us": 194.41904805717058,
+              "e2e_batch_time_ms": 24.885638151317835
+            },
+            "B512": {
+              "codewords_per_s": 5477.695822109677,
+              "amortized_us": 182.5585122787743,
+              "batch_time_ms": 93.46995828673244,
+              "peak_mem_mib": 1299.49560546875,
+              "e2e_codewords_per_s": 5473.82573790336,
+              "e2e_amortized_us": 182.6875841288711,
+              "e2e_batch_time_ms": 93.536043073982
+            }
+          }
+        },
+        "crossqecct": {
+          "params": 3472001,
+          "epoch": 281,
+          "ckpt": "runs/crossqecct_toric-L8_depolarizing_xz_N6_d128_s42/best.pt",
+          "e2e_eager": {
+            "median_us": 5407.703807577491,
+            "p95_us": 5581.329553388059,
+            "mean_us": 5423.312203958631,
+            "p05_us": 5373.703711666167,
+            "n": 1000
+          },
+          "peak_mem_b1_mib": 236.33203125,
+          "e2e_graph": {
+            "median_us": 1576.4092095196247,
+            "p95_us": 1577.7215361595154,
+            "mean_us": 1575.677099172026,
+            "p05_us": 1568.1534772738814,
+            "n": 1000,
+            "mismatch_vs_eager": 0
+          },
+          "device_graph": {
+            "median_us": 1567.0666471123695,
+            "p95_us": 1570.863975211978,
+            "mean_us": 1567.954772617668,
+            "p05_us": 1564.736943691969,
+            "n": 1000
+          },
+          "throughput": {
+            "B1": {
+              "codewords_per_s": 186.84905431036427,
+              "amortized_us": 5351.9136272370815,
+              "batch_time_ms": 5.3519136272370815,
+              "peak_mem_mib": 252.5849609375,
+              "e2e_codewords_per_s": 185.00275270685424,
+              "e2e_amortized_us": 5405.324976891279,
+              "e2e_batch_time_ms": 5.405324976891279
+            },
+            "B8": {
+              "codewords_per_s": 1448.5439774301976,
+              "amortized_us": 690.3483881615102,
+              "batch_time_ms": 5.522787105292082,
+              "peak_mem_mib": 273.6171875,
+              "e2e_codewords_per_s": 1447.3046259931657,
+              "e2e_amortized_us": 690.9395451657474,
+              "e2e_batch_time_ms": 5.527516361325979
+            },
+            "B32": {
+              "codewords_per_s": 3657.999013312194,
+              "amortized_us": 273.37350184097886,
+              "batch_time_ms": 8.747952058911324,
+              "peak_mem_mib": 346.103515625,
+              "e2e_codewords_per_s": 3646.1186122401855,
+              "e2e_amortized_us": 274.26425367593765,
+              "e2e_batch_time_ms": 8.776456117630005
+            },
+            "B128": {
+              "codewords_per_s": 4524.313439408509,
+              "amortized_us": 221.0280108556617,
+              "batch_time_ms": 28.2915853895247,
+              "peak_mem_mib": 634.173828125,
+              "e2e_codewords_per_s": 4523.285131007022,
+              "e2e_amortized_us": 221.07825861894526,
+              "e2e_batch_time_ms": 28.298017103224993
+            },
+            "B512": {
+              "codewords_per_s": 4835.195895047851,
+              "amortized_us": 206.816853278724,
+              "batch_time_ms": 105.8902288787067,
+              "peak_mem_mib": 1787.955078125,
+              "e2e_codewords_per_s": 4830.796529757673,
+              "e2e_amortized_us": 207.00519962701946,
+              "e2e_batch_time_ms": 105.98666220903397
+            }
+          }
+        }
+      }
+    }
+  }
+}

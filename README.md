@@ -12,10 +12,11 @@ ProductQECCT exploits this: instead of global attention over every qubit and sta
 masked cross-attention processes along the rows and columns of the grid. The result is a decoder with
 **1.2 M parameters independent of the code size** that has the **lowest logical error rate of all neural decoders
 in every setting we tested** (toric codes L = 4–10, HGP codes with 400–3600 qubits), beats a correlation-aware
-BP+OSD on mid-size HGP codes under depolarizing noise, and trains at 1600 and 3600 qubits in 22–27 A100-hours, where
-QECCT would need 349 M / 1.76 B parameters and 88 / 236 A100-hours and CrossQECCT does not fit in 40 GB
+BP+OSD on mid-size HGP codes under depolarizing noise, and trains at 1600 and 3600 qubits in 22–28 A100-hours, where
+QECCT would need 349 M / 1.76 B parameters and 89 / 237 A100-hours and CrossQECCT does not fit in 40 GB
 (`results/benchmark_training.csv`). Inference latency, throughput and memory of every decoder on every code, measured
-with one protocol, are in `results/benchmark_inference.csv`.
+with one protocol, are in `results/benchmark_inference.csv`; FLOPs per decoded syndrome, active parameters and BP/OSD
+statistics in `results/model_stats.csv`; peak inference memory (one isolated process per measurement) in `results/memory.csv`.
 
 Trained checkpoints (all 56 runs): **Zenodo DOI [10.5281/zenodo.24324614](https://doi.org/10.5281/zenodo.24324614)** · complete results: [`results/`](results/)
 
@@ -35,7 +36,7 @@ Trained checkpoints (all 56 runs): **Zenodo DOI [10.5281/zenodo.24324614](https:
 | `evaluate.py` | re-evaluate a checkpoint (more shots, finer grid, latency) |
 | `eval_classical.py` | MWPM, BP, BP+OSD (separate CSS) and joint X/Y/Z BP+OSD on the same noise and metrics |
 | `collect_results.py`, `report.py` | gather result files, print the paper's tables |
-| `tools/` | `audit_runs.py` (release gate), `aggregate_results.py`, `export_run_metadata.py`, `export_checkpoints.py`, `zenodo_upload.py`, `make_results_xlsx.py`, `measure_latency.py`, `benchmark_inference.py` (latency, throughput and memory of every decoder on every code, one protocol), `benchmark_training_step.py` (training step time of every neural decoder on every code on one GPU) |
+| `tools/` | `audit_runs.py` (release gate), `aggregate_results.py`, `export_run_metadata.py`, `export_checkpoints.py`, `zenodo_upload.py`, `make_results_xlsx.py`, `measure_latency.py`, `benchmark_inference.py` (latency, throughput and memory of every decoder on every code, one protocol), `benchmark_training_step.py` (training step time of every neural decoder on every code on one GPU), `model_stats.py` (FLOPs per decoded syndrome, active vs. allocated parameters, BP iterations and OSD fraction), `measure_memory.py` (peak inference memory, one fresh process per code / model / batch size), `history_from_log.py` (rebuild `history.json` from `log.txt`) |
 | `slurm/` | cluster scripts: environment setup, job generation, chained submission, cross-cluster resume |
 | `tests/test_all.py` | correctness tests (CSS commutation, logical operators, grid adjacency ⇔ parity-check matrices, soft parity, metrics) |
 | `results/` | every final result: `all_results.csv` / `.json`, `report_final.txt`, the Excel workbook, per-run metadata |
@@ -117,6 +118,9 @@ INCLUDE_ABL=1 CLUSTER=nibi bash slurm/submit_cluster.sh "tr_product_*_abl-*" 2
 bash slurm/submit_classical_tuned.sh          # BP+OSD in four BP settings, joint BP+OSD, MWPM, BP
 python tools/audit_runs.py                    # every run: reached epoch 300? which checkpoint was evaluated? shots, grid
 python tools/aggregate_results.py && python report.py
+# cost measurements (one GPU node; each writes its CSV into results/)
+python tools/benchmark_training_step.py && python tools/benchmark_inference.py
+python tools/measure_memory.py && python tools/model_stats.py
 ```
 
 `slurm/MIGRATION.md` documents moving partially trained runs between clusters (`slurm/pull_runs.sh`).
@@ -138,7 +142,9 @@ logical-class error rate) and **LER_strict** (logical flip *or* syndrome-inconsi
 * **Initialize the factorized output mixing asymmetrically.** ProductQECCT's head is `G + A G B^T`. With *both*
   factors at zero (our first runs) both gradients vanish and the mixing never trains; the model is then the plain
   per-cell readout. The model of record initializes `A = 0, B = I` (`--out_mix_init identity`, default), which trains
-  the mixing and lowers LER and LER_strict by 5–13 % on [[625,25]]; `--no_out_mix` is the ablation without the mixing.
+  the mixing from the first step; on [[625,25]] the mixing lowers LER by 10–14 % at p ≥ 0.04 (ablation E4, `--no_out_mix`).
+* **Keep the history of chained jobs.** `train.py` reloads the epochs already in `history.json` when it resumes;
+  for runs trained before this fix, `python tools/history_from_log.py runs/*` rebuilds the full history from `log.txt`.
 * **No silent partial results.** A chained job that runs out of time before the last epoch writes
   `results_partial_epoch{N}.json`, never `results_final.json`, and `tools/audit_runs.py` flags it. Run the audit before
   trusting a results directory.
@@ -147,12 +153,12 @@ logical-class error rate) and **LER_strict** (logical flip *or* syndrome-inconsi
 
 | setting | ProductQECCT | CrossQECCT | QECCT | best classical |
 |---|---|---|---|---|
-| toric L=10, depolarizing, p=0.10 | **4.63e-2** | 8.01e-2 | 8.87e-2 | 2.54e-2 (joint BP+OSD) |
+| toric L=10, depolarizing, p=0.10 | **4.51e-2** | 8.01e-2 | 8.87e-2 | 2.54e-2 (joint BP+OSD) |
 | toric L=10, independent, p=0.05 | **1.87e-2** | 3.49e-2 | 3.39e-2 | 1.42e-2 (BP+OSD) |
-| [[625,25]] HGP, depolarizing, p=0.02 | **8.3e-4** | 3.38e-3 | 4.01e-3 | 2.52e-3 (joint BP+OSD) |
-| [[625,25]] HGP, independent, p=0.04 | **1.14e-1** | 1.83e-1 | 2.26e-1 | 7.18e-2 (BP+OSD) |
-| [[1600,64]] HGP, depolarizing, p=0.02 | **4.1e-4** | — | — | 1.56e-3 (BP+OSD) |
-| [[3600,144]] HGP, depolarizing, p=0.02 | **1.4e-4** | — | — | 2.8e-4 (BP+OSD) |
+| [[625,25]] HGP, depolarizing, p=0.02 | **8.6e-4** | 3.38e-3 | 4.01e-3 | 2.52e-3 (joint BP+OSD) |
+| [[625,25]] HGP, independent, p=0.04 | **1.05e-1** | 1.83e-1 | 2.26e-1 | 7.18e-2 (BP+OSD) |
+| [[1600,64]] HGP, depolarizing, p=0.02 | **4.4e-4** | — | — | 1.56e-3 (BP+OSD) |
+| [[3600,144]] HGP, depolarizing, p=0.02 | **1.1e-4** | — | — | 2.8e-4 (BP+OSD) |
 
 Parameters: ProductQECCT 1.21–1.26 M for every code; QECCT / CrossQECCT 1.2–54 M. Full tables: `results/`.
 

@@ -4,7 +4,7 @@
   "noise": "depolarizing",
   "err_types": "xz",
   "out_root": "runs",
-  "run_name": null,
+  "run_name": "product_toric-L8_depolarizing_xz_N6_d128_s42_abl-mixI",
   "seed": 42,
   "gpus": "0",
   "d_model": 128,
@@ -15,6 +15,7 @@
   "N_g": 1,
   "no_share": false,
   "no_out_mix": false,
+  "out_mix_init": "identity",
   "g_hidden_mult": 5,
   "no_g": 0,
   "no_mask": 0,
@@ -25,6 +26,7 @@
   "lr_min": 1e-06,
   "grad_clip": 1.0,
   "weight_decay": 0.0,
+  "accum_steps": 1,
   "warmup_steps": 1000,
   "max_skipped": 50,
   "amp": false,
@@ -42,5 +44,6 @@
   "test_batch_size": 512,
   "resume": "auto",
   "max_hours": 22.0,
+  "final_on_timeout": 1,
   "workers": 0
 }

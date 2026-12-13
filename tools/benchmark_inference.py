@@ -161,7 +161,7 @@ def load_model(model_name, code, args, device):
     import torch
     from pqecct.models import build_model, count_params
     ck_name = "last.pt" if args.code in LARGE else "best.pt"
-    run_dir = os.path.join(args.runs_root, f"{model_name}_{args.code}_depolarizing_xz_N6_d128_s42")
+    run_dir = os.path.join(args.runs_root, f"{model_name}_{args.code}_depolarizing_xz_N6_d128_s{args.run_seed}{args.run_suffix}")
     path = os.path.join(run_dir, ck_name)
     if not os.path.exists(path):
         return None, None
@@ -299,6 +299,8 @@ def main():
     ap.add_argument("--only", default="", help="comma list to restrict decoders, e.g. product,bposd")
     ap.add_argument("--pin", type=int, default=1, help="pin the measuring process to one CPU core and each worker to its own core")
     ap.add_argument("--resume", type=int, default=1, help="reuse results/benchmark/<code>.json when it exists")
+    ap.add_argument("--run_seed", type=int, default=42, help="seed in the neural run-directory names")
+    ap.add_argument("--run_suffix", default="", help="suffix of the neural run-directory names, e.g. _abl-mixI")
     args = ap.parse_args()
     args.batches = [int(b) for b in args.batches.split(",")]; args.workers = [int(w) for w in args.workers.split(",")]
     args.throughput_n_default = args.throughput_n
