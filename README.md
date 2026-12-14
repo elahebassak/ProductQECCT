@@ -18,7 +18,7 @@ QECCT would need 349 M / 1.76 B parameters and 89 / 237 A100-hours and CrossQECC
 with one protocol, are in `results/benchmark_inference.csv`; FLOPs per decoded syndrome, active parameters and BP/OSD
 statistics in `results/model_stats.csv`; peak inference memory (one isolated process per measurement) in `results/memory.csv`.
 
-Trained checkpoints (all 56 runs): **Zenodo DOI [10.5281/zenodo.24324614](https://doi.org/10.5281/zenodo.24324614)** · complete results: [`results/`](results/)
+Trained checkpoints (all 56 runs): **Zenodo DOI [10.5281/zenodo.24324613](https://doi.org/10.5281/zenodo.24324613)** · complete results: [`results/`](results/)
 
 ---
 
