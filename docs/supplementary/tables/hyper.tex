@@ -1,0 +1,15 @@
+model width $d$ / heads $h$ / layers $N$ & 128 / 8 / 6\\
+noise estimator $g_\omega$: width $d_g$ / layers $N_g$ & 32 / 1\\
+dropout / weight decay & 0.0 / 0.0\\
+optimizer, learning rate & Adam, 0.0005 (warm-up 1000 steps, cosine to 1e-06)\\
+epochs $\times$ batches per epoch & 300 $\times$ 1000\\
+batch size & 128 (32 on $[[3600,144]]$, 64 on $[[1600,64]]$)\\
+precision & fp32 (bf16 autocast on the two large codes)\\
+gradient clipping & 1.0\\
+loss weights $\lambda_{\mathrm{BER}}, \lambda_{\mathrm{LER}}, \lambda_g$ & 0.5, 1.0, 0.5\\
+$\lambda_{\mathrm{LER}}$ warm-up & none (20 epochs on the two large codes)\\
+training error rates & 0.01, 0.10, 9 (start, stop, points), discrete sampling\\
+output-mixing initialization & $A_t=0$, $B_t=I$ (identity)\\
+periodic evaluation & every 20 epochs, 20\,000 shots, 9 training-grid points\\
+final evaluation & 500\,000 shots, 18 points (0.01, 0.10, 18)\\
+seed & 42 (one run per configuration)\\
